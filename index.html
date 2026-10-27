@@ -56,7 +56,7 @@
           aria-label="Переключить тему"
           aria-pressed="false"
         >
-          <span class="m3-icon" aria-hidden="true">light_mode</span>
+          <span class="m3-icon" aria-hidden="true">dark_mode</span>
         </button>
         <button
           class="icon-button app-menu-button"
@@ -65,9 +65,37 @@
           aria-label="Меню сайта"
           aria-haspopup="menu"
           aria-expanded="false"
+          aria-controls="app-menu"
         >
           <span class="m3-icon" aria-hidden="true">more_vert</span>
         </button>
+      </div>
+
+      <div class="app-menu" id="app-menu" role="menu" aria-label="Меню сайта" hidden>
+        <a
+          class="app-menu__item"
+          href="https://github.com/Falkorq"
+          target="_blank"
+          rel="noopener noreferrer"
+          role="menuitem"
+        >
+          <span class="m3-icon" aria-hidden="true">code</span>
+          <span>GitHub</span>
+        </a>
+        <a class="app-menu__item" href="mailto:qq@nyaaa.moe" role="menuitem">
+          <span class="m3-icon" aria-hidden="true">mail</span>
+          <span>Почта</span>
+        </a>
+        <a
+          class="app-menu__item"
+          href="https://t.me/falkorq"
+          target="_blank"
+          rel="noopener noreferrer"
+          role="menuitem"
+        >
+          <span class="m3-icon" aria-hidden="true">send</span>
+          <span>Telegram</span>
+        </a>
       </div>
     </header>
 

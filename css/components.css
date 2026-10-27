@@ -1,1 +1,155 @@
-/* Component styles are added by tasks 4, 5, 12, and 14. */
+/* ==========================================================================
+   Components
+   Top app bar, icon buttons, and the app menu.
+   Colors, shape, spacing, elevation, and motion come from css/tokens.css.
+   ========================================================================== */
+
+/* Top app bar -------------------------------------------------------------- */
+
+.top-app-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-spacing-4);
+  block-size: 64px;
+  padding-inline: var(--md-sys-layout-margin-compact);
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  margin-inline-start: calc(-1 * var(--md-sys-spacing-2));
+  padding-inline: var(--md-sys-spacing-2);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: var(--md-sys-typescale-title-large-weight-emphasized);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  text-decoration: none;
+  transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.brand:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.top-app-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-spacing-1);
+}
+
+/* Icon buttons ------------------------------------------------------------- */
+
+.icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.icon-button::before,
+.app-menu__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.icon-button > .m3-icon,
+.app-menu__item > * {
+  position: relative;
+}
+
+.icon-button:hover::before,
+.app-menu__item:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.icon-button:focus-visible::before,
+.app-menu__item:focus-visible::before {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+
+.icon-button:active::before,
+.app-menu__item:active::before {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+/* App menu ----------------------------------------------------------------- */
+
+.app-menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--md-sys-spacing-2));
+  inset-inline-end: var(--md-sys-layout-margin-compact);
+  z-index: 30;
+  min-inline-size: 200px;
+  max-inline-size: calc(100vw - var(--md-sys-spacing-8));
+  padding-block: var(--md-sys-spacing-2);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background-color: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-level2);
+  color: var(--md-sys-color-on-surface);
+}
+
+.app-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-spacing-3);
+  min-block-size: 48px;
+  padding-inline: var(--md-sys-spacing-3);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-decoration: none;
+}
+
+.app-menu__item .m3-icon {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.app-menu__item:focus-visible {
+  outline-offset: calc(-1 * var(--md-sys-state-focus-indicator-thickness));
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (min-width: 600px) {
+  .top-app-bar {
+    padding-inline: var(--md-sys-layout-margin-medium);
+  }
+
+  .app-menu {
+    inset-inline-end: var(--md-sys-layout-margin-medium);
+  }
+}
+
+@media (min-width: 840px) {
+  .top-app-bar {
+    padding-inline: var(--md-sys-layout-margin-expanded);
+  }
+
+  .app-menu {
+    inset-inline-end: var(--md-sys-layout-margin-expanded);
+  }
+}
