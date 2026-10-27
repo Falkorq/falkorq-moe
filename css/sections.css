@@ -1,6 +1,6 @@
 /* ==========================================================================
    Sections
-   A1 hero, About, Work, Yuna, Signals, and Setup.
+   Hero, About, Work, Yuna, Signals, Setup, Networks, and Support.
    Shared buttons, chips, and cards live in css/components.css.
    Colors, type, shape, spacing, and motion come from css/tokens.css.
    ========================================================================== */
@@ -1003,5 +1003,183 @@
   .networks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--md-sys-spacing-8);
+  }
+}
+
+/* Support ------------------------------------------------------------------ */
+
+.support-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--md-sys-spacing-4);
+  margin-block-end: var(--md-sys-spacing-6);
+}
+
+.support-heading .section-header {
+  margin-block-end: 0;
+}
+
+.support-avatar {
+  flex: 0 0 auto;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+  object-fit: cover;
+}
+
+.support-body {
+  display: grid;
+  gap: var(--md-sys-spacing-4);
+}
+
+.support-wallets {
+  display: grid;
+  gap: var(--md-sys-spacing-3);
+}
+
+.wallet-tile {
+  display: grid;
+  align-content: start;
+  gap: var(--md-sys-spacing-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: start;
+  transition: background-color var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-standard);
+}
+
+.wallet-tile:hover {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.wallet-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-spacing-3);
+}
+
+.wallet-tile__category {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight-emphasized);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
+.wallet-tile__icon {
+  color: var(--md-sys-color-primary);
+}
+
+.wallet-tile__address {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  overflow-wrap: anywhere;
+}
+
+.wallet-tile__tag {
+  justify-self: start;
+}
+
+.support-invoices {
+  display: grid;
+  gap: var(--md-sys-spacing-3);
+}
+
+.invoice-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  column-gap: var(--md-sys-spacing-3);
+  align-items: center;
+  min-block-size: 56px;
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+.invoice-card__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.invoice-card__text {
+  display: grid;
+  gap: var(--md-sys-spacing-1);
+  min-inline-size: 0;
+}
+
+.invoice-card__title {
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight-emphasized);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+}
+
+.invoice-card__note {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: var(--md-sys-typescale-body-small-weight);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+.invoice-card__trail {
+  justify-self: end;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.support-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-spacing-3);
+  padding-block-start: var(--md-sys-spacing-4);
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.support-colophon__name {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+@media (min-width: 840px) {
+  .support-heading {
+    margin-block-end: var(--md-sys-spacing-8);
+  }
+
+  .support-avatar {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+
+  .support-body {
+    gap: var(--md-sys-spacing-6);
+  }
+
+  .support-wallets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--md-sys-spacing-4);
+  }
+
+  .support-invoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--md-sys-spacing-4);
   }
 }

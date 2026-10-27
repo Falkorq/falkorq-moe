@@ -849,10 +849,122 @@
 
       <section class="section" id="support" data-section="support" aria-labelledby="support-title">
         <div class="container">
-          <header class="section-header">
-            <h2 class="section-title" id="support-title">Поддержка</h2>
-          </header>
-          <!-- Задача 13: кошельки, инвойсы и colophon. -->
+          <div class="support-heading">
+            <header class="section-header">
+              <h2 class="section-title" id="support-title">Поддержка</h2>
+              <p class="section-subtitle">Кошельки и Telegram-инвойсы. TON предпочтительнее.</p>
+            </header>
+            <img
+              class="support-avatar"
+              src="assets/vanilla-support.jpg"
+              alt=""
+              width="686"
+              height="686"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
+          <div class="support-body">
+            <div class="support-wallets" role="group" aria-label="Кошельки">
+              <button
+                class="card card--outlined wallet-tile"
+                type="button"
+                data-copy="UQAUYIuLb0QuCONNoDoH6Q0IQn-MD7Xmhy8-Qdlk1uOecIa-"
+              >
+                <span class="wallet-tile__top">
+                  <span class="wallet-tile__category">TON</span>
+                  <span
+                    class="wallet-tile__icon m3-icon"
+                    aria-hidden="true"
+                    data-copy-icon
+                  >content_copy</span>
+                </span>
+                <span class="wallet-tile__address">UQAUYIuL…OecIa-</span>
+                <span class="chip wallet-tile__tag">Предпочтительно</span>
+                <span class="visually-hidden">Скопировать</span>
+              </button>
+
+              <button
+                class="card card--outlined wallet-tile"
+                type="button"
+                data-copy="TVqZm7VYQTk6rUZLn3MTBKVU6K3EGdKv7F"
+              >
+                <span class="wallet-tile__top">
+                  <span class="wallet-tile__category">USDT</span>
+                  <span
+                    class="wallet-tile__icon m3-icon"
+                    aria-hidden="true"
+                    data-copy-icon
+                  >content_copy</span>
+                </span>
+                <span class="wallet-tile__address">TVqZm7VY…EGdKv7F</span>
+                <span class="chip wallet-tile__tag">TRC20</span>
+                <span class="visually-hidden">Скопировать</span>
+              </button>
+
+              <button
+                class="card card--outlined wallet-tile"
+                type="button"
+                data-copy="UQBMcNt9SLaOxz8aJhJmEXXP_qNUrTztZy_ngVyE2FnenCDS"
+              >
+                <span class="wallet-tile__top">
+                  <span class="wallet-tile__category">USDT</span>
+                  <span
+                    class="wallet-tile__icon m3-icon"
+                    aria-hidden="true"
+                    data-copy-icon
+                  >content_copy</span>
+                </span>
+                <span class="wallet-tile__address">UQBMcNt9…nenCDS</span>
+                <span class="chip wallet-tile__tag">TON</span>
+                <span class="visually-hidden">Скопировать</span>
+              </button>
+            </div>
+
+            <div class="support-invoices" role="group" aria-label="Инвойсы">
+              <a
+                class="card card--filled invoice-card m3-interactive"
+                href="https://t.me/send?start=IVYPbNupMYK5"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="invoice-card__icon m3-icon" aria-hidden="true">send</span>
+                <span class="invoice-card__text">
+                  <span class="invoice-card__title">Telegram Send</span>
+                  <span class="invoice-card__note">Счёт в Telegram</span>
+                </span>
+                <span class="invoice-card__trail m3-icon" aria-hidden="true">open_in_new</span>
+              </a>
+
+              <a
+                class="card card--filled invoice-card m3-interactive"
+                href="https://t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="invoice-card__icon m3-icon" aria-hidden="true">rocket_launch</span>
+                <span class="invoice-card__text">
+                  <span class="invoice-card__title">xRocket</span>
+                  <span class="invoice-card__note">Счёт через бота</span>
+                </span>
+                <span class="invoice-card__trail m3-icon" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+
+            <div class="support-colophon">
+              <span class="support-colophon__name">Falkorq / Yui Titov · Москва</span>
+              <a
+                class="button button--tonal m3-interactive"
+                href="https://t.me/falkorq"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="m3-icon" aria-hidden="true">send</span>
+                <span>Telegram</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
