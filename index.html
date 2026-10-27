@@ -279,7 +279,9 @@
       </button>
     </nav>
 
-    <dialog class="more-sheet" id="more-sheet" aria-modal="true" aria-labelledby="more-sheet-title">
+    <!-- [html-validate-disable-next no-redundant-role] -->
+    <dialog class="more-sheet" id="more-sheet" role="dialog" aria-modal="true" aria-labelledby="more-sheet-title">
+      <div class="more-sheet__scrim" aria-hidden="true"></div>
       <div class="more-sheet__surface">
         <div class="more-sheet__handle" aria-hidden="true"></div>
         <div class="more-sheet__header">

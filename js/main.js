@@ -141,10 +141,353 @@ function initAppMenu() {
   });
 }
 
+/* Navigation ---------------------------------------------------------------- */
+
+const SECONDARY_SECTIONS = new Set(['yuna', 'setup', 'networks', 'support']);
+const DESKTOP_NAV_QUERY = '(min-width: 600px)';
+const SCROLLSPY_MARGIN = '-40% 0px -55% 0px';
+/* Keeps a programmatic scroll from flickering through sections on its way. */
+const SCROLLSPY_LOCK_MS = 1200;
+
+let navigation = null;
+let scrollspyLockUntil = 0;
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function positionMoreMenu() {
+  if (!navigation) return;
+
+  const { menu, railMoreButton } = navigation;
+  const buttonRect = railMoreButton.getBoundingClientRect();
+  const menuRect = menu.getBoundingClientRect();
+  const gap = 8;
+  const viewportInset = 8;
+
+  let top = buttonRect.top;
+  if (top + menuRect.height > window.innerHeight - viewportInset) {
+    top = window.innerHeight - menuRect.height - viewportInset;
+  }
+  top = Math.max(viewportInset, top);
+
+  const left = Math.min(
+    buttonRect.right + gap,
+    window.innerWidth - menuRect.width - viewportInset
+  );
+
+  menu.style.insetBlockStart = `${top}px`;
+  menu.style.insetInlineStart = `${Math.max(viewportInset, left)}px`;
+}
+
+function openMore() {
+  if (!navigation) return;
+
+  const { menu, railMoreButton, sheet, moreButton, sheetClose } = navigation;
+
+  if (window.matchMedia(DESKTOP_NAV_QUERY).matches) {
+    if (!menu.hidden) return;
+    menu.hidden = false;
+    positionMoreMenu();
+    railMoreButton.setAttribute('aria-expanded', 'true');
+    const firstItem = menu.querySelector('[role="menuitem"]');
+    if (firstItem) firstItem.focus();
+    return;
+  }
+
+  if (sheet.open) return;
+  if (typeof sheet.showModal === 'function') {
+    sheet.showModal();
+  } else {
+    sheet.setAttribute('open', '');
+  }
+  moreButton.setAttribute('aria-expanded', 'true');
+  if (sheetClose) sheetClose.focus();
+}
+
+function closeMore({ returnFocus = false } = {}) {
+  if (!navigation) return;
+
+  const { menu, railMoreButton, sheet, moreButton } = navigation;
+  const sheetWasOpen = sheet.open;
+  const menuWasOpen = !menu.hidden;
+  const trigger = sheetWasOpen ? moreButton : menuWasOpen ? railMoreButton : null;
+
+  if (sheetWasOpen) {
+    sheet.close();
+    moreButton.setAttribute('aria-expanded', 'false');
+  }
+
+  if (menuWasOpen) {
+    menu.hidden = true;
+    railMoreButton.setAttribute('aria-expanded', 'false');
+  }
+
+  if (returnFocus && trigger) {
+    trigger.focus();
+  }
+}
+
+function setActiveSection(id) {
+  if (!navigation) return;
+
+  const activeHref = `#${id}`;
+  const links = [...navigation.barLinks, ...navigation.railLinks];
+  links.forEach((link) => {
+    if (link.getAttribute('href') === activeHref) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  const isSecondary = SECONDARY_SECTIONS.has(id);
+  navigation.moreButton.classList.toggle('is-active', isSecondary);
+  navigation.railMoreButton.classList.toggle('is-active', isSecondary);
+}
+
+function scrollToSection(id, { updateHistory = false } = {}) {
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  const heading = section.querySelector('h1, h2, h3, h4, h5, h6');
+  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+
+  if (updateHistory) {
+    history.pushState(null, '', `#${id}`);
+  }
+
+  scrollspyLockUntil = performance.now() + SCROLLSPY_LOCK_MS;
+  setActiveSection(id);
+  section.scrollIntoView({ behavior, block: 'start' });
+
+  if (heading) {
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function navigateToSection(id) {
+  closeMore();
+  scrollToSection(id, { updateHistory: true });
+}
+
+function handleSectionLinkClick(event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+
+  const id = link.getAttribute('href').slice(1);
+  if (!id || !document.getElementById(id)) return;
+
+  event.preventDefault();
+  navigateToSection(id);
+}
+
+function initScrollspy() {
+  if (!('IntersectionObserver' in window)) return;
+
+  const sections = Array.from(document.querySelectorAll('main section[data-section]'));
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    if (performance.now() < scrollspyLockUntil) return;
+
+    if (window.scrollY <= 0) {
+      setActiveSection('home');
+      return;
+    }
+
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    if (atBottom) {
+      setActiveSection('support');
+      return;
+    }
+
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && entry.target.dataset.section) {
+        setActiveSection(entry.target.dataset.section);
+      }
+    });
+  }, { rootMargin: SCROLLSPY_MARGIN, threshold: 0 });
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+function initNavigation() {
+  const bar = document.getElementById('nav-bar');
+  const rail = document.getElementById('nav-rail');
+  const moreButton = document.getElementById('more-button');
+  const railMoreButton = document.getElementById('rail-more-button');
+  const sheet = document.getElementById('more-sheet');
+  const menu = document.getElementById('more-menu');
+  const backToTop = document.getElementById('back-to-top');
+  const sheetClose = document.getElementById('more-sheet-close');
+  const sheetSurface = sheet ? sheet.querySelector('.more-sheet__surface') : null;
+  const scrim = sheet ? sheet.querySelector('.more-sheet__scrim') : null;
+
+  if (!bar || !rail || !moreButton || !railMoreButton || !sheet || !menu) return;
+
+  navigation = {
+    bar,
+    rail,
+    moreButton,
+    railMoreButton,
+    sheet,
+    menu,
+    sheetClose,
+    barLinks: Array.from(bar.querySelectorAll('a[href^="#"]')),
+    railLinks: Array.from(rail.querySelectorAll('a[href^="#"]')),
+    menuItems: Array.from(menu.querySelectorAll('[role="menuitem"]'))
+  };
+
+  const containers = [bar, rail, sheet, menu];
+  containers.forEach((container) => {
+    container.addEventListener('click', handleSectionLinkClick);
+  });
+
+  moreButton.addEventListener('click', () => {
+    if (sheet.open) {
+      closeMore({ returnFocus: true });
+    } else {
+      openMore();
+    }
+  });
+
+  railMoreButton.addEventListener('click', () => {
+    if (!menu.hidden) {
+      closeMore({ returnFocus: true });
+    } else {
+      openMore();
+    }
+  });
+
+  if (sheetClose) {
+    sheetClose.addEventListener('click', () => closeMore({ returnFocus: true }));
+  }
+
+  sheet.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeMore({ returnFocus: true });
+  });
+
+  sheet.addEventListener('close', () => {
+    moreButton.setAttribute('aria-expanded', 'false');
+  });
+
+  sheet.addEventListener('click', (event) => {
+    if (event.target === sheet || event.target === scrim) {
+      closeMore({ returnFocus: true });
+    }
+  });
+
+  let touchStartY = null;
+  let touchStartX = null;
+
+  if (sheetSurface) {
+    sheetSurface.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1) return;
+      touchStartY = event.touches[0].clientY;
+      touchStartX = event.touches[0].clientX;
+    }, { passive: true });
+
+    sheetSurface.addEventListener('touchend', (event) => {
+      if (touchStartY === null) return;
+      const touch = event.changedTouches[0];
+      const deltaY = touch.clientY - touchStartY;
+      const deltaX = Math.abs(touch.clientX - touchStartX);
+      touchStartY = null;
+      if (deltaY > 48 && deltaX < 80) {
+        closeMore({ returnFocus: true });
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (menu.hidden) return;
+    if (menu.contains(event.target) || railMoreButton.contains(event.target)) return;
+    closeMore();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (!menu.hidden) {
+        event.preventDefault();
+        closeMore({ returnFocus: true });
+        return;
+      }
+      if (sheet.open) {
+        event.preventDefault();
+        closeMore({ returnFocus: true });
+        return;
+      }
+    }
+
+    if (menu.hidden) return;
+
+    const items = navigation.menuItems;
+    if (!items.length) return;
+
+    const currentIndex = items.indexOf(document.activeElement);
+
+    if (event.key === 'Tab') {
+      closeMore({ returnFocus: true });
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % items.length;
+      items[nextIndex].focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const nextIndex = currentIndex < 0
+        ? items.length - 1
+        : (currentIndex - 1 + items.length) % items.length;
+      items[nextIndex].focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      items[0].focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1].focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (!menu.hidden) closeMore();
+  });
+
+  const desktopQuery = window.matchMedia(DESKTOP_NAV_QUERY);
+  const handleBreakpointChange = () => closeMore();
+  if (typeof desktopQuery.addEventListener === 'function') {
+    desktopQuery.addEventListener('change', handleBreakpointChange);
+  } else if (typeof desktopQuery.addListener === 'function') {
+    desktopQuery.addListener(handleBreakpointChange);
+  }
+
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+      });
+    });
+  }
+
+  const initialSection = window.location.hash.slice(1);
+  if (initialSection && document.getElementById(initialSection)) {
+    setActiveSection(initialSection);
+  }
+
+  initScrollspy();
+}
+
 function init() {
   initTheme();
   initTopAppBar();
   initAppMenu();
+  initNavigation();
 }
 
 document.addEventListener('DOMContentLoaded', init);
