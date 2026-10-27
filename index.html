@@ -469,10 +469,83 @@
 
       <section class="section" id="setup" data-section="setup" aria-labelledby="setup-title">
         <div class="container">
-          <header class="section-header">
-            <h2 class="section-title" id="setup-title">Сетап</h2>
-          </header>
-          <!-- Задача 11: рабочая станция, телефоны и инструменты. -->
+          <div class="setup-heading">
+            <header class="section-header">
+              <h2 class="section-title" id="setup-title">Сетап</h2>
+              <p class="section-subtitle">Рабочая станция, телефоны и инструменты</p>
+            </header>
+            <img
+              class="setup-avatar"
+              src="assets/vanilla-setup.jpg"
+              alt=""
+              width="736"
+              height="736"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
+          <div class="setup-grid">
+            <article class="card card--filled spec-card" aria-labelledby="setup-workstation-title">
+              <h3 class="spec-card__title" id="setup-workstation-title">Рабочая станция</h3>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt class="spec-row__label">Процессор</dt>
+                  <dd class="spec-row__value">Intel Xeon E5-2680 v4 · 14 ядер</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-row__label">Память</dt>
+                  <dd class="spec-row__value">32 GB DDR4 · quad channel</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-row__label">Видеокарта</dt>
+                  <dd class="spec-row__value">Palit GeForce GTX 1060 6 GB</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card card--outlined spec-card" aria-labelledby="setup-phones-title">
+              <h3 class="spec-card__title" id="setup-phones-title">Телефоны</h3>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt class="spec-row__label">Xiaomi 13</dt>
+                  <dd class="spec-row__value">12 GB / 512 GB · Xiaomi.eu HyperOS 3</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-row__label">Samsung Galaxy A06</dt>
+                  <dd class="spec-row__value">6 GB / 128 GB</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-row__label">iPhone 8</dt>
+                  <dd class="spec-row__value">64 GB · джейлбрейк</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article
+              class="card card--filled spec-card spec-card--tools"
+              aria-labelledby="setup-tools-title"
+            >
+              <h3 class="spec-card__title" id="setup-tools-title">Код и инструменты</h3>
+              <ul class="tool-chips" aria-label="Инструменты">
+                <li class="chip">Python</li>
+                <li class="chip">JavaScript</li>
+                <li class="chip">React</li>
+                <li class="chip">Node.js</li>
+                <li class="chip">C++</li>
+                <li class="chip">Rust</li>
+                <li class="chip">SQLite</li>
+                <li class="chip">Cloudflare</li>
+                <li class="chip">Telegram bots</li>
+                <li class="chip">After Effects</li>
+                <li class="chip">Photoshop</li>
+              </ul>
+              <div class="tool-line">
+                <span class="tool-line__label">AI</span>
+                <span class="chip">DeepSeek API</span>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
