@@ -1,0 +1,19 @@
+{
+  "name": "falkorq-moe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python -m http.server 8765 --bind 127.0.0.1",
+    "test": "playwright test",
+    "test:mobile": "playwright test --project=mobile",
+    "test:desktop": "playwright test --project=desktop",
+    "validate:html": "html-validate index.html"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@fontsource-variable/roboto-flex": "^5.3.0",
+    "@playwright/test": "^1.55.0",
+    "html-validate": "^11.17.0",
+    "material-symbols": "^0.48.2"
+  }
+}
