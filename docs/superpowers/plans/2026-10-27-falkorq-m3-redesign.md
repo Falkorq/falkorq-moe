@@ -1176,13 +1176,15 @@ git commit -m "fix: pass accessibility audit"
 - Modify: `index.html`
 - Modify: `css/fonts.css`
 - Modify: `css/sections.css`
+- Modify: `assets/fonts/material-symbols-rounded.woff2`
 - Create: `assets/*.webp`
 - Create: `tests/performance.spec.js`
 
 **Interfaces:**
 - Produces: `<picture>` for hero and art images.
-- Produces: preload hints for hero image and Roboto Flex Cyrillic.
+- Produces: preload hints for hero image, Roboto Flex Cyrillic, and the icon subset.
 - Produces: `loading="lazy"` on below-fold images.
+- Produces: a Material Symbols subset under 250 KB.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -1254,21 +1256,44 @@ python -c "from PIL import Image; names=['vanilla-projects','vanilla-links','van
 
 Keep the JPG fallbacks.
 
-- [ ] **Step 4: Update images and preloads**
+- [ ] **Step 4: Subset Material Symbols**
+
+Collect every icon ligature from `index.html`, dedupe it, and subset the full 5.4 MB variable font to the used glyphs. Keep the same output path so `css/fonts.css` does not change.
+
+```powershell
+$icons = (Select-String -Path index.html -Pattern '<span class="m3-icon">([a-z0-9_]+)</span>' -AllMatches).Matches | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+$icons -join ' '
+python -m pip install fonttools brotli
+python -c "import sys; from fontTools.subset import main; icons=sys.argv[1]; sys.argv=['pyftsubset','assets/fonts/material-symbols-rounded.woff2','--text='+icons,'--flavor=woff2','--layout-features=*','--output-file=assets/fonts/material-symbols-rounded.woff2']; main()" ($icons -join ' ')
+```
+
+Add a budget test to `tests/performance.spec.js`:
+
+```js
+test('icon font payload stays small', async ({ page }) => {
+  const response = await page.request.get('/assets/fonts/material-symbols-rounded.woff2');
+  expect(response.ok()).toBe(true);
+  const body = await response.body();
+  expect(body.length).toBeLessThan(250000);
+});
+```
+
+- [ ] **Step 5: Update images and preloads**
 
 Use `<picture>` with WebP source and JPG/JPEG fallback. Add `fetchpriority="high"`, `decoding="async"`, `width`, and `height` to the hero. Add `loading="lazy"` and `decoding="async"` to below-fold images. Add:
 
 ```html
 <link rel="preload" as="image" href="assets/vanilla-hero-640.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="font" href="assets/fonts/roboto-flex-cyrillic.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/fonts/material-symbols-rounded.woff2" type="font/woff2" crossorigin>
 ```
 
-- [ ] **Step 5: Run test to verify it passes**
+- [ ] **Step 6: Run test to verify it passes**
 
 Run: `npm test -- tests/performance.spec.js`
 Expected: PASS.
 
-- [ ] **Step 6: Run Lighthouse**
+- [ ] **Step 7: Run Lighthouse**
 
 Start the site in another terminal with `npm run serve`. Then run:
 
@@ -1276,7 +1301,7 @@ Start the site in another terminal with `npm run serve`. Then run:
 
 Expected: performance 90+, accessibility 90+. If Lighthouse cannot find Chrome, point `CHROME_PATH` at the Playwright Chromium binary.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
 git add index.html css assets tests/performance.spec.js
