@@ -27,6 +27,27 @@
     >
     <meta name="twitter:image" content="https://falkorq.moe/assets/share-1200x630.jpg">
     <link rel="icon" type="image/png" href="favicon.png?v=20261027-2">
+    <link
+      rel="preload"
+      as="image"
+      href="assets/vanilla-hero-640.webp"
+      type="image/webp"
+      fetchpriority="high"
+    >
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/roboto-flex-cyrillic.woff2"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/material-symbols-rounded.woff2"
+      type="font/woff2"
+      crossorigin
+    >
 
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/tokens.css">
@@ -313,6 +334,7 @@
 
             <figure class="card card--outlined work-art">
               <picture>
+                <source srcset="assets/vanilla-projects.webp" type="image/webp">
                 <img
                   src="assets/vanilla-projects.jpg"
                   alt="Vanilla в кружевной повязке с синими розами и колокольчиком на шее"
@@ -389,6 +411,8 @@
                   alt=""
                   width="96"
                   height="96"
+                  loading="lazy"
+                  decoding="async"
                   hidden
                 >
                 <span
@@ -451,15 +475,17 @@
               role="group"
               aria-label="Цитата. При фокусе смена останавливается."
             >
-              <img
-                class="signals-quote__art"
-                src="assets/vanilla-signals.jpg"
-                alt="Vanilla с синим бантом на фоне узорчатой стены"
-                width="400"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              >
+              <picture class="signals-quote__art">
+                <source srcset="assets/vanilla-signals.webp" type="image/webp">
+                <img
+                  src="assets/vanilla-signals.jpg"
+                  alt="Vanilla с синим бантом на фоне узорчатой стены"
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
               <div class="signals-quote__caption">
                 <blockquote class="signals-quote__text" id="quote-text" lang="en">
                   No matter where you go, everyone's connected.
@@ -480,15 +506,17 @@
               <h2 class="section-title" id="setup-title">Сетап</h2>
               <p class="section-subtitle">Рабочая станция, телефоны и инструменты</p>
             </header>
-            <img
-              class="setup-avatar"
-              src="assets/vanilla-setup.jpg"
-              alt=""
-              width="736"
-              height="736"
-              loading="lazy"
-              decoding="async"
-            >
+            <picture class="setup-avatar">
+              <source srcset="assets/vanilla-setup.webp" type="image/webp">
+              <img
+                src="assets/vanilla-setup.jpg"
+                alt=""
+                width="736"
+                height="736"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
           </div>
 
           <div class="setup-grid">
@@ -562,15 +590,17 @@
               <h2 class="section-title" id="networks-title">Сети</h2>
               <p class="section-subtitle">Где меня найти</p>
             </header>
-            <img
-              class="networks-avatar"
-              src="assets/vanilla-links.jpg"
-              alt=""
-              width="736"
-              height="736"
-              loading="lazy"
-              decoding="async"
-            >
+            <picture class="networks-avatar">
+              <source srcset="assets/vanilla-links.webp" type="image/webp">
+              <img
+                src="assets/vanilla-links.jpg"
+                alt=""
+                width="736"
+                height="736"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
           </div>
 
           <div class="networks-grid">
@@ -860,15 +890,17 @@
               <h2 class="section-title" id="support-title">Поддержка</h2>
               <p class="section-subtitle">Кошельки и Telegram-инвойсы. TON предпочтительнее.</p>
             </header>
-            <img
-              class="support-avatar"
-              src="assets/vanilla-support.jpg"
-              alt=""
-              width="686"
-              height="686"
-              loading="lazy"
-              decoding="async"
-            >
+            <picture class="support-avatar">
+              <source srcset="assets/vanilla-support.webp" type="image/webp">
+              <img
+                src="assets/vanilla-support.jpg"
+                alt=""
+                width="686"
+                height="686"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
           </div>
 
           <div class="support-body">
