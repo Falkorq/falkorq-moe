@@ -143,8 +143,47 @@
     <main id="main" tabindex="-1">
       <section class="section section--home" id="home" data-section="home" aria-labelledby="home-title">
         <div class="container">
-          <h1 class="hero-title" id="home-title">FALKORQ</h1>
-          <!-- Задача 6: арт-карточка, текст, чипы и кнопки главной. -->
+          <div class="hero">
+            <figure class="hero-art">
+              <picture>
+                <source srcset="assets/vanilla-hero-640.webp" type="image/webp">
+                <img
+                  src="assets/vanilla-hero.jpg"
+                  alt="Vanilla from Nekopara"
+                  width="640"
+                  height="640"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
+              <figcaption class="hero-art__caption">Vanilla · NEKOPARA</figcaption>
+            </figure>
+
+            <div class="hero-copy">
+              <div class="hero-heading">
+                <p class="hero-overline">Москва · 17 лет · с 2019</p>
+                <h1 class="hero-title" id="home-title">FALKORQ</h1>
+                <p class="hero-name">Yui Titov</p>
+              </div>
+
+              <p class="hero-text">
+                Строю сообщества, перевожу мангу и делаю личные инструменты. Работаю с Python,
+                JavaScript и DeepSeek API.
+              </p>
+
+              <ul class="hero-chips" aria-label="Ключевые факты">
+                <li class="chip">Москва</li>
+                <li class="chip">5 сообществ</li>
+                <li class="chip">Перевод манги</li>
+                <li class="chip">DeepSeek API</li>
+              </ul>
+
+              <div class="hero-actions">
+                <a class="button button--filled m3-interactive" href="#work">Смотреть работы</a>
+                <a class="button button--tonal m3-interactive" href="#support">Поддержать</a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
