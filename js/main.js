@@ -151,9 +151,30 @@ const SCROLLSPY_LOCK_MS = 1200;
 
 let navigation = null;
 let scrollspyLockUntil = 0;
+let scrollLockY = null;
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function lockBodyScroll() {
+  if (scrollLockY !== null) return;
+
+  scrollLockY = window.scrollY;
+  document.documentElement.classList.add('is-scroll-locked');
+  document.body.classList.add('is-scroll-locked');
+  document.body.style.top = `-${scrollLockY}px`;
+}
+
+function unlockBodyScroll() {
+  if (scrollLockY === null) return;
+
+  const restoreY = scrollLockY;
+  scrollLockY = null;
+  document.documentElement.classList.remove('is-scroll-locked');
+  document.body.classList.remove('is-scroll-locked');
+  document.body.style.top = '';
+  window.scrollTo({ top: restoreY, left: 0, behavior: 'instant' });
 }
 
 function positionMoreMenu() {
@@ -201,6 +222,7 @@ function openMore() {
   } else {
     sheet.setAttribute('open', '');
   }
+  lockBodyScroll();
   moreButton.setAttribute('aria-expanded', 'true');
   if (sheetClose) sheetClose.focus();
 }
@@ -216,6 +238,7 @@ function closeMore({ returnFocus = false } = {}) {
   if (sheetWasOpen) {
     sheet.close();
     moreButton.setAttribute('aria-expanded', 'false');
+    unlockBodyScroll();
   }
 
   if (menuWasOpen) {
@@ -232,7 +255,11 @@ function setActiveSection(id) {
   if (!navigation) return;
 
   const activeHref = `#${id}`;
-  const links = [...navigation.barLinks, ...navigation.railLinks];
+  const links = [
+    ...navigation.barLinks,
+    ...navigation.railLinks,
+    ...navigation.moreLinks
+  ];
   links.forEach((link) => {
     if (link.getAttribute('href') === activeHref) {
       link.setAttribute('aria-current', 'location');
@@ -338,6 +365,10 @@ function initNavigation() {
     sheetClose,
     barLinks: Array.from(bar.querySelectorAll('a[href^="#"]')),
     railLinks: Array.from(rail.querySelectorAll('a[href^="#"]')),
+    moreLinks: [
+      ...Array.from(sheet.querySelectorAll('a[href^="#"]')),
+      ...Array.from(menu.querySelectorAll('[role="menuitem"]'))
+    ],
     menuItems: Array.from(menu.querySelectorAll('[role="menuitem"]'))
   };
 
@@ -372,7 +403,9 @@ function initNavigation() {
   });
 
   sheet.addEventListener('close', () => {
+    if (sheet.open) return;
     moreButton.setAttribute('aria-expanded', 'false');
+    unlockBodyScroll();
   });
 
   sheet.addEventListener('click', (event) => {

@@ -218,8 +218,8 @@
 
 .nav-bar__item[aria-current="location"] .nav-bar__indicator,
 .nav-bar__item.is-active .nav-bar__indicator {
-  background-color: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 
 /* Navigation rail ---------------------------------------------------------- */
@@ -310,8 +310,8 @@
 
 .nav-rail__item[aria-current="location"] .nav-rail__indicator,
 .nav-rail__item.is-active .nav-rail__indicator {
-  background-color: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 
 .nav-rail__label {
@@ -332,9 +332,24 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
+  overscroll-behavior: contain;
   border: 0;
   background-color: transparent;
   color: var(--md-sys-color-on-surface);
+}
+
+/* Body scroll lock --------------------------------------------------------- */
+
+html.is-scroll-locked,
+body.is-scroll-locked {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+body.is-scroll-locked {
+  position: fixed;
+  inset-inline: 0;
+  inline-size: 100%;
 }
 
 .more-sheet::backdrop {

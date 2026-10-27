@@ -11,6 +11,16 @@ test('mobile shows bottom navigation, desktop shows rail', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Основная навигация' })).toBeHidden();
 });
 
+test('active bottom navigation indicator uses primary container', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const indicator = page.getByRole('navigation', { name: 'Основная навигация' })
+    .getByRole('link', { name: 'Главная' })
+    .locator('.nav-bar__indicator');
+  await expect(indicator).toHaveCSS('background-color', 'rgb(213, 227, 255)');
+  await expect(indicator).toHaveCSS('color', 'rgb(0, 29, 54)');
+});
+
 test('More opens a dialog and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -26,6 +36,40 @@ test('More opens a dialog and returns focus', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(more).toBeFocused();
+});
+
+test('sheet locks body scroll and restores the scroll position', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const before = await page.evaluate(() => window.scrollY);
+
+  const more = page.getByRole('navigation', { name: 'Основная навигация' })
+    .getByRole('button', { name: 'Ещё' });
+  await more.click();
+  const dialog = page.getByRole('dialog', { name: 'Ещё' });
+  await expect(dialog).toBeVisible();
+
+  const locked = await page.evaluate(() => {
+    const styles = getComputedStyle(document.body);
+    return {
+      classLocked: document.body.classList.contains('is-scroll-locked'),
+      position: styles.position,
+      overflow: styles.overflow,
+      overscrollBehavior: styles.overscrollBehavior,
+      top: document.body.style.top
+    };
+  });
+  expect(locked.classLocked).toBe(true);
+  expect(locked.position).toBe('fixed');
+  expect(locked.overflow).toBe('hidden');
+  expect(locked.overscrollBehavior).toBe('contain');
+  expect(locked.top).toBe(`-${before}px`);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
 });
 
 test('desktop More opens a menu', async ({ page }) => {
@@ -84,6 +128,33 @@ test('sheet link closes, updates hash, and focuses the heading', async ({ page }
   await expect(heading).toBeInViewport();
   await expect(page.getByRole('navigation', { name: 'Основная навигация' })
     .getByRole('button', { name: 'Ещё' })).toHaveClass(/is-active/);
+});
+
+test('secondary sections mark their More entries current', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+  await nav.getByRole('button', { name: 'Ещё' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Ещё' });
+  await dialog.getByRole('link', { name: 'Yuna' }).click();
+  await expect(page).toHaveURL(/#yuna$/);
+
+  await nav.getByRole('button', { name: 'Ещё' }).click();
+  await expect(dialog.getByRole('link', { name: 'Yuna' })).toHaveAttribute('aria-current', 'location');
+  await expect(dialog.getByRole('link', { name: 'Сетап' })).not.toHaveAttribute('aria-current', 'location');
+  await page.keyboard.press('Escape');
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const rail = page.getByRole('navigation', { name: 'Боковая навигация' });
+  await rail.getByRole('button', { name: 'Ещё' }).click();
+  const menu = page.getByRole('menu', { name: 'Ещё' });
+  await menu.getByRole('menuitem', { name: 'Yuna' }).click();
+  await expect(page).toHaveURL(/#yuna$/);
+
+  await rail.getByRole('button', { name: 'Ещё' }).click();
+  await expect(menu.getByRole('menuitem', { name: 'Yuna' })).toHaveAttribute('aria-current', 'location');
+  await expect(menu.getByRole('menuitem', { name: 'Сетап' })).not.toHaveAttribute('aria-current', 'location');
 });
 
 test('menu closes on escape and outside click', async ({ page }) => {
