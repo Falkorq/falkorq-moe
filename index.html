@@ -1,37 +1,38 @@
-<!doctype html>
-<html lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>falkor</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>falkorq</title>
     <meta
       name="description"
       content="Personal page of Yui / Falkorq. Moscow, 17. Seven years running online communities, manga translation, and photography."
-    />
-    <meta name="theme-color" content="#f8f9ff" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="falkor" />
+    >
+    <meta name="theme-color" content="#f8f9ff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="falkor">
     <meta
       property="og:description"
       content="Personal page of Yui / Falkorq. Moscow, 17. Seven years running online communities, manga translation, and photography."
-    />
-    <meta property="og:image" content="https://falkorq.moe/assets/share-1200x630.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://falkorq.moe/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="falkor" />
+    >
+    <meta property="og:image" content="https://falkorq.moe/assets/share-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://falkorq.moe/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="falkor">
     <meta
       name="twitter:description"
       content="Personal page of Yui / Falkorq. Moscow, 17. Seven years running online communities, manga translation, and photography."
-    />
-    <meta name="twitter:image" content="https://falkorq.moe/assets/share-1200x630.jpg" />
-    <link rel="icon" type="image/png" href="favicon.png?v=20261027-2" />
+    >
+    <meta name="twitter:image" content="https://falkorq.moe/assets/share-1200x630.jpg">
+    <link rel="icon" type="image/png" href="favicon.png?v=20261027-2">
 
-    <link rel="stylesheet" href="css/fonts.css" />
-    <link rel="stylesheet" href="style.css?v=20261027-2" />
-    <link rel="stylesheet" href="personal.css?v=20261027-2" />
-    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
 
     <script>
       try {
@@ -43,837 +44,288 @@
     </script>
   </head>
   <body>
-    <!-- M3 CIRCULAR PROGRESS PRELOADER -->
-    <div id="preloader" class="preloader" aria-hidden="true">
-      <div class="m3-spinner"></div>
-    </div>
+    <a class="skip-link" href="#main-content">Перейти к содержанию</a>
 
-    <!-- SUBTLE AMBIENT COSMOS BACKGROUND -->
-    <canvas id="cosmos-bg" aria-hidden="true"></canvas>
-
-    <!-- ==================================================================
-         M3 TOP APP BAR
-         ================================================================== -->
-    <header class="m3-top-app-bar" id="top-app-bar">
-      <!-- Brand -->
-      <button class="m3-app-bar-brand" data-scroll="hero" type="button" aria-label="Back to top">
-        <span class="m3-brand-title">falkorq</span>
-      </button>
-
-      <!-- Minimalist Navigation Tabs -->
-      <nav class="m3-top-nav-tabs" aria-label="Desktop Navigation">
-        <button class="m3-nav-tab active" data-scroll="hero" type="button">main</button>
-        <button class="m3-nav-tab" data-scroll="about" type="button">about</button>
-        <button class="m3-nav-tab" data-scroll="projects" type="button">work</button>
-        <button class="m3-nav-tab" data-scroll="yuna" type="button">yuna</button>
-        <button class="m3-nav-tab" data-scroll="signals" type="button">signals</button>
-        <button class="m3-nav-tab" data-scroll="setup" type="button">setup</button>
-        <button class="m3-nav-tab" data-scroll="links" type="button">networks</button>
-        <button class="m3-nav-tab" data-scroll="support" type="button">support</button>
-      </nav>
-
-      <!-- Actions -->
-      <div class="m3-app-bar-actions">
-        <!-- Live Moscow Clock Chip -->
-        <div class="m3-chip m3-chip--tonal" id="nav-clock" title="Moscow Standard Time">
-          <span class="material-symbols-rounded icon-16">schedule</span>
-          <span>MOW 00:00:00</span>
-        </div>
-
-        <!-- Music Track Quick Chip -->
-        <button class="m3-chip m3-chip--primary m3-interactive" id="np-track-name" type="button" aria-label="Open current track">
-          <span class="material-symbols-rounded icon-16">equalizer</span>
-          <span>syncing...</span>
+    <header class="top-app-bar" id="top-app-bar">
+      <a class="brand" href="#home">falkorq</a>
+      <div class="top-app-bar__actions">
+        <button
+          class="icon-button theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Переключить тему"
+          aria-pressed="false"
+        >
+          <span class="m3-icon" aria-hidden="true">light_mode</span>
         </button>
-
-        <!-- Theme Toggle Icon Button -->
-        <button class="m3-icon-btn m3-interactive" id="theme-toggle-btn" type="button" aria-label="Toggle theme" title="Toggle dark/light theme">
-          <span class="material-symbols-rounded" id="theme-toggle-icon">light_mode</span>
+        <button
+          class="icon-button app-menu-button"
+          id="app-menu-button"
+          type="button"
+          aria-label="Меню сайта"
+          aria-haspopup="menu"
+          aria-expanded="false"
+        >
+          <span class="m3-icon" aria-hidden="true">more_vert</span>
         </button>
       </div>
     </header>
 
-    <!-- ==================================================================
-         SECTION 1: HERO
-         ================================================================== -->
-    <section id="hero" class="section-wrapper" data-nav="hero">
-      <div class="section-container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="hero-title-group">
-              <h1 class="hero-title md-display-large" id="heroName">FALKORQ</h1>
-              <p class="hero-tagline">Yui Titov · Moscow</p>
-            </div>
+    <nav class="nav-rail" id="nav-rail" aria-label="Боковая навигация">
+      <a class="nav-rail__item" href="#home" aria-current="location">
+        <span class="nav-rail__indicator">
+          <span class="m3-icon" aria-hidden="true">home</span>
+        </span>
+        <span class="nav-rail__label">Главная</span>
+      </a>
+      <a class="nav-rail__item" href="#about">
+        <span class="nav-rail__indicator">
+          <span class="m3-icon" aria-hidden="true">person</span>
+        </span>
+        <span class="nav-rail__label">Обо мне</span>
+      </a>
+      <a class="nav-rail__item" href="#work">
+        <span class="nav-rail__indicator">
+          <span class="m3-icon" aria-hidden="true">work</span>
+        </span>
+        <span class="nav-rail__label">Работы</span>
+      </a>
+      <a class="nav-rail__item" href="#signals">
+        <span class="nav-rail__indicator">
+          <span class="m3-icon" aria-hidden="true">sensors</span>
+        </span>
+        <span class="nav-rail__label">Сигналы</span>
+      </a>
+      <button
+        class="nav-rail__item nav-rail__item--more"
+        id="rail-more-button"
+        type="button"
+        aria-label="Ещё"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="more-menu"
+      >
+        <span class="nav-rail__indicator">
+          <span class="m3-icon" aria-hidden="true">more_horiz</span>
+        </span>
+        <span class="nav-rail__label">Ещё</span>
+      </button>
+    </nav>
 
-            <p class="hero-desc">
-              Seven years cultivating digital communities, managing publishing networks, translating &amp; typesetting manga, and exploring city photography.
-            </p>
-
-            <div class="hero-chips-bar">
-              <span class="m3-chip">
-                <span class="material-symbols-rounded icon-16">location_on</span>
-                <span>Moscow, Russia</span>
-              </span>
-              <span class="m3-chip">
-                <span class="material-symbols-rounded icon-16">cake</span>
-                <span>17 y/o</span>
-              </span>
-              <span class="m3-chip">
-                <span class="material-symbols-rounded icon-16">forum</span>
-                <span>5 Communities</span>
-              </span>
-              <span class="m3-chip">
-                <span class="material-symbols-rounded icon-16">translate</span>
-                <span>Scanlation</span>
-              </span>
-            </div>
-
-            <div class="hero-actions">
-              <button class="m3-btn m3-btn--filled" data-scroll="projects" type="button">
-                <span>Explore Work</span>
-                <span class="material-symbols-rounded icon-18">arrow_forward</span>
-              </button>
-              <button class="m3-btn m3-btn--outlined" data-scroll="support" type="button">
-                <span class="material-symbols-rounded icon-18">volunteer_activism</span>
-                <span>Support</span>
-              </button>
-            </div>
-          </div>
-
-          <figure class="hero-art-card">
-            <img
-              class="hero-art-img"
-              src="assets/vanilla-hero.jpg"
-              alt="Vanilla from Nekopara"
-              width="640"
-              height="640"
-            />
-            <figcaption class="hero-art-caption">
-              <span>Vanilla · Nekopara</span>
-            </figcaption>
-          </figure>
+    <main id="main-content" tabindex="-1">
+      <section class="section section--home" id="home" data-section="home" aria-labelledby="home-title">
+        <div class="container">
+          <h1 class="hero-title" id="home-title">FALKORQ</h1>
+          <!-- Задача 6: арт-карточка, текст, чипы и кнопки главной. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 2: ABOUT
-         ================================================================== -->
-    <section id="about" class="section-wrapper" data-nav="about">
-      <div class="section-container">
-        <header class="section-header">
-          <div class="section-title-wrap">
-            <div>
-              <h2 class="section-title md-headline-medium">About Yui</h2>
-              <p class="section-subtitle">Background, digital community administration, and typography</p>
-            </div>
-          </div>
-        </header>
-
-        <div class="about-grid">
-          <!-- Portrait Card -->
-          <figure class="about-portrait-card m3-card m3-card--outlined">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="assets/portrait-640.webp?v=20261027-2 640w, assets/portrait-1080.webp?v=20261027-2 1080w"
-                sizes="(min-width: 969px) 420px, calc(100vw - 60px)"
-              />
-              <img
-                class="about-portrait-img"
-                src="assets/portrait.jpg?v=20261027-2"
-                alt="Vanilla by the sea"
-                loading="lazy"
-                width="640"
-                height="640"
-              />
-            </picture>
-            <figcaption class="about-portrait-caption">
-              <span>Vanilla · Nekopara</span>
-            </figcaption>
-          </figure>
-
-          <!-- Biography & Feature Cards -->
-          <div class="about-info-col">
-            <article class="m3-card m3-card--elevated about-lead-card">
-              <h3 class="about-lead-title md-headline-small">Hi, I'm Yui.</h3>
-              <p class="about-lead-desc md-body-large">
-                I build and run digital communities. Focused on maintaining disciplined publishing pipelines, authentic audience engagement, and high-fidelity manga scanlation releases.
-              </p>
-              <div class="hero-chips-bar" style="margin-top: 6px;">
-                <span class="m3-chip m3-chip--tonal">17 years old</span>
-                <span class="m3-chip m3-chip--tonal">Moscow, Russia</span>
-                <span class="m3-chip m3-chip--tonal">Russian / English</span>
-              </div>
-            </article>
-
-            <div class="about-details-row">
-              <article class="m3-card m3-card--filled about-feature-card">
-                <h4 class="about-feature-title">Community Leadership</h4>
-                <p class="md-body-medium" style="color: var(--md-sys-color-on-surface-variant); line-height: 1.5;">
-                  Seven years running five Telegram channels: content strategy, daily release schedules, and community culture growth.
-                </p>
-              </article>
-
-              <article class="m3-card m3-card--filled about-feature-card">
-                <h4 class="about-feature-title">Creative Typography</h4>
-                <p class="md-body-medium" style="color: var(--md-sys-color-on-surface-variant); line-height: 1.5;">
-                  Manga typesetting, lettering, cleaning, and distribution pipelines across three independent scanlation teams.
-                </p>
-              </article>
-            </div>
-          </div>
+      <section class="section" id="about" data-section="about" aria-labelledby="about-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="about-title">Обо мне</h2>
+          </header>
+          <!-- Задача 7: портрет, вводный текст и три карточки. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 3: WORK & PROJECTS
-         ================================================================== -->
-    <section id="projects" class="section-wrapper" data-nav="projects">
-      <div class="section-container">
-        <header class="section-header">
-          <div class="section-title-wrap">
-            <div>
-              <h2 class="section-title md-headline-medium">Work &amp; Projects</h2>
-              <p class="section-subtitle">Active media networks and scanlation groups</p>
-            </div>
-          </div>
-        </header>
-
-        <div class="projects-layout">
-          <!-- Group 1: Media Management -->
-          <div class="projects-group">
-            <span class="projects-group-label">Management</span>
-
-            <article class="m3-card m3-card--outlined project-row">
-              <div class="project-info">
-                <h3 class="project-name">AstreaMedia</h3>
-                <p class="project-desc">Media network management, asset curation, and publishing pipeline.</p>
-              </div>
-              <span class="m3-badge m3-badge--primary">Manager</span>
-            </article>
-
-            <article class="m3-card m3-card--outlined project-row">
-              <div class="project-info">
-                <h3 class="project-name">Seimei</h3>
-                <p class="project-desc">Telegram publication network, daily scheduling, and community engagement.</p>
-              </div>
-              <span class="m3-badge m3-badge--primary">Manager</span>
-            </article>
-          </div>
-
-          <!-- Group 2: Translation & Typography -->
-          <div class="projects-group">
-            <span class="projects-group-label">Translation &amp; Typography</span>
-
-            <article class="m3-card m3-card--outlined project-row">
-              <div class="project-info">
-                <h3 class="project-name">Titans of Loneliness</h3>
-                <p class="project-desc">Scanlation pipeline: translation, cleaning, typesetting, and release distribution.</p>
-              </div>
-              <span class="m3-badge m3-badge--secondary">Co-founder</span>
-            </article>
-
-            <article class="m3-card m3-card--outlined project-row">
-              <div class="project-info">
-                <h3 class="project-name">DiwineWaifus</h3>
-                <p class="project-desc">Scanlation pipeline: translation, cleaning, typesetting, and release distribution.</p>
-              </div>
-              <span class="m3-badge m3-badge--secondary">Co-founder</span>
-            </article>
-
-            <article class="m3-card m3-card--outlined project-row">
-              <div class="project-info">
-                <h3 class="project-name">LilithTeam</h3>
-                <p class="project-desc">Manga typography and release typesetting.</p>
-              </div>
-              <span class="m3-badge m3-badge--secondary">Member</span>
-            </article>
-          </div>
-
-          <!-- Artwork Break -->
-          <figure class="project-break-card m3-card m3-card--elevated">
-            <img
-              class="project-break-img"
-              src="assets/vanilla-projects.jpg"
-              alt="Vanilla with blue roses in her hair"
-              loading="lazy"
-              width="640"
-              height="360"
-            />
-            <figcaption class="project-break-caption">
-              <span>Vanilla · Nekopara</span>
-            </figcaption>
-          </figure>
+      <section class="section" id="work" data-section="work" aria-labelledby="work-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="work-title">Работы</h2>
+          </header>
+          <!-- Задача 8: проекты, роли и арт-вставка. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 4: YUNA
-         ================================================================== -->
-    <section id="yuna" class="section-wrapper" data-nav="yuna">
-      <div class="section-container">
-        <header class="section-header">
-          <div class="section-title-wrap">
-            <div>
-              <h2 class="section-title md-headline-medium">yuna of falkor</h2>
-              <p class="section-subtitle">Together since June 1, 2025</p>
-            </div>
-          </div>
-        </header>
-
-        <div class="yuna-grid">
-          <!-- Counter Card -->
-          <div class="m3-card m3-card--elevated yuna-counter-card">
-            <span class="yuna-counter-number font-mono" id="yuna-days">000</span>
-            <span class="yuna-counter-label">Days Together</span>
-          </div>
-
-          <!-- Note & Photo Card -->
-          <article class="m3-card m3-card--outlined yuna-note-card">
-            <figure class="yuna-photo-frame">
-              <picture>
-                <source
-                  type="image/webp"
-                  srcset="assets/hero-640.webp?v=20261027-2 640w, assets/hero-1080.webp?v=20261027-2 1080w"
-                  sizes="(min-width: 969px) 440px, calc(100vw - 60px)"
-                />
-                <img
-                  class="yuna-photo-img"
-                  src="assets/hero.jpg?v=20261027-2"
-                  alt="Vanilla with swim ring"
-                  loading="lazy"
-                  width="640"
-                  height="400"
-                />
-              </picture>
-            </figure>
-            <p class="yuna-note-body">
-              A serene chapter filled with warmth, mutual support, and infinite inspiration.
-            </p>
-            <div class="yuna-sign-line">
-              <span class="material-symbols-rounded icon-18">favorite</span>
-              <span>Yui &amp; Yuna · Falkor</span>
-            </div>
-          </article>
+      <section class="section" id="yuna" data-section="yuna" aria-labelledby="yuna-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="yuna-title">Yuna</h2>
+          </header>
+          <!-- Задача 9: счётчик дней, фото и заметка. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 5: SIGNALS & ACTIVITY
-         ================================================================== -->
-    <section id="signals" class="section-wrapper" data-nav="signals">
-      <div class="section-container">
-        <header class="section-header">
-          <div class="section-title-wrap">
-            <div>
-              <h2 class="section-title md-headline-medium">Signals &amp; Live Activity</h2>
-              <p class="section-subtitle">Real-time music telemetry and current focus</p>
-            </div>
-          </div>
-        </header>
-
-        <div class="signals-layout">
-          <div class="signals-split-grid">
-            <!-- stats.fm Media Card -->
-            <article class="m3-card m3-card--elevated now-playing-card">
-              <div class="np-header">
-                <span class="m3-badge m3-badge--primary">
-                  <span class="m3-live-dot"></span>
-                  Live stats.fm Feed
-                </span>
-                <span class="np-timestamp" id="now-playing-source">waiting for signal...</span>
-              </div>
-
-              <div class="np-content-row">
-                <div class="np-album-thumb">
-                  <img
-                    class="np-album-img"
-                    id="now-playing-cover"
-                    alt="Album art"
-                    hidden
-                  />
-                  <span class="material-symbols-rounded icon-28 np-album-placeholder" id="now-playing-cover-fallback">music_note</span>
-                </div>
-
-                <div class="np-meta-text">
-                  <h3 class="np-title" id="now-playing-track">Syncing with stats.fm...</h3>
-                  <p class="np-artist" id="now-playing-artist">Connecting to profile stream</p>
-                </div>
-              </div>
-
-              <div>
-                <a
-                  class="m3-btn m3-btn--tonal"
-                  id="now-playing-link"
-                  href="https://stats.fm/user/falkorq"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span class="material-symbols-rounded icon-18">open_in_new</span>
-                  <span>Open Track</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Currently Status Col -->
-            <div class="state-cards-col">
-              <div class="m3-card m3-card--outlined state-card">
-                <span class="state-category-name">Watching</span>
-                <span class="state-active-val" id="current-watching">Serial Experiments Lain</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined state-card">
-                <span class="state-category-name">Reading</span>
-                <span class="state-active-val" id="current-reading">Independent translation work</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined state-card">
-                <span class="state-category-name">Listening</span>
-                <span class="state-active-val" id="current-listening">Loading recent track</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Rotating Quote Card -->
-          <article class="m3-card m3-card--outlined quote-card">
-            <div class="quote-body">
-              <blockquote class="quote-verse" id="quote-text">
-                "No matter where you go, everyone's connected."
-              </blockquote>
-              <cite class="quote-cite" id="quote-source">Serial Experiments Lain</cite>
-            </div>
-            <img
-              class="quote-art-thumb"
-              src="assets/vanilla-signals.jpg"
-              alt="Vanilla looking softly"
-              loading="lazy"
-              width="130"
-              height="130"
-            />
-          </article>
+      <section class="section" id="signals" data-section="signals" aria-labelledby="signals-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="signals-title">Сигналы</h2>
+          </header>
+          <!-- Задача 10: stats.fm, статусы, часы и цитата. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 6: SETUP
-         ================================================================== -->
-    <section id="setup" class="section-wrapper" data-nav="setup">
-      <div class="section-container">
-        <header class="section-header">
-          <div class="section-title-wrap">
-            <img class="section-mascot-avatar" src="assets/vanilla-setup.jpg" alt="" loading="lazy" />
-            <div>
-              <h2 class="section-title md-headline-medium">Setup &amp; Specifications</h2>
-              <p class="section-subtitle">Primary workstation and mobile environment</p>
-            </div>
-          </div>
-        </header>
-
-        <div class="setup-cards-grid">
-          <!-- Workstation Card -->
-          <article class="m3-card m3-card--elevated spec-category-card">
-            <div class="spec-category-head">
-              <span class="md-title-medium" style="color: var(--md-sys-color-primary); font-weight: 600;">Workstation</span>
-              <span class="m3-badge m3-badge--primary">Daily Driver</span>
-            </div>
-
-            <div class="spec-items-list">
-              <div class="spec-row-entry">
-                <span class="spec-param-name">CPU</span>
-                <span class="spec-param-val font-mono">Intel Xeon E5-2680 v4 (14 cores)</span>
-              </div>
-              <div class="spec-row-entry">
-                <span class="spec-param-name">RAM</span>
-                <span class="spec-param-val font-mono">32 GB DDR4, quad channel</span>
-              </div>
-              <div class="spec-row-entry">
-                <span class="spec-param-name">GPU</span>
-                <span class="spec-param-val font-mono">Palit GeForce GTX 1060 6 GB</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Mobile Devices Card -->
-          <article class="m3-card m3-card--elevated spec-category-card">
-            <div class="spec-category-head">
-              <span class="md-title-medium" style="color: var(--md-sys-color-secondary); font-weight: 600;">Mobile Devices</span>
-              <span class="m3-badge m3-badge--secondary">Handhelds</span>
-            </div>
-
-            <div class="spec-items-list">
-              <div class="spec-row-entry">
-                <span class="spec-param-name">Xiaomi 13</span>
-                <div style="text-align: right;">
-                  <span class="spec-param-val font-mono">12 GB RAM / 512 GB</span>
-                  <span class="spec-os-info font-mono">Xiaomi.eu · HyperOS 3</span>
-                </div>
-              </div>
-              <div class="spec-row-entry">
-                <span class="spec-param-name">Samsung Galaxy A06</span>
-                <span class="spec-param-val font-mono">6 GB RAM / 128 GB</span>
-              </div>
-              <div class="spec-row-entry">
-                <span class="spec-param-name">iPhone 8</span>
-                <span class="spec-param-val font-mono">64 GB · jailbroken</span>
-              </div>
-            </div>
-          </article>
+      <section class="section" id="setup" data-section="setup" aria-labelledby="setup-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="setup-title">Сетап</h2>
+          </header>
+          <!-- Задача 11: рабочая станция, телефоны и инструменты. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 7: NETWORKS & LINKS
-         ================================================================== -->
-    <section id="links" class="section-wrapper" data-nav="links">
-      <div class="section-container">
-        <header class="section-header">
-          <div class="section-title-wrap">
-            <img class="section-mascot-avatar" src="assets/vanilla-links.jpg" alt="" loading="lazy" />
-            <div>
-              <h2 class="section-title md-headline-medium">Find Me Elsewhere</h2>
-              <p class="section-subtitle">Digital presence, social platforms, and community profiles</p>
-            </div>
-          </div>
-        </header>
-
-        <div class="networks-layout">
-          <!-- Telegram Ecosystem -->
-          <div class="network-group">
-            <h3 class="network-group-title">Telegram Ecosystem</h3>
-
-            <div class="network-cards-grid">
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/falkorq">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Main Account</span>
-                  <span class="link-handle-display">@falkorq</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/maybefalkor">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Channel</span>
-                  <span class="link-handle-display">maybefalkor</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/kuraihane">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Second Account</span>
-                  <span class="link-handle-display">@kuraihane</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/anonaskbot?start=falkorq">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Anonymous Questions</span>
-                  <span class="link-handle-display">anonaskbot</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/PLFLK">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">FLAC Playlist</span>
-                  <span class="link-handle-display">PLFLK</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Social Platforms -->
-          <div class="network-group">
-            <h3 class="network-group-title">Social Platforms</h3>
-
-            <div class="network-cards-grid">
-              <!-- Discord Copy Card -->
-              <div class="m3-card m3-card--outlined link-entry-card copyable" data-copy="f.lkr" title="Click to copy Discord handle">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Discord (click to copy)</span>
-                  <span class="link-handle-display font-mono">f.lkr</span>
-                </div>
-                <span class="material-symbols-rounded card-action-icon" style="color: var(--md-sys-color-primary);">content_copy</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://m.vk.com/dasterov">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">VKontakte</span>
-                  <span class="link-handle-display">dasterov</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://www.tiktok.com/@endomiq?_r=1&amp;_t=ZS-94Rl9D6PkyO">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">TikTok</span>
-                  <span class="link-handle-display">@endomiq</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://open.spotify.com/user/31rd5pyraglfe2vuvjmtslg5a7ha?si=d-zhfBvcTh2iLE1wm6eLnQ">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Spotify</span>
-                  <span class="link-handle-display">public profile</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://www.instagram.com/falkorq/profilecard/?igsh=MWp3MGFqejhqNm5p">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Instagram</span>
-                  <span class="link-handle-display">@falkorq</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Anime & Manga Profiles -->
-          <div class="network-group">
-            <h3 class="network-group-title">Anime &amp; Manga Profiles</h3>
-
-            <div class="network-cards-grid">
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://anixartapp.com/profile/2273934">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Anixart</span>
-                  <span class="link-handle-display font-mono">2273934</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://shikimori.one/Falkorq">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Shikimori</span>
-                  <span class="link-handle-display">Falkorq</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://mangalib.me/ru/user/7000046">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">MangaLib</span>
-                  <span class="link-handle-display font-mono">7000046</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://myanimelist.net/profile/falkorq">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">MyAnimeList</span>
-                  <span class="link-handle-display">falkorq</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-            </div>
-          </div>
+      <section class="section" id="networks" data-section="networks" aria-labelledby="networks-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="networks-title">Сети</h2>
+          </header>
+          <!-- Задача 12: контакты, профили и копирование. -->
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================================================================
-         SECTION 8: SUPPORT
-         ================================================================== -->
-    <section id="support" class="section-wrapper" data-nav="support">
-      <div class="section-container">
-        <div class="m3-card m3-card--elevated support-shell-card">
-          <div class="support-top-area">
-            <div class="section-title-wrap">
-              <img class="section-mascot-avatar" src="assets/vanilla-support.jpg" alt="" loading="lazy" />
-              <div>
-                <h2 class="section-title md-headline-medium">Support &amp; Donations</h2>
-                <p class="section-subtitle">
-                  Copy a direct wallet address or open a Telegram payment link. TON preferred.
-                </p>
-              </div>
-            </div>
-            <span class="m3-badge m3-badge--tertiary">Direct Addresses</span>
-          </div>
-
-          <!-- Wallets -->
-          <div class="wallets-cards-grid">
-            <div
-              class="wallet-tile copyable"
-              data-copy="UQAUYIuLb0QuCONNoDoH6Q0IQn-MD7Xmhy8-Qdlk1uOecIa-"
-              title="Click to copy TON address"
-            >
-              <div class="wallet-content-block">
-                <span class="wallet-currency-name">TON (Preferred)</span>
-                <span class="wallet-short-hash">UQAUYIuLb0QuCONNoDo...Qdlk1uOecIa-</span>
-              </div>
-              <span class="material-symbols-rounded wallet-action-icon">content_copy</span>
-            </div>
-
-            <div
-              class="wallet-tile copyable"
-              data-copy="TVqZm7VYQTk6rUZLn3MTBKVU6K3EGdKv7F"
-              title="Click to copy USDT TRC20 address"
-            >
-              <div class="wallet-content-block">
-                <span class="wallet-currency-name">USDT (TRC20)</span>
-                <span class="wallet-short-hash">TVqZm7VYQTk6rU...6K3EGdKv7F</span>
-              </div>
-              <span class="material-symbols-rounded wallet-action-icon">content_copy</span>
-            </div>
-
-            <div
-              class="wallet-tile copyable"
-              data-copy="UQBMcNt9SLaOxz8aJhJmEXXP_qNUrTztZy_ngVyE2FnenCDS"
-              title="Click to copy USDT TON address"
-            >
-              <div class="wallet-content-block">
-                <span class="wallet-currency-name">USDT (TON)</span>
-                <span class="wallet-short-hash">UQBMcNt9SLaOxz8aJhJ...gVyE2FnenCDS</span>
-              </div>
-              <span class="material-symbols-rounded wallet-action-icon">content_copy</span>
-            </div>
-          </div>
-
-          <!-- Telegram Invoices -->
-          <div class="invoices-block">
-            <span style="color: var(--md-sys-color-secondary); font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">
-              Reusable Telegram Invoices
-            </span>
-            <div class="invoices-row">
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/send?start=IVYPbNupMYK5">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">Telegram Send Bot</span>
-                  <span class="link-handle-display">t.me/send?start=IVYPbNupMYK5</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-
-              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ">
-                <div class="link-entry-text">
-                  <span class="link-category-tag">xRocket Invoicing</span>
-                  <span class="link-handle-display">t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ</span>
-                </div>
-                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Colophon -->
-          <div class="colophon-strip">
-            <span><strong>Falkorq / Yui Titov</strong> · Moscow, Russia</span>
-            <a href="https://t.me/falkorq" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 4px;">
-              <span>t.me/falkorq</span>
-              <span class="material-symbols-rounded icon-16">arrow_outward</span>
-            </a>
-          </div>
+      <section class="section" id="support" data-section="support" aria-labelledby="support-title">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="support-title">Поддержка</h2>
+          </header>
+          <!-- Задача 13: кошельки, инвойсы и colophon. -->
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- ==================================================================
-         SITE FOOTER
-         ================================================================== -->
-    <footer class="m3-site-footer">
-      <div class="footer-inner-wrap">
-        <div>
-          <span style="font-weight: 600; color: var(--md-sys-color-on-surface);">FALKORQ</span>
-          <span style="margin: 0 8px; color: var(--md-sys-color-outline-variant);">·</span>
-          <span style="color: var(--md-sys-color-on-surface-variant);">Yui Titov · Moscow, Russia</span>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="site-footer__name">falkorq</span>
+          <span class="site-footer__owner">Yui Titov · Москва</span>
         </div>
 
-        <div class="footer-quote-text">
-          <span id="footer-quote-text">"No matter where you go, everyone's connected."</span>
-          <span style="color: var(--md-sys-color-primary);" id="footer-quote-source">Serial Experiments Lain</span>
-        </div>
+        <figure class="site-footer__quote">
+          <blockquote>
+            <p>No matter where you go, everyone's connected.</p>
+          </blockquote>
+          <figcaption>Serial Experiments Lain</figcaption>
+        </figure>
 
-        <button class="m3-btn m3-btn--text" data-scroll="hero" type="button" aria-label="Back to top">
-          <span class="material-symbols-rounded icon-16">arrow_upward</span>
-          <span>Back to Top</span>
+        <nav class="site-footer__links" aria-label="Ссылки в подвале">
+          <a href="https://github.com/Falkorq" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:qq@nyaaa.moe">qq@nyaaa.moe</a>
+        </nav>
+
+        <button class="site-footer__top" id="back-to-top" type="button">
+          <span class="m3-icon" aria-hidden="true">arrow_upward</span>
+          <span>Наверх</span>
         </button>
       </div>
     </footer>
 
-    <!-- ==================================================================
-         M3 FLOATING ACTION BUTTON (FAB)
-         ================================================================== -->
-    <button class="m3-fab is-hidden" id="back-to-top-fab" type="button" aria-label="Back to top" title="Back to top">
-      <span class="material-symbols-rounded">arrow_upward</span>
-      <span style="font-size: 0.85rem; font-weight: 600;">Top</span>
-    </button>
-
-    <!-- ==================================================================
-         M3 MOBILE BOTTOM NAVIGATION BAR
-         ================================================================== -->
-    <nav class="m3-bottom-nav" aria-label="Mobile Navigation">
-      <div class="m3-bottom-nav-item active" data-scroll="hero" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">home</span>
-        </div>
-        <span>Main</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="about" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">person</span>
-        </div>
-        <span>About</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="projects" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">work</span>
-        </div>
-        <span>Work</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="yuna" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">favorite</span>
-        </div>
-        <span>Yuna</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="signals" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">radar</span>
-        </div>
-        <span>Signals</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="setup" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">devices</span>
-        </div>
-        <span>Setup</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="links" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">public</span>
-        </div>
-        <span>Links</span>
-      </div>
-
-      <div class="m3-bottom-nav-item" data-scroll="support" role="button" tabindex="0">
-        <div class="m3-bottom-nav-pill">
-          <span class="material-symbols-rounded">volunteer_activism</span>
-        </div>
-        <span>Support</span>
-      </div>
+    <nav class="nav-bar" id="nav-bar" aria-label="Основная навигация">
+      <a class="nav-bar__item" href="#home" aria-current="location">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">home</span>
+        </span>
+        <span class="nav-bar__label">Главная</span>
+      </a>
+      <a class="nav-bar__item" href="#about">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">person</span>
+        </span>
+        <span class="nav-bar__label">Обо мне</span>
+      </a>
+      <a class="nav-bar__item" href="#work">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">work</span>
+        </span>
+        <span class="nav-bar__label">Работы</span>
+      </a>
+      <a class="nav-bar__item" href="#signals">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">sensors</span>
+        </span>
+        <span class="nav-bar__label">Сигналы</span>
+      </a>
+      <button
+        class="nav-bar__item nav-bar__item--more"
+        id="more-button"
+        type="button"
+        aria-label="Ещё"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="more-sheet"
+      >
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">more_horiz</span>
+        </span>
+        <span class="nav-bar__label">Ещё</span>
+      </button>
     </nav>
 
-    <!-- ==================================================================
-         M3 FLOATING SNACKBAR
-         ================================================================== -->
-    <div class="m3-snackbar" id="m3-snackbar" role="status" aria-live="polite">
-      <span id="m3-snackbar-text">Copied to clipboard</span>
-      <button class="m3-snackbar-action" id="m3-snackbar-action" type="button">DISMISS</button>
+    <dialog class="more-sheet" id="more-sheet" aria-modal="true" aria-labelledby="more-sheet-title">
+      <div class="more-sheet__surface">
+        <div class="more-sheet__handle" aria-hidden="true"></div>
+        <div class="more-sheet__header">
+          <h2 class="more-sheet__title" id="more-sheet-title">Ещё</h2>
+          <button class="icon-button more-sheet__close" id="more-sheet-close" type="button" aria-label="Закрыть">
+            <span class="m3-icon" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="more-sheet__subtitle">Разделы, которые не поместились в нижнюю панель</p>
+        <ul class="more-sheet__list">
+          <li>
+            <a class="more-sheet__item" href="#yuna">
+              <span class="more-sheet__icon">
+                <span class="m3-icon" aria-hidden="true">favorite</span>
+              </span>
+              <span class="more-sheet__label">Yuna</span>
+              <span class="more-sheet__description">Дни вместе и заметки</span>
+            </a>
+          </li>
+          <li>
+            <a class="more-sheet__item" href="#setup">
+              <span class="more-sheet__icon">
+                <span class="m3-icon" aria-hidden="true">devices</span>
+              </span>
+              <span class="more-sheet__label">Сетап</span>
+              <span class="more-sheet__description">Железо и инструменты</span>
+            </a>
+          </li>
+          <li>
+            <a class="more-sheet__item" href="#networks">
+              <span class="more-sheet__icon">
+                <span class="m3-icon" aria-hidden="true">public</span>
+              </span>
+              <span class="more-sheet__label">Сети</span>
+              <span class="more-sheet__description">Контакты и профили</span>
+            </a>
+          </li>
+          <li>
+            <a class="more-sheet__item" href="#support">
+              <span class="more-sheet__icon">
+                <span class="m3-icon" aria-hidden="true">volunteer_activism</span>
+              </span>
+              <span class="more-sheet__label">Поддержка</span>
+              <span class="more-sheet__description">Кошельки и инвойсы</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </dialog>
+
+    <div class="more-menu" id="more-menu" role="menu" aria-label="Ещё" hidden>
+      <a class="more-menu__item" href="#yuna" role="menuitem">
+        <span class="m3-icon" aria-hidden="true">favorite</span>
+        <span>Yuna</span>
+      </a>
+      <a class="more-menu__item" href="#setup" role="menuitem">
+        <span class="m3-icon" aria-hidden="true">devices</span>
+        <span>Сетап</span>
+      </a>
+      <a class="more-menu__item" href="#networks" role="menuitem">
+        <span class="m3-icon" aria-hidden="true">public</span>
+        <span>Сети</span>
+      </a>
+      <a class="more-menu__item" href="#support" role="menuitem">
+        <span class="m3-icon" aria-hidden="true">volunteer_activism</span>
+        <span>Поддержка</span>
+      </a>
     </div>
 
-    <script src="script.js?v=20261027-2" defer></script>
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="snackbar__text" id="snackbar-text"></span>
+      <button class="snackbar__action" id="snackbar-action" type="button">Закрыть</button>
+    </div>
+
+    <script src="js/main.js" defer></script>
   </body>
 </html>
