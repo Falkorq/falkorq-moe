@@ -182,6 +182,7 @@ function initYunaCounter() {
 
 /* Signals ------------------------------------------------------------------ */
 
+const MOSCOW_TIME_ZONE = 'Europe/Moscow';
 const STATS_FM_PROFILE = 'https://stats.fm/user/falkorq';
 const STATS_FM_RECENT_URL = 'https://api.stats.fm/api/v1/users/falkorq/streams/recent';
 const RECENT_TRACK_CACHE_KEY = 'falkorq-recent-track-v1';
@@ -220,14 +221,51 @@ function readCachedTrack() {
   return null;
 }
 
-function formatTrackTime(value) {
+function formatMoscowTime(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
 
   return new Intl.DateTimeFormat('ru-RU', {
+    timeZone: MOSCOW_TIME_ZONE,
     hour: '2-digit',
     minute: '2-digit'
   }).format(date);
+}
+
+function formatMoscowDayKey(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: MOSCOW_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(date);
+}
+
+function formatCachedTrackSource(track) {
+  if (!track.fetchedAt) return 'Кэш stats.fm';
+
+  const date = new Date(track.fetchedAt);
+  const time = formatMoscowTime(date);
+  if (!time) return 'Кэш stats.fm';
+
+  if (formatMoscowDayKey(date) === formatMoscowDayKey(new Date())) {
+    return `Кэш от ${time}`;
+  }
+
+  const day = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: MOSCOW_TIME_ZONE,
+    day: '2-digit',
+    month: '2-digit'
+  }).format(date);
+  return `Кэш от ${day}, ${time}`;
+}
+
+function formatFreshTrackSource(track) {
+  const time = formatMoscowTime(track.fetchedAt);
+  return time ? `Обновлено в ${time}` : 'Обновлено';
 }
 
 function setNowPlayingCover(image) {
@@ -258,9 +296,9 @@ function renderNowPlaying(track, { cached = false } = {}) {
 
   const source = document.getElementById('now-playing-source');
   if (source) {
-    const time = formatTrackTime(track.endTime);
-    const label = cached ? 'Кэш stats.fm' : 'stats.fm';
-    source.textContent = time ? `${label} · ${time}` : label;
+    source.textContent = cached
+      ? formatCachedTrackSource(track)
+      : formatFreshTrackSource(track);
   }
 
   const link = document.getElementById('now-playing-link');
@@ -333,7 +371,8 @@ async function fetchRecentTrack() {
       artist,
       image: item.track.albums?.[0]?.image || '',
       url: spotifyId ? `https://open.spotify.com/track/${spotifyId}` : STATS_FM_PROFILE,
-      endTime: item.endTime || ''
+      endTime: item.endTime || '',
+      fetchedAt: new Date().toISOString()
     };
 
     renderNowPlaying(track);
@@ -385,7 +424,7 @@ function initClock() {
   if (!clock) return;
 
   const formatter = new Intl.DateTimeFormat('ru-RU', {
-    timeZone: 'Europe/Moscow',
+    timeZone: MOSCOW_TIME_ZONE,
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
