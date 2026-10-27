@@ -146,12 +146,27 @@ function initAppMenu() {
 const YUNA_START = new Date('2025-06-01T00:00:00+03:00').getTime();
 const DAY_MS = 86400000;
 
+function yunaDayLabel(days) {
+  const lastTwo = days % 100;
+  const last = days % 10;
+
+  if (last === 1 && lastTwo !== 11) return 'день вместе';
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'дня вместе';
+  return 'дней вместе';
+}
+
 function updateYunaCounter() {
   const value = document.getElementById('yuna-days');
   if (!value) return;
 
   const elapsed = Date.now() - YUNA_START;
-  value.textContent = String(Math.max(0, Math.floor(elapsed / DAY_MS)));
+  const days = Math.max(0, Math.floor(elapsed / DAY_MS));
+  value.textContent = String(days);
+
+  const label = document.getElementById('yuna-label');
+  if (label) {
+    label.textContent = yunaDayLabel(days);
+  }
 }
 
 function initYunaCounter() {

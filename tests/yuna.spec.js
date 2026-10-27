@@ -1,5 +1,14 @@
 import { test, expect } from './fixtures.js';
 
+function yunaDayLabel(days) {
+  const lastTwo = days % 100;
+  const last = days % 10;
+
+  if (last === 1 && lastTwo !== 11) return 'день вместе';
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'дня вместе';
+  return 'дней вместе';
+}
+
 test('Yuna counter matches days since 2025-06-01', async ({ page }) => {
   await page.goto('/');
   const expected = await page.evaluate(() => {
@@ -7,6 +16,7 @@ test('Yuna counter matches days since 2025-06-01', async ({ page }) => {
     return Math.max(0, Math.floor((Date.now() - since) / 86400000));
   });
   await expect(page.locator('#yuna-days')).toHaveText(String(expected));
+  await expect(page.locator('#yuna-label')).toHaveText(yunaDayLabel(expected));
 });
 
 test('Yuna keeps photo and note', async ({ page }) => {
@@ -20,7 +30,7 @@ test('Yuna shows subtitle, sign, and photo assets', async ({ page }) => {
   await page.goto('/');
   const section = page.locator('#yuna');
   await expect(section.getByText('Вместе с 1 июня 2025')).toBeVisible();
-  await expect(section.getByText('дней вместе')).toBeVisible();
+  await expect(section.locator('#yuna-label')).toBeVisible();
   await expect(section.getByText('Yui & Yuna · Falkor')).toBeVisible();
 
   const source = section.locator('.yuna-photo source');
@@ -33,11 +43,18 @@ test('Yuna shows subtitle, sign, and photo assets', async ({ page }) => {
   const image = section.locator('.yuna-photo img');
   await expect(image).toHaveAttribute('src', 'assets/hero.jpg');
   await expect(image).toHaveAttribute('alt', 'Vanilla с надувным кругом');
-  await expect(image).toHaveAttribute('width', '640');
-  await expect(image).toHaveAttribute('height', '400');
+  await expect(image).toHaveAttribute('width', '1080');
+  await expect(image).toHaveAttribute('height', '1080');
   await expect(image).toHaveAttribute('loading', 'lazy');
   await expect(image).toHaveAttribute('decoding', 'async');
   await expect(section.locator('.yuna-photo__caption')).toHaveText('Vanilla · NEKOPARA');
+});
+
+test('Yuna photo loads from its sources', async ({ page }) => {
+  await page.goto('/');
+  const image = page.locator('.yuna-photo img');
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate((node) => node.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('Yuna stacks cards on mobile', async ({ page }) => {
