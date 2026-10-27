@@ -50,6 +50,18 @@ function initTheme() {
   });
 }
 
+function initTopAppBar() {
+  const bar = document.getElementById('top-app-bar');
+  if (!bar) return;
+
+  function updateScrollState() {
+    bar.classList.toggle('is-scrolled', window.scrollY > 0);
+  }
+
+  updateScrollState();
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+}
+
 function initAppMenu() {
   const button = document.getElementById('app-menu-button');
   const menu = document.getElementById('app-menu');
@@ -131,6 +143,7 @@ function initAppMenu() {
 
 function init() {
   initTheme();
+  initTopAppBar();
   initAppMenu();
 }
 

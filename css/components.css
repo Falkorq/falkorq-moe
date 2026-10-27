@@ -20,6 +20,10 @@
   color: var(--md-sys-color-on-surface);
 }
 
+.top-app-bar.is-scrolled {
+  background-color: var(--md-sys-color-surface-container);
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
