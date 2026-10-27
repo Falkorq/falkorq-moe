@@ -180,6 +180,299 @@ function initYunaCounter() {
   });
 }
 
+/* Signals ------------------------------------------------------------------ */
+
+const STATS_FM_PROFILE = 'https://stats.fm/user/falkorq';
+const STATS_FM_RECENT_URL = 'https://api.stats.fm/api/v1/users/falkorq/streams/recent';
+const RECENT_TRACK_CACHE_KEY = 'falkorq-recent-track-v1';
+const STATS_FM_POLL_MS = 300000;
+const QUOTE_ROTATION_MS = 9000;
+
+const QUOTES = [
+  {
+    text: "No matter where you go, everyone's connected.",
+    source: 'Serial Experiments Lain'
+  },
+  {
+    text: 'The universe has a beginning, but no end.',
+    source: 'Steins;Gate'
+  },
+  {
+    text: 'Humans are so interesting.',
+    source: 'Death Note'
+  },
+  {
+    text: 'Present day. Present time.',
+    source: 'Serial Experiments Lain'
+  }
+];
+
+function readCachedTrack() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(RECENT_TRACK_CACHE_KEY));
+    if (cached && typeof cached.title === 'string' && typeof cached.artist === 'string') {
+      return cached;
+    }
+  } catch {
+    /* Кэш повреждён или недоступен. */
+  }
+
+  return null;
+}
+
+function formatTrackTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return new Intl.DateTimeFormat('ru-RU', {
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(date);
+}
+
+function setNowPlayingCover(image) {
+  const cover = document.getElementById('now-playing-cover');
+  const fallback = document.getElementById('now-playing-cover-fallback');
+  if (!cover || !fallback) return;
+
+  if (image) {
+    cover.src = image;
+    cover.hidden = false;
+    fallback.hidden = true;
+  } else {
+    cover.hidden = true;
+    fallback.hidden = false;
+  }
+}
+
+function renderNowPlaying(track, { cached = false } = {}) {
+  const trackElement = document.getElementById('now-playing-track');
+  if (!trackElement) return;
+
+  trackElement.textContent = track.title;
+
+  const artist = document.getElementById('now-playing-artist');
+  if (artist) {
+    artist.textContent = track.artist;
+  }
+
+  const source = document.getElementById('now-playing-source');
+  if (source) {
+    const time = formatTrackTime(track.endTime);
+    const label = cached ? 'Кэш stats.fm' : 'stats.fm';
+    source.textContent = time ? `${label} · ${time}` : label;
+  }
+
+  const link = document.getElementById('now-playing-link');
+  if (link) {
+    link.href = track.url || STATS_FM_PROFILE;
+    link.textContent = 'Открыть трек';
+  }
+
+  const listening = document.getElementById('current-listening');
+  if (listening) {
+    listening.textContent = `${track.artist} · ${track.title}`;
+  }
+
+  setNowPlayingCover(track.image);
+}
+
+function renderNowPlayingFallback() {
+  const trackElement = document.getElementById('now-playing-track');
+  if (!trackElement) return;
+
+  trackElement.textContent = 'Нет данных';
+
+  const artist = document.getElementById('now-playing-artist');
+  if (artist) {
+    artist.textContent = 'stats.fm';
+  }
+
+  const source = document.getElementById('now-playing-source');
+  if (source) {
+    source.textContent = 'Трек не загрузился';
+  }
+
+  const link = document.getElementById('now-playing-link');
+  if (link) {
+    link.href = STATS_FM_PROFILE;
+    link.textContent = 'Открыть профиль';
+  }
+
+  const listening = document.getElementById('current-listening');
+  if (listening) {
+    listening.textContent = 'Нет данных';
+  }
+
+  setNowPlayingCover('');
+}
+
+async function fetchRecentTrack() {
+  try {
+    const response = await fetch(STATS_FM_RECENT_URL, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error(`stats.fm: ${response.status}`);
+
+    const data = await response.json();
+    const item = data?.items?.[0];
+    const title = item?.track?.name;
+    const artist = item?.track?.artists
+      ?.map((entry) => entry.name)
+      .filter(Boolean)
+      .join(', ');
+
+    if (!title || !artist) throw new Error('stats.fm: no recent track');
+
+    const spotifyId = item.track.externalIds?.spotify?.find(
+      (id) => /^[a-zA-Z0-9]{22}$/.test(id)
+    );
+    const track = {
+      title,
+      artist,
+      image: item.track.albums?.[0]?.image || '',
+      url: spotifyId ? `https://open.spotify.com/track/${spotifyId}` : STATS_FM_PROFILE,
+      endTime: item.endTime || ''
+    };
+
+    renderNowPlaying(track);
+
+    try {
+      localStorage.setItem(RECENT_TRACK_CACHE_KEY, JSON.stringify(track));
+    } catch {
+      /* Кэш недоступен: трек остаётся на экране. */
+    }
+  } catch {
+    const cached = readCachedTrack();
+    if (cached) {
+      renderNowPlaying(cached, { cached: true });
+    } else {
+      renderNowPlayingFallback();
+    }
+  }
+}
+
+function initStatsFm() {
+  if (!document.getElementById('now-playing-track')) return;
+
+  const cover = document.getElementById('now-playing-cover');
+  const fallback = document.getElementById('now-playing-cover-fallback');
+  if (cover && fallback) {
+    cover.addEventListener('error', () => {
+      cover.hidden = true;
+      fallback.hidden = false;
+    });
+  }
+
+  const cached = readCachedTrack();
+  if (cached) {
+    renderNowPlaying(cached, { cached: true });
+  }
+
+  const refresh = () => {
+    fetchRecentTrack().catch(() => {
+      /* Сбой сети не блокирует страницу. */
+    });
+  };
+
+  refresh();
+  setInterval(refresh, STATS_FM_POLL_MS);
+}
+
+function initClock() {
+  const clock = document.getElementById('moscow-clock');
+  if (!clock) return;
+
+  const formatter = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: 'Europe/Moscow',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  let timer = null;
+
+  const render = () => {
+    clock.textContent = `Москва ${formatter.format(new Date())}`;
+  };
+
+  const start = () => {
+    if (timer !== null || document.hidden) return;
+    render();
+    timer = setInterval(render, 1000);
+  };
+
+  const stop = () => {
+    if (timer === null) return;
+    clearInterval(timer);
+    timer = null;
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stop();
+    } else {
+      start();
+    }
+  });
+
+  start();
+}
+
+function initQuotes() {
+  const textElement = document.getElementById('quote-text');
+  const sourceElement = document.getElementById('quote-source');
+  if (!textElement || !sourceElement) return;
+
+  const card = document.getElementById('signals-quote');
+  let index = 0;
+  let timer = null;
+
+  const apply = () => {
+    const quote = QUOTES[index];
+    textElement.textContent = quote.text;
+    sourceElement.textContent = quote.source;
+    index = (index + 1) % QUOTES.length;
+  };
+
+  const stop = () => {
+    if (timer === null) return;
+    clearInterval(timer);
+    timer = null;
+  };
+
+  const start = () => {
+    if (timer !== null || prefersReducedMotion() || document.hidden) return;
+    if (card && card.contains(document.activeElement)) return;
+    timer = setInterval(apply, QUOTE_ROTATION_MS);
+  };
+
+  apply();
+
+  if (prefersReducedMotion()) return;
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stop();
+    } else {
+      start();
+    }
+  });
+
+  if (card) {
+    card.addEventListener('focusin', stop);
+    card.addEventListener('focusout', () => {
+      if (!card.contains(document.activeElement)) {
+        start();
+      }
+    });
+  }
+
+  start();
+}
+
 /* Navigation ---------------------------------------------------------------- */
 
 const SECONDARY_SECTIONS = new Set(['yuna', 'setup', 'networks', 'support']);
@@ -561,6 +854,9 @@ function init() {
   initAppMenu();
   initNavigation();
   initYunaCounter();
+  initStatsFm();
+  initClock();
+  initQuotes();
 }
 
 document.addEventListener('DOMContentLoaded', init);

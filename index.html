@@ -376,8 +376,94 @@
         <div class="container">
           <header class="section-header">
             <h2 class="section-title" id="signals-title">Сигналы</h2>
+            <p class="section-subtitle">Что играет, что смотрю и что читаю</p>
           </header>
-          <!-- Задача 10: stats.fm, статусы, часы и цитата. -->
+
+          <div class="signals">
+            <article class="card now-playing" aria-labelledby="now-playing-label">
+              <div class="now-playing__media">
+                <img
+                  class="now-playing__cover"
+                  id="now-playing-cover"
+                  src="assets/vanilla-signals.jpg"
+                  alt=""
+                  width="96"
+                  height="96"
+                  hidden
+                >
+                <span
+                  class="now-playing__cover-fallback m3-icon"
+                  id="now-playing-cover-fallback"
+                  aria-hidden="true"
+                >music_note</span>
+              </div>
+
+              <div class="now-playing__body">
+                <h3 class="now-playing__label" id="now-playing-label">Сейчас играет</h3>
+                <p class="now-playing__track" id="now-playing-track">Загрузка трека</p>
+                <p class="now-playing__artist" id="now-playing-artist">falkorq</p>
+                <p class="now-playing__source" id="now-playing-source">Последний трек из профиля</p>
+                <a
+                  class="button button--filled now-playing__link"
+                  id="now-playing-link"
+                  href="https://stats.fm/user/falkorq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Открыть трек</a>
+              </div>
+            </article>
+
+            <article class="card card--filled signals-status" aria-labelledby="signals-status-title">
+              <div class="signals-status__header">
+                <h3 class="signals-status__title" id="signals-status-title">Чем занят</h3>
+                <p class="signals-clock" id="moscow-clock">Москва --:--:--</p>
+              </div>
+
+              <ul class="status-list">
+                <li class="status-row">
+                  <span class="status-row__icon m3-icon" aria-hidden="true">visibility</span>
+                  <div class="status-row__text">
+                    <span class="status-row__label">Смотрю</span>
+                    <span class="status-row__value">Serial Experiments Lain</span>
+                  </div>
+                </li>
+                <li class="status-row">
+                  <span class="status-row__icon m3-icon" aria-hidden="true">menu_book</span>
+                  <div class="status-row__text">
+                    <span class="status-row__label">Читаю</span>
+                    <span class="status-row__value">Перевод манги</span>
+                  </div>
+                </li>
+                <li class="status-row">
+                  <span class="status-row__icon m3-icon" aria-hidden="true">headphones</span>
+                  <div class="status-row__text">
+                    <span class="status-row__label">Слушаю</span>
+                    <span class="status-row__value" id="current-listening">Последний трек stats.fm</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <figure class="card card--outlined signals-quote" id="signals-quote" tabindex="0">
+              <img
+                class="signals-quote__art"
+                src="assets/vanilla-signals.jpg"
+                alt="Vanilla с синим бантом на фоне узорчатой стены"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption class="signals-quote__caption">
+                <blockquote class="signals-quote__text" id="quote-text">
+                  No matter where you go, everyone's connected.
+                </blockquote>
+                <span class="signals-quote__source" id="quote-source">
+                  Serial Experiments Lain
+                </span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
