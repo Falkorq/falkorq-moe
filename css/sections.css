@@ -1,6 +1,6 @@
 /* ==========================================================================
    Sections
-   A1 hero and About.
+   A1 hero, About, and Work.
    Shared buttons, chips, and cards live in css/components.css.
    Colors, type, shape, spacing, and motion come from css/tokens.css.
    ========================================================================== */
@@ -282,5 +282,128 @@
   .about-cards {
     grid-column: 2;
     grid-row: 2;
+  }
+}
+
+/* Work --------------------------------------------------------------------- */
+
+.work {
+  display: grid;
+  gap: var(--md-sys-spacing-8);
+}
+
+.work-group {
+  display: grid;
+  gap: var(--md-sys-spacing-3);
+}
+
+.work-group__label {
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.work-group__list {
+  display: grid;
+  gap: var(--md-sys-spacing-3);
+}
+
+.project-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--md-sys-spacing-3);
+  padding: var(--md-sys-spacing-4);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.project-meta {
+  display: grid;
+  gap: var(--md-sys-spacing-1);
+}
+
+.project-row__title {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight-emphasized);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
+.project-row__description {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+.role-chip {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.work-art {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large-increased);
+}
+
+.work-art picture {
+  display: block;
+}
+
+.work-art img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 520px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.work-art__caption {
+  position: absolute;
+  inset-block-start: var(--md-sys-spacing-4);
+  inset-inline-start: var(--md-sys-spacing-4);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  padding-inline: var(--md-sys-spacing-3);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+@media (min-width: 840px) {
+  .work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--md-sys-spacing-8);
+  }
+
+  .project-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--md-sys-spacing-4);
+    padding: var(--md-sys-spacing-5);
+  }
+
+  .work-art {
+    grid-column: 1 / -1;
+  }
+
+  .work-art img {
+    aspect-ratio: 16 / 9;
   }
 }
