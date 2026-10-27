@@ -8,7 +8,7 @@
       name="description"
       content="Personal page of Yui / Falkorq. Moscow, 17. Seven years running online communities, manga translation, and photography."
     />
-    <meta name="theme-color" content="#0f141a" />
+    <meta name="theme-color" content="#090d16" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="falkor" />
     <meta
@@ -26,20 +26,18 @@
       content="Personal page of Yui / Falkorq. Moscow, 17. Seven years running online communities, manga translation, and photography."
     />
     <meta name="twitter:image" content="https://falkorq.moe/assets/share-1200x630.jpg" />
-    <link rel="icon" type="image/png" href="favicon.png?v=20261027-1" />
+    <link rel="icon" type="image/png" href="favicon.png?v=20261027-2" />
 
-    <!-- Google Material Design 3 Fonts & Iconography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="fonts.css?v=20261027-1" />
-    <link rel="stylesheet" href="style.css?v=20261027-1" />
-    <link rel="stylesheet" href="personal.css?v=20261027-1" />
+    <link rel="stylesheet" href="fonts.css?v=20261027-2" />
+    <link rel="stylesheet" href="style.css?v=20261027-2" />
+    <link rel="stylesheet" href="personal.css?v=20261027-2" />
 
     <script>
-      // Initialize theme from storage immediately to prevent FOUC
       try {
-        const savedTheme = localStorage.getItem("falkorq-m3-theme") || "dark";
-        document.documentElement.setAttribute("data-theme", savedTheme);
+        const saved = localStorage.getItem("falkorq-m3-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", saved);
       } catch (e) {}
     </script>
   </head>
@@ -53,67 +51,42 @@
     <canvas id="cosmos-bg" aria-hidden="true"></canvas>
 
     <!-- ==================================================================
-         GOOGLE MATERIAL DESIGN 3: TOP APP BAR
+         M3 TOP APP BAR
          ================================================================== -->
     <header class="m3-top-app-bar" id="top-app-bar">
-      <!-- Leading: Brand -->
-      <div class="m3-app-bar-brand" data-scroll="hero" role="button" tabindex="0" aria-label="Back to top">
-        <div class="m3-brand-avatar">F</div>
-        <span class="m3-brand-title">FALKORQ</span>
-      </div>
+      <!-- Brand -->
+      <button class="m3-app-bar-brand" data-scroll="hero" type="button" aria-label="Back to top">
+        <span class="m3-brand-title">falkorq</span>
+      </button>
 
-      <!-- Center: Desktop Navigation Tabs -->
+      <!-- Minimalist Navigation Tabs -->
       <nav class="m3-top-nav-tabs" aria-label="Desktop Navigation">
-        <button class="m3-nav-tab active" data-scroll="hero" type="button">
-          <span class="material-symbols-rounded icon-20">home</span>
-          <span>Main</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="about" type="button">
-          <span class="material-symbols-rounded icon-20">person</span>
-          <span>About</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="projects" type="button">
-          <span class="material-symbols-rounded icon-20">work</span>
-          <span>Work</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="yuna" type="button">
-          <span class="material-symbols-rounded icon-20">favorite</span>
-          <span>Yuna</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="signals" type="button">
-          <span class="material-symbols-rounded icon-20">radar</span>
-          <span>Signals</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="setup" type="button">
-          <span class="material-symbols-rounded icon-20">devices</span>
-          <span>Setup</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="links" type="button">
-          <span class="material-symbols-rounded icon-20">public</span>
-          <span>Networks</span>
-        </button>
-        <button class="m3-nav-tab" data-scroll="support" type="button">
-          <span class="material-symbols-rounded icon-20">volunteer_activism</span>
-          <span>Support</span>
-        </button>
+        <button class="m3-nav-tab active" data-scroll="hero" type="button">main</button>
+        <button class="m3-nav-tab" data-scroll="about" type="button">about</button>
+        <button class="m3-nav-tab" data-scroll="projects" type="button">work</button>
+        <button class="m3-nav-tab" data-scroll="yuna" type="button">yuna</button>
+        <button class="m3-nav-tab" data-scroll="signals" type="button">signals</button>
+        <button class="m3-nav-tab" data-scroll="setup" type="button">setup</button>
+        <button class="m3-nav-tab" data-scroll="links" type="button">networks</button>
+        <button class="m3-nav-tab" data-scroll="support" type="button">support</button>
       </nav>
 
-      <!-- Trailing: Actions -->
+      <!-- Actions -->
       <div class="m3-app-bar-actions">
         <!-- Live Moscow Clock Chip -->
         <div class="m3-chip m3-chip--tonal" id="nav-clock" title="Moscow Standard Time">
-          <span class="material-symbols-rounded icon-18">schedule</span>
+          <span class="material-symbols-rounded icon-16">schedule</span>
           <span>MOW 00:00:00</span>
         </div>
 
         <!-- Music Track Quick Chip -->
         <button class="m3-chip m3-chip--primary m3-interactive" id="np-track-name" type="button" aria-label="Open current track">
-          <span class="material-symbols-rounded icon-18">equalizer</span>
+          <span class="material-symbols-rounded icon-16">equalizer</span>
           <span>syncing...</span>
         </button>
 
         <!-- Theme Toggle Icon Button -->
-        <button class="m3-icon-btn m3-interactive" id="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+        <button class="m3-icon-btn m3-interactive" id="theme-toggle-btn" type="button" aria-label="Toggle theme" title="Toggle dark/light theme">
           <span class="material-symbols-rounded" id="theme-toggle-icon">light_mode</span>
         </button>
       </div>
@@ -125,51 +98,43 @@
     <section id="hero" class="section-wrapper" data-nav="hero">
       <div class="section-container">
         <div class="hero-grid">
-          <div class="hero-content">
+          <div class="hero-copy">
             <div class="hero-title-group">
-              <span class="m3-badge m3-badge--primary">
-                <span class="material-symbols-rounded icon-18">person</span>
-                Personal Space &amp; Portfolio
-              </span>
               <h1 class="hero-title md-display-large" id="heroName">FALKORQ</h1>
-              <p class="hero-subtitle md-headline-small">Yui Titov · Moscow</p>
+              <p class="hero-tagline">Yui Titov · Moscow</p>
             </div>
 
-            <p class="md-body-large" style="color: var(--md-sys-color-on-surface-variant); max-width: 54ch; line-height: 1.6;">
-              Seven years cultivating digital communities, managing publication networks, translating &amp; typesetting manga, and capturing cityscapes through street photography.
+            <p class="hero-desc">
+              Seven years cultivating digital communities, managing publishing networks, translating &amp; typesetting manga, and exploring city photography.
             </p>
 
             <div class="hero-chips-bar">
-              <div class="m3-chip">
-                <span class="material-symbols-rounded icon-18">location_on</span>
+              <span class="m3-chip">
+                <span class="material-symbols-rounded icon-16">location_on</span>
                 <span>Moscow, Russia</span>
-              </div>
-              <div class="m3-chip">
-                <span class="material-symbols-rounded icon-18">cake</span>
+              </span>
+              <span class="m3-chip">
+                <span class="material-symbols-rounded icon-16">cake</span>
                 <span>17 y/o</span>
-              </div>
-              <div class="m3-chip">
-                <span class="material-symbols-rounded icon-18">forum</span>
+              </span>
+              <span class="m3-chip">
+                <span class="material-symbols-rounded icon-16">forum</span>
                 <span>5 Communities</span>
-              </div>
-              <div class="m3-chip">
-                <span class="material-symbols-rounded icon-18">translate</span>
-                <span>Manga Typography</span>
-              </div>
+              </span>
+              <span class="m3-chip">
+                <span class="material-symbols-rounded icon-16">translate</span>
+                <span>Scanlation</span>
+              </span>
             </div>
 
             <div class="hero-actions">
               <button class="m3-btn m3-btn--filled" data-scroll="projects" type="button">
-                <span class="material-symbols-rounded icon-20">work</span>
                 <span>Explore Work</span>
+                <span class="material-symbols-rounded icon-18">arrow_forward</span>
               </button>
               <button class="m3-btn m3-btn--outlined" data-scroll="support" type="button">
-                <span class="material-symbols-rounded icon-20">volunteer_activism</span>
+                <span class="material-symbols-rounded icon-18">volunteer_activism</span>
                 <span>Support</span>
-              </button>
-              <button class="m3-btn m3-btn--text" data-scroll="about" type="button">
-                <span class="material-symbols-rounded icon-20">account_circle</span>
-                <span>About Yui</span>
               </button>
             </div>
           </div>
@@ -178,13 +143,12 @@
             <img
               class="hero-art-img"
               src="assets/vanilla-hero.jpg"
-              alt="Vanilla from Nekopara with a blue bow"
+              alt="Vanilla from Nekopara"
               width="640"
               height="640"
             />
             <figcaption class="hero-art-caption">
-              <span>Vanilla / Nekopara</span>
-              <span class="m3-badge m3-badge--secondary">Mascot</span>
+              <span>Vanilla · Nekopara</span>
             </figcaption>
           </figure>
         </div>
@@ -196,29 +160,28 @@
          ================================================================== -->
     <section id="about" class="section-wrapper" data-nav="about">
       <div class="section-container">
-        <header class="m3-section-header">
-          <div class="m3-section-title-wrap">
-            <span class="material-symbols-rounded icon-32" style="color: var(--md-sys-color-primary);">badge</span>
+        <header class="section-header">
+          <div class="section-title-wrap">
             <div>
-              <h2 class="m3-section-title md-headline-medium">About Yui</h2>
-              <p class="m3-section-subtitle md-body-medium">Background, community administration, and creative craft</p>
+              <h2 class="section-title md-headline-medium">About Yui</h2>
+              <p class="section-subtitle">Background, digital community administration, and typography</p>
             </div>
           </div>
         </header>
 
         <div class="about-grid">
           <!-- Portrait Card -->
-          <figure class="m3-card m3-card--outlined about-portrait-card">
+          <figure class="about-portrait-card m3-card m3-card--outlined">
             <picture>
               <source
                 type="image/webp"
-                srcset="assets/portrait-640.webp?v=20261027-1 640w, assets/portrait-1080.webp?v=20261027-1 1080w"
+                srcset="assets/portrait-640.webp?v=20261027-2 640w, assets/portrait-1080.webp?v=20261027-2 1080w"
                 sizes="(min-width: 969px) 420px, calc(100vw - 60px)"
               />
               <img
                 class="about-portrait-img"
-                src="assets/portrait.jpg?v=20261027-1"
-                alt="Vanilla in a yellow dress by the sea"
+                src="assets/portrait.jpg?v=20261027-2"
+                alt="Vanilla by the sea"
                 loading="lazy"
                 width="640"
                 height="640"
@@ -229,14 +192,14 @@
             </figcaption>
           </figure>
 
-          <!-- Biography & Core Pillars -->
+          <!-- Biography & Feature Cards -->
           <div class="about-info-col">
             <article class="m3-card m3-card--elevated about-lead-card">
               <h3 class="about-lead-title md-headline-small">Hi, I'm Yui.</h3>
               <p class="about-lead-desc md-body-large">
-                I build, curate, and run digital communities. Focused on maintaining disciplined publishing pipelines, authentic audience engagement, and high-fidelity manga scanlation releases.
+                I build and run digital communities. Focused on maintaining disciplined publishing pipelines, authentic audience engagement, and high-fidelity manga scanlation releases.
               </p>
-              <div class="hero-chips-bar" style="margin-top: 8px;">
+              <div class="hero-chips-bar" style="margin-top: 6px;">
                 <span class="m3-chip m3-chip--tonal">17 years old</span>
                 <span class="m3-chip m3-chip--tonal">Moscow, Russia</span>
                 <span class="m3-chip m3-chip--tonal">Russian / English</span>
@@ -245,20 +208,14 @@
 
             <div class="about-details-row">
               <article class="m3-card m3-card--filled about-feature-card">
-                <div class="about-feature-header">
-                  <span class="material-symbols-rounded icon-24">groups</span>
-                  <h4 class="md-title-medium">Community Leadership</h4>
-                </div>
+                <h4 class="about-feature-title">Community Leadership</h4>
                 <p class="md-body-medium" style="color: var(--md-sys-color-on-surface-variant); line-height: 1.5;">
-                  Seven continuous years overseeing five Telegram channels: content strategy, daily release schedules, and community culture growth.
+                  Seven years running five Telegram channels: content strategy, daily release schedules, and community culture growth.
                 </p>
               </article>
 
               <article class="m3-card m3-card--filled about-feature-card">
-                <div class="about-feature-header">
-                  <span class="material-symbols-rounded icon-24">translate</span>
-                  <h4 class="md-title-medium">Creative Typography</h4>
-                </div>
+                <h4 class="about-feature-title">Creative Typography</h4>
                 <p class="md-body-medium" style="color: var(--md-sys-color-on-surface-variant); line-height: 1.5;">
                   Manga typesetting, lettering, cleaning, and distribution pipelines across three independent scanlation teams.
                 </p>
@@ -274,12 +231,11 @@
          ================================================================== -->
     <section id="projects" class="section-wrapper" data-nav="projects">
       <div class="section-container">
-        <header class="m3-section-header">
-          <div class="m3-section-title-wrap">
-            <span class="material-symbols-rounded icon-32" style="color: var(--md-sys-color-primary);">work</span>
+        <header class="section-header">
+          <div class="section-title-wrap">
             <div>
-              <h2 class="m3-section-title md-headline-medium">Work &amp; Projects</h2>
-              <p class="m3-section-subtitle md-body-medium">Active media networks and scanlation groups</p>
+              <h2 class="section-title md-headline-medium">Work &amp; Projects</h2>
+              <p class="section-subtitle">Active media networks and scanlation groups</p>
             </div>
           </div>
         </header>
@@ -287,87 +243,56 @@
         <div class="projects-layout">
           <!-- Group 1: Media Management -->
           <div class="projects-group">
-            <span class="projects-group-label md-label-large">
-              <span class="material-symbols-rounded icon-18">campaign</span>
-              Management &amp; Media Networks
-            </span>
+            <span class="projects-group-label">Management</span>
 
-            <article class="m3-card m3-card--outlined project-card">
-              <div class="project-body">
-                <div class="project-icon-box">
-                  <span class="material-symbols-rounded">hub</span>
-                </div>
-                <div class="project-text">
-                  <h3 class="project-name md-title-medium">AstreaMedia</h3>
-                  <p class="project-desc md-body-medium">Media network management, asset curation, and publishing pipeline.</p>
-                </div>
+            <article class="m3-card m3-card--outlined project-row">
+              <div class="project-info">
+                <h3 class="project-name">AstreaMedia</h3>
+                <p class="project-desc">Media network management, asset curation, and publishing pipeline.</p>
               </div>
               <span class="m3-badge m3-badge--primary">Manager</span>
             </article>
 
-            <article class="m3-card m3-card--outlined project-card">
-              <div class="project-body">
-                <div class="project-icon-box">
-                  <span class="material-symbols-rounded">send</span>
-                </div>
-                <div class="project-text">
-                  <h3 class="project-name md-title-medium">Seimei</h3>
-                  <p class="project-desc md-body-medium">Telegram publication network, daily scheduling, and community engagement.</p>
-                </div>
+            <article class="m3-card m3-card--outlined project-row">
+              <div class="project-info">
+                <h3 class="project-name">Seimei</h3>
+                <p class="project-desc">Telegram publication network, daily scheduling, and community engagement.</p>
               </div>
               <span class="m3-badge m3-badge--primary">Manager</span>
             </article>
           </div>
 
-          <!-- Group 2: Scanlation & Typography -->
+          <!-- Group 2: Translation & Typography -->
           <div class="projects-group">
-            <span class="projects-group-label md-label-large">
-              <span class="material-symbols-rounded icon-18">translate</span>
-              Translation &amp; Typography Teams
-            </span>
+            <span class="projects-group-label">Translation &amp; Typography</span>
 
-            <article class="m3-card m3-card--outlined project-card">
-              <div class="project-body">
-                <div class="project-icon-box" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
-                  <span class="material-symbols-rounded">menu_book</span>
-                </div>
-                <div class="project-text">
-                  <h3 class="project-name md-title-medium">Titans of Loneliness</h3>
-                  <p class="project-desc md-body-medium">Scanlation pipeline: translation, cleaning, typesetting, and release distribution.</p>
-                </div>
+            <article class="m3-card m3-card--outlined project-row">
+              <div class="project-info">
+                <h3 class="project-name">Titans of Loneliness</h3>
+                <p class="project-desc">Scanlation pipeline: translation, cleaning, typesetting, and release distribution.</p>
               </div>
               <span class="m3-badge m3-badge--secondary">Co-founder</span>
             </article>
 
-            <article class="m3-card m3-card--outlined project-card">
-              <div class="project-body">
-                <div class="project-icon-box" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
-                  <span class="material-symbols-rounded">auto_stories</span>
-                </div>
-                <div class="project-text">
-                  <h3 class="project-name md-title-medium">DiwineWaifus</h3>
-                  <p class="project-desc md-body-medium">Scanlation pipeline: translation, cleaning, typesetting, and release distribution.</p>
-                </div>
+            <article class="m3-card m3-card--outlined project-row">
+              <div class="project-info">
+                <h3 class="project-name">DiwineWaifus</h3>
+                <p class="project-desc">Scanlation pipeline: translation, cleaning, typesetting, and release distribution.</p>
               </div>
               <span class="m3-badge m3-badge--secondary">Co-founder</span>
             </article>
 
-            <article class="m3-card m3-card--outlined project-card">
-              <div class="project-body">
-                <div class="project-icon-box" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
-                  <span class="material-symbols-rounded">format_shapes</span>
-                </div>
-                <div class="project-text">
-                  <h3 class="project-name md-title-medium">LilithTeam</h3>
-                  <p class="project-desc md-body-medium">Manga typography and release typesetting.</p>
-                </div>
+            <article class="m3-card m3-card--outlined project-row">
+              <div class="project-info">
+                <h3 class="project-name">LilithTeam</h3>
+                <p class="project-desc">Manga typography and release typesetting.</p>
               </div>
               <span class="m3-badge m3-badge--secondary">Member</span>
             </article>
           </div>
 
-          <!-- Visual Break Artwork -->
-          <figure class="m3-card m3-card--elevated project-break-card">
+          <!-- Artwork Break -->
+          <figure class="project-break-card m3-card m3-card--elevated">
             <img
               class="project-break-img"
               src="assets/vanilla-projects.jpg"
@@ -377,7 +302,7 @@
               height="360"
             />
             <figcaption class="project-break-caption">
-              Vanilla · Nekopara
+              <span>Vanilla · Nekopara</span>
             </figcaption>
           </figure>
         </div>
@@ -385,16 +310,15 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 4: YUNA (Tertiary Color Tones)
+         SECTION 4: YUNA
          ================================================================== -->
     <section id="yuna" class="section-wrapper" data-nav="yuna">
       <div class="section-container">
-        <header class="m3-section-header">
-          <div class="m3-section-title-wrap">
-            <span class="material-symbols-rounded icon-32" style="color: var(--md-sys-color-tertiary);">favorite</span>
+        <header class="section-header">
+          <div class="section-title-wrap">
             <div>
-              <h2 class="m3-section-title md-headline-medium">Yuna of Falkor</h2>
-              <p class="m3-section-subtitle md-body-medium">Together since June 1, 2025</p>
+              <h2 class="section-title md-headline-medium">yuna of falkor</h2>
+              <p class="section-subtitle">Together since June 1, 2025</p>
             </div>
           </div>
         </header>
@@ -402,36 +326,34 @@
         <div class="yuna-grid">
           <!-- Counter Card -->
           <div class="m3-card m3-card--elevated yuna-counter-card">
-            <div class="yuna-ring-outer">
-              <span class="yuna-counter-val font-mono" id="yuna-days">000</span>
-              <span class="yuna-counter-tag">Days Together</span>
-            </div>
+            <span class="yuna-counter-number font-mono" id="yuna-days">000</span>
+            <span class="yuna-counter-label">Days Together</span>
           </div>
 
           <!-- Note & Photo Card -->
           <article class="m3-card m3-card--outlined yuna-note-card">
-            <figure class="yuna-photo-shell">
+            <figure class="yuna-photo-frame">
               <picture>
                 <source
                   type="image/webp"
-                  srcset="assets/hero-640.webp?v=20261027-1 640w, assets/hero-1080.webp?v=20261027-1 1080w"
+                  srcset="assets/hero-640.webp?v=20261027-2 640w, assets/hero-1080.webp?v=20261027-2 1080w"
                   sizes="(min-width: 969px) 440px, calc(100vw - 60px)"
                 />
                 <img
                   class="yuna-photo-img"
-                  src="assets/hero.jpg?v=20261027-1"
-                  alt="Vanilla with a swim ring"
+                  src="assets/hero.jpg?v=20261027-2"
+                  alt="Vanilla with swim ring"
                   loading="lazy"
                   width="640"
                   height="400"
                 />
               </picture>
             </figure>
-            <p class="yuna-note-text md-body-large">
-              A serene shared chapter filled with warmth, mutual support, and infinite inspiration.
+            <p class="yuna-note-body">
+              A serene chapter filled with warmth, mutual support, and infinite inspiration.
             </p>
-            <div class="yuna-signature md-label-large">
-              <span class="material-symbols-rounded icon-20">favorite</span>
+            <div class="yuna-sign-line">
+              <span class="material-symbols-rounded icon-18">favorite</span>
               <span>Yui &amp; Yuna · Falkor</span>
             </div>
           </article>
@@ -444,12 +366,11 @@
          ================================================================== -->
     <section id="signals" class="section-wrapper" data-nav="signals">
       <div class="section-container">
-        <header class="m3-section-header">
-          <div class="m3-section-title-wrap">
-            <span class="material-symbols-rounded icon-32" style="color: var(--md-sys-color-primary);">radar</span>
+        <header class="section-header">
+          <div class="section-title-wrap">
             <div>
-              <h2 class="m3-section-title md-headline-medium">Signals &amp; Live Activity</h2>
-              <p class="m3-section-subtitle md-body-medium">Real-time music telemetry and current focus</p>
+              <h2 class="section-title md-headline-medium">Signals &amp; Live Activity</h2>
+              <p class="section-subtitle">Real-time music telemetry and current focus</p>
             </div>
           </div>
         </header>
@@ -458,28 +379,28 @@
           <div class="signals-split-grid">
             <!-- stats.fm Media Card -->
             <article class="m3-card m3-card--elevated now-playing-card">
-              <div class="np-top-bar">
+              <div class="np-header">
                 <span class="m3-badge m3-badge--primary">
                   <span class="m3-live-dot"></span>
                   Live stats.fm Feed
                 </span>
-                <span class="np-source-meta" id="now-playing-source">waiting for signal...</span>
+                <span class="np-timestamp" id="now-playing-source">waiting for signal...</span>
               </div>
 
-              <div class="np-main-body">
-                <div class="np-art-box">
+              <div class="np-content-row">
+                <div class="np-album-thumb">
                   <img
-                    class="np-art-image"
+                    class="np-album-img"
                     id="now-playing-cover"
                     alt="Album art"
                     hidden
                   />
-                  <span class="material-symbols-rounded icon-32 np-art-fallback" id="now-playing-cover-fallback">music_note</span>
+                  <span class="material-symbols-rounded icon-28 np-album-placeholder" id="now-playing-cover-fallback">music_note</span>
                 </div>
 
-                <div class="np-details">
-                  <h3 class="np-track-title md-title-large" id="now-playing-track">Syncing with stats.fm...</h3>
-                  <p class="np-artist-name md-body-medium" id="now-playing-artist">Connecting to profile stream</p>
+                <div class="np-meta-text">
+                  <h3 class="np-title" id="now-playing-track">Syncing with stats.fm...</h3>
+                  <p class="np-artist" id="now-playing-artist">Connecting to profile stream</p>
                 </div>
               </div>
 
@@ -491,62 +412,46 @@
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span class="material-symbols-rounded icon-20">open_in_new</span>
+                  <span class="material-symbols-rounded icon-18">open_in_new</span>
                   <span>Open Track</span>
                 </a>
               </div>
             </article>
 
-            <!-- Currently Status Cards -->
+            <!-- Currently Status Col -->
             <div class="state-cards-col">
-              <div class="m3-card m3-card--outlined state-item-card">
-                <div class="state-icon-shell">
-                  <span class="material-symbols-rounded icon-20">tv</span>
-                </div>
-                <div class="state-text-shell">
-                  <span class="state-category">Watching</span>
-                  <span class="state-value" id="current-watching">Serial Experiments Lain</span>
-                </div>
+              <div class="m3-card m3-card--outlined state-card">
+                <span class="state-category-name">Watching</span>
+                <span class="state-active-val" id="current-watching">Serial Experiments Lain</span>
               </div>
 
-              <div class="m3-card m3-card--outlined state-item-card">
-                <div class="state-icon-shell">
-                  <span class="material-symbols-rounded icon-20">menu_book</span>
-                </div>
-                <div class="state-text-shell">
-                  <span class="state-category">Reading</span>
-                  <span class="state-value" id="current-reading">Independent translation work</span>
-                </div>
+              <div class="m3-card m3-card--outlined state-card">
+                <span class="state-category-name">Reading</span>
+                <span class="state-active-val" id="current-reading">Independent translation work</span>
               </div>
 
-              <div class="m3-card m3-card--outlined state-item-card">
-                <div class="state-icon-shell">
-                  <span class="material-symbols-rounded icon-20">headphones</span>
-                </div>
-                <div class="state-text-shell">
-                  <span class="state-category">Listening</span>
-                  <span class="state-value" id="current-listening">Loading recent track</span>
-                </div>
+              <div class="m3-card m3-card--outlined state-card">
+                <span class="state-category-name">Listening</span>
+                <span class="state-active-val" id="current-listening">Loading recent track</span>
               </div>
             </div>
           </div>
 
           <!-- Rotating Quote Card -->
           <article class="m3-card m3-card--outlined quote-card">
-            <div class="quote-left-content">
-              <span class="material-symbols-rounded icon-32 quote-icon">format_quote</span>
-              <blockquote class="quote-text md-title-medium" id="quote-text">
+            <div class="quote-body">
+              <blockquote class="quote-verse" id="quote-text">
                 "No matter where you go, everyone's connected."
               </blockquote>
-              <cite class="quote-author md-label-large" id="quote-source">Serial Experiments Lain</cite>
+              <cite class="quote-cite" id="quote-source">Serial Experiments Lain</cite>
             </div>
             <img
-              class="quote-mascot-img"
+              class="quote-art-thumb"
               src="assets/vanilla-signals.jpg"
               alt="Vanilla looking softly"
               loading="lazy"
-              width="140"
-              height="140"
+              width="130"
+              height="130"
             />
           </article>
         </div>
@@ -558,80 +463,62 @@
          ================================================================== -->
     <section id="setup" class="section-wrapper" data-nav="setup">
       <div class="section-container">
-        <header class="m3-section-header">
-          <div class="m3-section-title-wrap">
-            <img class="m3-section-mascot" src="assets/vanilla-setup.jpg" alt="" loading="lazy" />
+        <header class="section-header">
+          <div class="section-title-wrap">
+            <img class="section-mascot-avatar" src="assets/vanilla-setup.jpg" alt="" loading="lazy" />
             <div>
-              <h2 class="m3-section-title md-headline-medium">Setup &amp; Specifications</h2>
-              <p class="m3-section-subtitle md-body-medium">Primary workstation &amp; mobile development environment</p>
+              <h2 class="section-title md-headline-medium">Setup &amp; Specifications</h2>
+              <p class="section-subtitle">Primary workstation and mobile environment</p>
             </div>
           </div>
         </header>
 
         <div class="setup-cards-grid">
-          <!-- Workstation Spec Card -->
+          <!-- Workstation Card -->
           <article class="m3-card m3-card--elevated spec-category-card">
-            <div class="spec-card-head">
+            <div class="spec-category-head">
               <span class="md-title-medium" style="color: var(--md-sys-color-primary); font-weight: 600;">Workstation</span>
               <span class="m3-badge m3-badge--primary">Daily Driver</span>
             </div>
 
-            <div class="spec-rows-list">
-              <div class="spec-item">
-                <span class="spec-label">
-                  <span class="material-symbols-rounded icon-18">memory</span>
-                  CPU
-                </span>
-                <span class="spec-val font-mono">Intel Xeon E5-2680 v4 (14 cores)</span>
+            <div class="spec-items-list">
+              <div class="spec-row-entry">
+                <span class="spec-param-name">CPU</span>
+                <span class="spec-param-val font-mono">Intel Xeon E5-2680 v4 (14 cores)</span>
               </div>
-              <div class="spec-item">
-                <span class="spec-label">
-                  <span class="material-symbols-rounded icon-18">developer_board</span>
-                  RAM
-                </span>
-                <span class="spec-val font-mono">32 GB DDR4, quad channel</span>
+              <div class="spec-row-entry">
+                <span class="spec-param-name">RAM</span>
+                <span class="spec-param-val font-mono">32 GB DDR4, quad channel</span>
               </div>
-              <div class="spec-item">
-                <span class="spec-label">
-                  <span class="material-symbols-rounded icon-18">speed</span>
-                  GPU
-                </span>
-                <span class="spec-val font-mono">Palit GeForce GTX 1060 6 GB</span>
+              <div class="spec-row-entry">
+                <span class="spec-param-name">GPU</span>
+                <span class="spec-param-val font-mono">Palit GeForce GTX 1060 6 GB</span>
               </div>
             </div>
           </article>
 
-          <!-- Phones Spec Card -->
+          <!-- Mobile Devices Card -->
           <article class="m3-card m3-card--elevated spec-category-card">
-            <div class="spec-card-head">
+            <div class="spec-category-head">
               <span class="md-title-medium" style="color: var(--md-sys-color-secondary); font-weight: 600;">Mobile Devices</span>
               <span class="m3-badge m3-badge--secondary">Handhelds</span>
             </div>
 
-            <div class="spec-rows-list">
-              <div class="spec-item">
-                <span class="spec-label">
-                  <span class="material-symbols-rounded icon-18">smartphone</span>
-                  Xiaomi 13
-                </span>
+            <div class="spec-items-list">
+              <div class="spec-row-entry">
+                <span class="spec-param-name">Xiaomi 13</span>
                 <div style="text-align: right;">
-                  <span class="spec-val font-mono">12 GB RAM / 512 GB</span>
-                  <span class="spec-os-tag font-mono">Xiaomi.eu · HyperOS 3</span>
+                  <span class="spec-param-val font-mono">12 GB RAM / 512 GB</span>
+                  <span class="spec-os-info font-mono">Xiaomi.eu · HyperOS 3</span>
                 </div>
               </div>
-              <div class="spec-item">
-                <span class="spec-label">
-                  <span class="material-symbols-rounded icon-18">smartphone</span>
-                  Samsung Galaxy A06
-                </span>
-                <span class="spec-val font-mono">6 GB RAM / 128 GB</span>
+              <div class="spec-row-entry">
+                <span class="spec-param-name">Samsung Galaxy A06</span>
+                <span class="spec-param-val font-mono">6 GB RAM / 128 GB</span>
               </div>
-              <div class="spec-item">
-                <span class="spec-label">
-                  <span class="material-symbols-rounded icon-18">phone_iphone</span>
-                  iPhone 8
-                </span>
-                <span class="spec-val font-mono">64 GB · jailbroken</span>
+              <div class="spec-row-entry">
+                <span class="spec-param-name">iPhone 8</span>
+                <span class="spec-param-val font-mono">64 GB · jailbroken</span>
               </div>
             </div>
           </article>
@@ -644,226 +531,147 @@
          ================================================================== -->
     <section id="links" class="section-wrapper" data-nav="links">
       <div class="section-container">
-        <header class="m3-section-header">
-          <div class="m3-section-title-wrap">
-            <img class="m3-section-mascot" src="assets/vanilla-links.jpg" alt="" loading="lazy" />
+        <header class="section-header">
+          <div class="section-title-wrap">
+            <img class="section-mascot-avatar" src="assets/vanilla-links.jpg" alt="" loading="lazy" />
             <div>
-              <h2 class="m3-section-title md-headline-medium">Find Me Elsewhere</h2>
-              <p class="m3-section-subtitle md-body-medium">Digital presence, social platforms, and community profiles</p>
+              <h2 class="section-title md-headline-medium">Find Me Elsewhere</h2>
+              <p class="section-subtitle">Digital presence, social platforms, and community profiles</p>
             </div>
           </div>
         </header>
 
         <div class="networks-layout">
           <!-- Telegram Ecosystem -->
-          <div class="network-category-group">
-            <h3 class="network-category-title md-title-medium">
-              <span class="material-symbols-rounded icon-20">send</span>
-              Telegram Ecosystem
-            </h3>
+          <div class="network-group">
+            <h3 class="network-group-title">Telegram Ecosystem</h3>
 
             <div class="network-cards-grid">
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/falkorq">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">chat</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Main Account</span>
-                    <span class="link-handle-text">@falkorq</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/falkorq">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Main Account</span>
+                  <span class="link-handle-display">@falkorq</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/maybefalkor">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">campaign</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Channel</span>
-                    <span class="link-handle-text">maybefalkor</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/maybefalkor">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Channel</span>
+                  <span class="link-handle-display">maybefalkor</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/kuraihane">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">person_pin</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Second Account</span>
-                    <span class="link-handle-text">@kuraihane</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/kuraihane">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Second Account</span>
+                  <span class="link-handle-display">@kuraihane</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/anonaskbot?start=falkorq">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">question_answer</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Anonymous Questions</span>
-                    <span class="link-handle-text">anonaskbot</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/anonaskbot?start=falkorq">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Anonymous Questions</span>
+                  <span class="link-handle-display">anonaskbot</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/PLFLK">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">library_music</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">FLAC Playlist</span>
-                    <span class="link-handle-text">PLFLK</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/PLFLK">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">FLAC Playlist</span>
+                  <span class="link-handle-display">PLFLK</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
             </div>
           </div>
 
           <!-- Social Platforms -->
-          <div class="network-category-group">
-            <h3 class="network-category-title md-title-medium">
-              <span class="material-symbols-rounded icon-20">hub</span>
-              Social Platforms
-            </h3>
+          <div class="network-group">
+            <h3 class="network-group-title">Social Platforms</h3>
 
             <div class="network-cards-grid">
               <!-- Discord Copy Card -->
-              <div class="m3-card m3-card--outlined link-card copyable" data-copy="f.lkr" title="Click to copy Discord handle">
-                <div class="link-card-left">
-                  <div class="link-icon-box" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
-                    <span class="material-symbols-rounded">tag</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Discord (click to copy)</span>
-                    <span class="link-handle-text font-mono">f.lkr</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card copyable" data-copy="f.lkr" title="Click to copy Discord handle">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Discord (click to copy)</span>
+                  <span class="link-handle-display font-mono">f.lkr</span>
                 </div>
                 <span class="material-symbols-rounded card-action-icon" style="color: var(--md-sys-color-primary);">content_copy</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://m.vk.com/dasterov">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">forum</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">VKontakte</span>
-                    <span class="link-handle-text">dasterov</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://m.vk.com/dasterov">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">VKontakte</span>
+                  <span class="link-handle-display">dasterov</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://www.tiktok.com/@endomiq?_r=1&amp;_t=ZS-94Rl9D6PkyO">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">smart_display</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">TikTok</span>
-                    <span class="link-handle-text">@endomiq</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://www.tiktok.com/@endomiq?_r=1&amp;_t=ZS-94Rl9D6PkyO">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">TikTok</span>
+                  <span class="link-handle-display">@endomiq</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://open.spotify.com/user/31rd5pyraglfe2vuvjmtslg5a7ha?si=d-zhfBvcTh2iLE1wm6eLnQ">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">graphic_eq</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Spotify</span>
-                    <span class="link-handle-text">public profile</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://open.spotify.com/user/31rd5pyraglfe2vuvjmtslg5a7ha?si=d-zhfBvcTh2iLE1wm6eLnQ">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Spotify</span>
+                  <span class="link-handle-display">public profile</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://www.instagram.com/falkorq/profilecard/?igsh=MWp3MGFqejhqNm5p">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">photo_camera</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Instagram</span>
-                    <span class="link-handle-text">@falkorq</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://www.instagram.com/falkorq/profilecard/?igsh=MWp3MGFqejhqNm5p">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Instagram</span>
+                  <span class="link-handle-display">@falkorq</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
             </div>
           </div>
 
           <!-- Anime & Manga Profiles -->
-          <div class="network-category-group">
-            <h3 class="network-category-title md-title-medium">
-              <span class="material-symbols-rounded icon-20">movie</span>
-              Anime &amp; Manga Communities
-            </h3>
+          <div class="network-group">
+            <h3 class="network-group-title">Anime &amp; Manga Profiles</h3>
 
             <div class="network-cards-grid">
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://anixartapp.com/profile/2273934">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">play_circle</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Anixart</span>
-                    <span class="link-handle-text font-mono">2273934</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://anixartapp.com/profile/2273934">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Anixart</span>
+                  <span class="link-handle-display font-mono">2273934</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://shikimori.one/Falkorq">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">menu_book</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Shikimori</span>
-                    <span class="link-handle-text">Falkorq</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://shikimori.one/Falkorq">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Shikimori</span>
+                  <span class="link-handle-display">Falkorq</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://mangalib.me/ru/user/7000046">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">auto_stories</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">MangaLib</span>
-                    <span class="link-handle-text font-mono">7000046</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://mangalib.me/ru/user/7000046">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">MangaLib</span>
+                  <span class="link-handle-display font-mono">7000046</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://myanimelist.net/profile/falkorq">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">star</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">MyAnimeList</span>
-                    <span class="link-handle-text">falkorq</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://myanimelist.net/profile/falkorq">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">MyAnimeList</span>
+                  <span class="link-handle-display">falkorq</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
             </div>
           </div>
@@ -872,103 +680,93 @@
     </section>
 
     <!-- ==================================================================
-         SECTION 8: SUPPORT & DONATIONS
+         SECTION 8: SUPPORT
          ================================================================== -->
     <section id="support" class="section-wrapper" data-nav="support">
       <div class="section-container">
-        <div class="m3-card m3-card--elevated support-container-card">
-          <div class="support-head-area">
-            <div class="m3-section-title-wrap">
-              <img class="m3-section-mascot" src="assets/vanilla-support.jpg" alt="" loading="lazy" />
+        <div class="m3-card m3-card--elevated support-shell-card">
+          <div class="support-top-area">
+            <div class="section-title-wrap">
+              <img class="section-mascot-avatar" src="assets/vanilla-support.jpg" alt="" loading="lazy" />
               <div>
-                <h2 class="m3-section-title md-headline-medium">Support &amp; Donations</h2>
-                <p class="m3-section-subtitle md-body-medium">
-                  Copy a direct crypto wallet address or open a Telegram payment link. TON preferred.
+                <h2 class="section-title md-headline-medium">Support &amp; Donations</h2>
+                <p class="section-subtitle">
+                  Copy a direct wallet address or open a Telegram payment link. TON preferred.
                 </p>
               </div>
             </div>
             <span class="m3-badge m3-badge--tertiary">Direct Addresses</span>
           </div>
 
-          <!-- Crypto Direct Wallets -->
-          <div class="crypto-wallets-grid">
+          <!-- Wallets -->
+          <div class="wallets-cards-grid">
             <div
-              class="wallet-copy-card copyable"
+              class="wallet-tile copyable"
               data-copy="UQAUYIuLb0QuCONNoDoH6Q0IQn-MD7Xmhy8-Qdlk1uOecIa-"
               title="Click to copy TON address"
             >
-              <div class="wallet-text-block">
-                <span class="wallet-currency-tag">TON (Preferred)</span>
-                <span class="wallet-addr-preview">UQAUYIuLb0QuCONNoDo...Qdlk1uOecIa-</span>
+              <div class="wallet-content-block">
+                <span class="wallet-currency-name">TON (Preferred)</span>
+                <span class="wallet-short-hash">UQAUYIuLb0QuCONNoDo...Qdlk1uOecIa-</span>
               </div>
               <span class="material-symbols-rounded wallet-action-icon">content_copy</span>
             </div>
 
             <div
-              class="wallet-copy-card copyable"
+              class="wallet-tile copyable"
               data-copy="TVqZm7VYQTk6rUZLn3MTBKVU6K3EGdKv7F"
               title="Click to copy USDT TRC20 address"
             >
-              <div class="wallet-text-block">
-                <span class="wallet-currency-tag">USDT (TRC20)</span>
-                <span class="wallet-addr-preview">TVqZm7VYQTk6rU...6K3EGdKv7F</span>
+              <div class="wallet-content-block">
+                <span class="wallet-currency-name">USDT (TRC20)</span>
+                <span class="wallet-short-hash">TVqZm7VYQTk6rU...6K3EGdKv7F</span>
               </div>
               <span class="material-symbols-rounded wallet-action-icon">content_copy</span>
             </div>
 
             <div
-              class="wallet-copy-card copyable"
+              class="wallet-tile copyable"
               data-copy="UQBMcNt9SLaOxz8aJhJmEXXP_qNUrTztZy_ngVyE2FnenCDS"
               title="Click to copy USDT TON address"
             >
-              <div class="wallet-text-block">
-                <span class="wallet-currency-tag">USDT (TON)</span>
-                <span class="wallet-addr-preview">UQBMcNt9SLaOxz8aJhJ...gVyE2FnenCDS</span>
+              <div class="wallet-content-block">
+                <span class="wallet-currency-name">USDT (TON)</span>
+                <span class="wallet-short-hash">UQBMcNt9SLaOxz8aJhJ...gVyE2FnenCDS</span>
               </div>
               <span class="material-symbols-rounded wallet-action-icon">content_copy</span>
             </div>
           </div>
 
           <!-- Telegram Invoices -->
-          <div class="invoices-area">
-            <span class="md-label-large" style="color: var(--md-sys-color-secondary); font-weight: 600; text-transform: uppercase;">
+          <div class="invoices-block">
+            <span style="color: var(--md-sys-color-secondary); font-weight: 600; font-size: 0.8rem; text-transform: uppercase;">
               Reusable Telegram Invoices
             </span>
             <div class="invoices-row">
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/send?start=IVYPbNupMYK5">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">send_money</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">Telegram Send Bot</span>
-                    <span class="link-handle-text">t.me/send?start=IVYPbNupMYK5</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/send?start=IVYPbNupMYK5">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">Telegram Send Bot</span>
+                  <span class="link-handle-display">t.me/send?start=IVYPbNupMYK5</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
 
-              <div class="m3-card m3-card--outlined link-card clickable-card" data-link="https://t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ">
-                <div class="link-card-left">
-                  <div class="link-icon-box">
-                    <span class="material-symbols-rounded">rocket_launch</span>
-                  </div>
-                  <div class="link-text-box">
-                    <span class="link-platform-name">xRocket Invoicing</span>
-                    <span class="link-handle-text">t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ</span>
-                  </div>
+              <div class="m3-card m3-card--outlined link-entry-card clickable-card" data-link="https://t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ">
+                <div class="link-entry-text">
+                  <span class="link-category-tag">xRocket Invoicing</span>
+                  <span class="link-handle-display">t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ</span>
                 </div>
-                <span class="material-symbols-rounded link-trailing-arrow">arrow_outward</span>
+                <span class="material-symbols-rounded link-corner-arrow">arrow_outward</span>
               </div>
             </div>
           </div>
 
-          <!-- Colophon Footer -->
-          <div class="colophon-footer">
+          <!-- Colophon -->
+          <div class="colophon-strip">
             <span><strong>Falkorq / Yui Titov</strong> · Moscow, Russia</span>
             <a href="https://t.me/falkorq" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 4px;">
               <span>t.me/falkorq</span>
-              <span class="material-symbols-rounded icon-18">arrow_outward</span>
+              <span class="material-symbols-rounded icon-16">arrow_outward</span>
             </a>
           </div>
         </div>
@@ -979,21 +777,20 @@
          SITE FOOTER
          ================================================================== -->
     <footer class="m3-site-footer">
-      <div class="footer-inner">
+      <div class="footer-inner-wrap">
         <div>
           <span style="font-weight: 600; color: var(--md-sys-color-on-surface);">FALKORQ</span>
           <span style="margin: 0 8px; color: var(--md-sys-color-outline-variant);">·</span>
           <span style="color: var(--md-sys-color-on-surface-variant);">Yui Titov · Moscow, Russia</span>
         </div>
 
-        <div class="footer-quote-wrap">
-          <span class="material-symbols-rounded icon-18">format_quote</span>
+        <div class="footer-quote-text">
           <span id="footer-quote-text">"No matter where you go, everyone's connected."</span>
           <span style="color: var(--md-sys-color-primary);" id="footer-quote-source">Serial Experiments Lain</span>
         </div>
 
         <button class="m3-btn m3-btn--text" data-scroll="hero" type="button" aria-label="Back to top">
-          <span class="material-symbols-rounded icon-18">arrow_upward</span>
+          <span class="material-symbols-rounded icon-16">arrow_upward</span>
           <span>Back to Top</span>
         </button>
       </div>
@@ -1002,13 +799,13 @@
     <!-- ==================================================================
          M3 FLOATING ACTION BUTTON (FAB)
          ================================================================== -->
-    <button class="m3-fab is-hidden" id="back-to-top-fab" type="button" aria-label="Scroll back to top" title="Back to top">
+    <button class="m3-fab is-hidden" id="back-to-top-fab" type="button" aria-label="Back to top" title="Back to top">
       <span class="material-symbols-rounded">arrow_upward</span>
-      <span class="md-label-large" style="display: inline-block;">Top</span>
+      <span style="font-size: 0.85rem; font-weight: 600;">Top</span>
     </button>
 
     <!-- ==================================================================
-         M3 ADAPTIVE BOTTOM NAVIGATION BAR (Mobile < 840px)
+         M3 MOBILE BOTTOM NAVIGATION BAR
          ================================================================== -->
     <nav class="m3-bottom-nav" aria-label="Mobile Navigation">
       <div class="m3-bottom-nav-item active" data-scroll="hero" role="button" tabindex="0">
@@ -1072,11 +869,10 @@
          M3 FLOATING SNACKBAR
          ================================================================== -->
     <div class="m3-snackbar" id="m3-snackbar" role="status" aria-live="polite">
-      <span id="m3-snackbar-text">Notification</span>
+      <span id="m3-snackbar-text">Copied to clipboard</span>
       <button class="m3-snackbar-action" id="m3-snackbar-action" type="button">DISMISS</button>
     </div>
 
-    <!-- SCRIPT -->
-    <script src="script.js?v=20261027-1" defer></script>
+    <script src="script.js?v=20261027-2" defer></script>
   </body>
 </html>
