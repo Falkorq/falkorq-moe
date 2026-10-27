@@ -332,8 +332,43 @@
         <div class="container">
           <header class="section-header">
             <h2 class="section-title" id="yuna-title">Yuna</h2>
+            <p class="section-subtitle">Вместе с 1 июня 2025</p>
           </header>
-          <!-- Задача 9: счётчик дней, фото и заметка. -->
+
+          <div class="yuna">
+            <figure class="card card--outlined yuna-photo">
+              <picture>
+                <source
+                  srcset="assets/hero-640.webp 640w, assets/hero-1080.webp 1080w"
+                  sizes="(min-width: 840px) 1040px, 100vw"
+                  type="image/webp"
+                >
+                <img
+                  src="assets/hero.jpg"
+                  alt="Vanilla с надувным кругом"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <figcaption class="yuna-photo__caption">Vanilla · NEKOPARA</figcaption>
+            </figure>
+
+            <div class="yuna-summary">
+              <div class="card yuna-counter">
+                <p class="yuna-counter__value" id="yuna-days">0</p>
+                <p class="yuna-counter__label">дней вместе</p>
+              </div>
+
+              <div class="card card--filled yuna-note">
+                <p class="yuna-note__text">
+                  Рядом каждый день. Поддерживаем друг друга и придумываем новое.
+                </p>
+                <p class="yuna-note__sign">Yui &amp; Yuna · Falkor</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

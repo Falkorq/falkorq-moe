@@ -141,6 +141,30 @@ function initAppMenu() {
   });
 }
 
+/* Yuna counter -------------------------------------------------------------- */
+
+const YUNA_START = new Date('2025-06-01T00:00:00+03:00').getTime();
+const DAY_MS = 86400000;
+
+function updateYunaCounter() {
+  const value = document.getElementById('yuna-days');
+  if (!value) return;
+
+  const elapsed = Date.now() - YUNA_START;
+  value.textContent = String(Math.max(0, Math.floor(elapsed / DAY_MS)));
+}
+
+function initYunaCounter() {
+  if (!document.getElementById('yuna-days')) return;
+
+  updateYunaCounter();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      updateYunaCounter();
+    }
+  });
+}
+
 /* Navigation ---------------------------------------------------------------- */
 
 const SECONDARY_SECTIONS = new Set(['yuna', 'setup', 'networks', 'support']);
@@ -521,6 +545,7 @@ function init() {
   initTopAppBar();
   initAppMenu();
   initNavigation();
+  initYunaCounter();
 }
 
 document.addEventListener('DOMContentLoaded', init);

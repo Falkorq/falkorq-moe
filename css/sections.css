@@ -1,6 +1,6 @@
 /* ==========================================================================
    Sections
-   A1 hero, About, and Work.
+   A1 hero, About, Work, and Yuna.
    Shared buttons, chips, and cards live in css/components.css.
    Colors, type, shape, spacing, and motion come from css/tokens.css.
    ========================================================================== */
@@ -405,5 +405,116 @@
 
   .work-art img {
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* Yuna --------------------------------------------------------------------- */
+
+.yuna {
+  display: grid;
+  gap: var(--md-sys-spacing-4);
+}
+
+.yuna-photo {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large-increased);
+}
+
+.yuna-photo picture {
+  display: block;
+}
+
+.yuna-photo img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.yuna-photo__caption {
+  position: absolute;
+  inset-block-start: var(--md-sys-spacing-4);
+  inset-inline-start: var(--md-sys-spacing-4);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  padding-inline: var(--md-sys-spacing-3);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+.yuna-summary {
+  display: grid;
+  gap: var(--md-sys-spacing-4);
+}
+
+.yuna-counter {
+  display: grid;
+  align-content: center;
+  gap: var(--md-sys-spacing-1);
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.yuna-counter__value {
+  color: inherit;
+  font-family: var(--md-sys-typescale-display-medium-font);
+  font-size: var(--md-sys-typescale-display-medium-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--md-sys-typescale-display-medium-weight-emphasized);
+  line-height: var(--md-sys-typescale-display-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+}
+
+.yuna-counter__label {
+  color: inherit;
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.yuna-note {
+  display: grid;
+  align-content: space-between;
+  gap: var(--md-sys-spacing-4);
+}
+
+.yuna-note__text {
+  max-inline-size: 48ch;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+
+.yuna-note__sign {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+@media (min-width: 840px) {
+  .yuna-summary {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .yuna-photo img {
+    aspect-ratio: 16 / 9;
+    max-block-size: 460px;
   }
 }
