@@ -519,6 +519,15 @@ test('clicking a nav item scrolls and marks active', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2, name: 'Работы' })).toBeInViewport();
   await expect(nav.getByRole('link', { name: 'Работы' })).toHaveAttribute('aria-current', 'location');
 });
+
+test('footer back-to-top returns to the top', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Наверх' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
 ```
 
 - [ ] **Step 2: Run test to verify it fails**
@@ -528,11 +537,11 @@ Expected: FAIL, nav behavior is missing.
 
 - [ ] **Step 3: Add nav styles**
 
-In `css/components.css`, add `.nav-bar`, `.nav-bar__item`, `.nav-bar__indicator`, `.nav-rail`, `.nav-rail__item`, `.more-sheet`, `.more-sheet__surface`, `.more-sheet__scrim`, `.more-menu`, `.more-menu__item`. Bottom bar 80 px plus safe area. Rail 80 px. Active indicator 64x32 on mobile, 56x32 on rail. The More sheet and desktop More menu contain Yuna, Сетап, Сети, Поддержка. The More sheet has `aria-label="Ещё"`, the desktop More menu has `role="menu"` and `aria-label="Ещё"`, and each menu item gets `role="menuitem"`.
+In `css/components.css`, add `.nav-bar`, `.nav-bar__item`, `.nav-bar__indicator`, `.nav-rail`, `.nav-rail__item`, `.more-sheet`, `.more-sheet__surface`, `.more-sheet__scrim`, `.more-menu`, `.more-menu__item`. Bottom bar 80 px plus safe area. Rail 80 px, positioned below the 64 px top app bar, with an 80 px inline-start content offset. Active indicator 64x32 on mobile, 56x32 on rail. The More sheet and desktop More menu contain Yuna, Сетап, Сети, Поддержка. The More sheet has `aria-label="Ещё"`, the desktop More menu has `role="menu"` and `aria-label="Ещё"`, and each menu item gets `role="menuitem"`.
 
 - [ ] **Step 4: Add navigation behavior**
 
-In `js/main.js`, implement `initNavigation`, `openMore`, `closeMore`, `setActiveSection`, `scrollToSection`. Call `initNavigation()` from `init()`. Use `matchMedia('(min-width: 600px)')` to choose sheet or menu. Use `IntersectionObserver` with `rootMargin: '-40% 0px -55% 0px'`. Set `aria-current="location"` on the active nav link. Close the sheet before scrolling.
+In `js/main.js`, implement `initNavigation`, `openMore`, `closeMore`, `setActiveSection`, `scrollToSection`. Call `initNavigation()` from `init()`. Use `matchMedia('(min-width: 600px)')` to choose sheet or menu. Use `IntersectionObserver` with `rootMargin: '-40% 0px -55% 0px'`. Set `aria-current="location"` on the active nav link. Close the sheet or menu before scrolling. After scrolling, move focus to the section heading with `tabindex="-1"`. Wire `#back-to-top` to scroll to the top.
 
 - [ ] **Step 5: Run test to verify it passes**
 
