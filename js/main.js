@@ -512,6 +512,171 @@ function initQuotes() {
   start();
 }
 
+/* Snackbar, copy, ripple ---------------------------------------------------- */
+
+const SNACKBAR_VISIBLE_MS = 4000;
+const COPY_ICON_RESTORE_MS = 2000;
+const COPY_ICON = 'content_copy';
+const COPIED_ICON = 'check_circle';
+const RIPPLE_SELECTOR = [
+  '.m3-interactive',
+  '.icon-button',
+  '.app-menu__item',
+  '.nav-bar__item',
+  '.nav-rail__item',
+  '.more-sheet__item',
+  '.more-menu__item',
+  '.button',
+  '[data-copy]'
+].join(',');
+
+let snackbarTimer = null;
+const copyIconTimers = new WeakMap();
+
+function hideSnackbar() {
+  const snackbar = document.getElementById('snackbar');
+  if (!snackbar) return;
+
+  if (snackbarTimer !== null) {
+    window.clearTimeout(snackbarTimer);
+    snackbarTimer = null;
+  }
+
+  snackbar.classList.remove('is-visible');
+  snackbar.hidden = true;
+}
+
+function showSnackbar(message) {
+  const snackbar = document.getElementById('snackbar');
+  const text = document.getElementById('snackbar-text');
+  if (!snackbar || !text) return;
+
+  const wasHidden = snackbar.hidden;
+  text.textContent = message;
+  snackbar.hidden = false;
+
+  if (wasHidden) {
+    snackbar.classList.remove('is-visible');
+    /* Фиксируем стартовое состояние, чтобы сработал переход. */
+    void snackbar.offsetWidth;
+    snackbar.classList.add('is-visible');
+  }
+
+  const action = document.getElementById('snackbar-action');
+  if (action) {
+    action.onclick = hideSnackbar;
+  }
+
+  if (snackbarTimer !== null) {
+    window.clearTimeout(snackbarTimer);
+  }
+  snackbarTimer = window.setTimeout(hideSnackbar, SNACKBAR_VISIBLE_MS);
+}
+
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* Ниже сработает запасной путь через textarea. */
+  }
+
+  const area = document.createElement('textarea');
+  const activeElement = document.activeElement;
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.setAttribute('aria-hidden', 'true');
+  area.style.position = 'fixed';
+  area.style.top = '-9999px';
+  area.style.left = '-9999px';
+  document.body.append(area);
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+
+  let copied = false;
+  try {
+    copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+  } catch {
+    copied = false;
+  }
+
+  area.remove();
+  if (activeElement instanceof HTMLElement) {
+    activeElement.focus({ preventScroll: true });
+  }
+
+  return copied;
+}
+
+function initCopyables() {
+  document.querySelectorAll('[data-copy]').forEach((tile) => {
+    tile.addEventListener('click', async () => {
+      const text = tile.getAttribute('data-copy');
+      if (!text) return;
+
+      const copied = await copyToClipboard(text);
+      showSnackbar(copied ? 'Скопировано' : 'Не удалось скопировать');
+
+      const icon = tile.querySelector('[data-copy-icon]');
+      if (!icon) return;
+
+      const previousTimer = copyIconTimers.get(tile);
+      if (previousTimer !== undefined) {
+        window.clearTimeout(previousTimer);
+        copyIconTimers.delete(tile);
+      }
+
+      icon.textContent = copied ? COPIED_ICON : COPY_ICON;
+      if (!copied) return;
+
+      const timer = window.setTimeout(() => {
+        icon.textContent = COPY_ICON;
+        copyIconTimers.delete(tile);
+      }, COPY_ICON_RESTORE_MS);
+      copyIconTimers.set(tile, timer);
+    });
+  });
+}
+
+function initRipple() {
+  if (prefersReducedMotion()) return;
+
+  document.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+
+    const target = event.target instanceof Element
+      ? event.target.closest(RIPPLE_SELECTOR)
+      : null;
+    if (!target || target.hasAttribute('disabled')) return;
+
+    const rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const originX = event.clientX - rect.left;
+    const originY = event.clientY - rect.top;
+    const radius = Math.hypot(
+      Math.max(originX, rect.width - originX),
+      Math.max(originY, rect.height - originY)
+    );
+
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.setAttribute('aria-hidden', 'true');
+    ripple.style.width = `${radius * 2}px`;
+    ripple.style.height = `${radius * 2}px`;
+    ripple.style.left = `${originX - radius}px`;
+    ripple.style.top = `${originY - radius}px`;
+
+    target.append(ripple);
+
+    const removeRipple = () => ripple.remove();
+    ripple.addEventListener('animationend', removeRipple, { once: true });
+    window.setTimeout(removeRipple, 600);
+  });
+}
+
 /* Navigation ---------------------------------------------------------------- */
 
 const SECONDARY_SECTIONS = new Set(['yuna', 'setup', 'networks', 'support']);
@@ -896,6 +1061,8 @@ function init() {
   initStatsFm();
   initClock();
   initQuotes();
+  initCopyables();
+  initRipple();
 }
 
 document.addEventListener('DOMContentLoaded', init);

@@ -1,6 +1,7 @@
 /* ==========================================================================
    Components
-   Top app bar, icon buttons, menus, navigation, buttons, chips, and cards.
+   Top app bar, icon buttons, menus, navigation, buttons, chips, cards,
+   snackbar, and ripple.
    Colors, shape, spacing, elevation, and motion come from css/tokens.css.
    ========================================================================== */
 
@@ -629,6 +630,119 @@ body.is-scroll-locked {
 @media (min-width: 840px) {
   .card {
     padding: var(--md-sys-spacing-6);
+  }
+}
+
+/* Snackbar ----------------------------------------------------------------- */
+
+.snackbar {
+  position: fixed;
+  inset-inline: var(--md-sys-layout-margin-compact);
+  inset-block-end: calc(80px + env(safe-area-inset-bottom) + var(--md-sys-spacing-4));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-spacing-4);
+  min-block-size: 48px;
+  max-inline-size: 480px;
+  margin-inline: auto;
+  padding-inline: var(--md-sys-spacing-4) var(--md-sys-spacing-2);
+  border-radius: var(--md-sys-shape-corner-small);
+  background-color: var(--md-sys-color-inverse-surface);
+  box-shadow: var(--md-sys-elevation-level3);
+  color: var(--md-sys-color-inverse-on-surface);
+  opacity: 0;
+  transform: translateY(var(--md-sys-spacing-2));
+  transition:
+    opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.snackbar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.snackbar__text {
+  min-inline-size: 0;
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+.snackbar__action {
+  flex: 0 0 auto;
+  min-block-size: 48px;
+  padding-inline: var(--md-sys-spacing-3);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-inverse-primary);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.snackbar__action:hover {
+  text-decoration: underline;
+}
+
+.snackbar__action:focus-visible {
+  outline-color: var(--md-sys-color-inverse-on-surface);
+}
+
+@media (min-width: 600px) {
+  .snackbar {
+    inset-block-end: var(--md-sys-spacing-6);
+    inset-inline: var(--md-sys-layout-margin-medium);
+  }
+}
+
+/* Ripple ------------------------------------------------------------------- */
+
+.m3-interactive,
+.icon-button,
+.app-menu__item,
+.nav-bar__item,
+.nav-rail__item,
+.more-sheet__item,
+.more-menu__item,
+.button,
+[data-copy] {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  z-index: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple-in var(--md-sys-motion-duration-long)
+    var(--md-sys-motion-easing-standard-decelerate) forwards;
+}
+
+@keyframes ripple-in {
+  0% {
+    opacity: var(--md-sys-state-dragged-opacity);
+    transform: scale(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    display: none;
   }
 }
 
