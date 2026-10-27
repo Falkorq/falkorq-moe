@@ -1,6 +1,6 @@
 /* ==========================================================================
    Components
-   Top app bar, icon buttons, and the app menu.
+   Top app bar, icon buttons, menus, navigation, buttons, and chips.
    Colors, shape, spacing, elevation, and motion come from css/tokens.css.
    ========================================================================== */
 
@@ -530,6 +530,83 @@ body.is-scroll-locked {
 
 .more-menu__item:focus-visible {
   outline-offset: calc(-1 * var(--md-sys-state-focus-indicator-thickness));
+}
+
+/* Buttons ------------------------------------------------------------------ */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-2);
+  min-block-size: 48px;
+  padding-inline: var(--md-sys-spacing-6);
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-standard);
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-standard);
+}
+
+.button:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.button:focus-visible::before {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+
+.button:active::before {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+.button--filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.button--tonal {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Chips -------------------------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: 32px;
+  padding-inline: var(--md-sys-spacing-3);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
 }
 
 /* Navigation responsive ---------------------------------------------------- */
