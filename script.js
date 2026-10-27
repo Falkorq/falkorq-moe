@@ -40,20 +40,19 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 /* --------------------------------------------------------------------------
    1. DYNAMIC THEME ENGINE (MATERIAL YOU)
    -------------------------------------------------------------------------- */
-const THEME_STORAGE_KEY = "falkorq-m3-theme";
+const THEME_STORAGE_KEY = "falkorq-theme";
 
 function getInitialTheme() {
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
   if (saved === "light" || saved === "dark") return saved;
-  // Default to dark theme for Falkorq space
-  return "dark";
+  return "light";
 }
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute("content", theme === "dark" ? "#0f141a" : "#f8f9ff");
+    themeMeta.setAttribute("content", theme === "dark" ? "#111318" : "#f8f9ff");
   }
   const themeToggleIcon = document.getElementById("theme-toggle-icon");
   if (themeToggleIcon) {

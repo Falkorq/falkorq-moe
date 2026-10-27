@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
       name="description"
       content="Personal page of Yui / Falkorq. Moscow, 17. Seven years running online communities, manga translation, and photography."
     />
-    <meta name="theme-color" content="#090d16" />
+    <meta name="theme-color" content="#f8f9ff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="falkor" />
     <meta
@@ -28,17 +28,18 @@
     <meta name="twitter:image" content="https://falkorq.moe/assets/share-1200x630.jpg" />
     <link rel="icon" type="image/png" href="favicon.png?v=20261027-2" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="fonts.css?v=20261027-2" />
+    <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="style.css?v=20261027-2" />
     <link rel="stylesheet" href="personal.css?v=20261027-2" />
+    <link rel="stylesheet" href="css/tokens.css" />
 
     <script>
       try {
-        const saved = localStorage.getItem("falkorq-m3-theme") || "dark";
-        document.documentElement.setAttribute("data-theme", saved);
-      } catch (e) {}
+        const saved = localStorage.getItem('falkorq-theme');
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
     </script>
   </head>
   <body>
