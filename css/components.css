@@ -133,10 +133,6 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.app-menu__item:focus-visible {
-  outline-offset: calc(-1 * var(--md-sys-state-focus-indicator-thickness));
-}
-
 /* Bottom navigation -------------------------------------------------------- */
 
 .nav-bar {
@@ -313,6 +309,13 @@
 .nav-rail__item.is-active .nav-rail__indicator {
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
+}
+
+.nav-bar__item[aria-current="location"] .nav-bar__indicator .m3-icon,
+.nav-bar__item.is-active .nav-bar__indicator .m3-icon,
+.nav-rail__item[aria-current="location"] .nav-rail__indicator .m3-icon,
+.nav-rail__item.is-active .nav-rail__indicator .m3-icon {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 .nav-rail__label {
@@ -529,10 +532,6 @@ body.is-scroll-locked {
   background-color: var(--md-sys-color-surface-container-high);
 }
 
-.more-menu__item:focus-visible {
-  outline-offset: calc(-1 * var(--md-sys-state-focus-indicator-thickness));
-}
-
 /* Buttons ------------------------------------------------------------------ */
 
 .button {
@@ -711,6 +710,7 @@ body.is-scroll-locked {
 .more-sheet__item,
 .more-menu__item,
 .button,
+.snackbar__action,
 [data-copy] {
   position: relative;
   overflow: hidden;

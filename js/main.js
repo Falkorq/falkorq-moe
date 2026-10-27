@@ -5,6 +5,19 @@ const THEME_META_COLORS = {
   dark: '#111318'
 };
 
+function activateMenuItemWithSpace(event) {
+  if (event.key !== ' ' && event.key !== 'Spacebar') return false;
+
+  const item = event.target instanceof Element
+    ? event.target.closest('[role="menuitem"]')
+    : null;
+  if (!item) return false;
+
+  event.preventDefault();
+  item.click();
+  return true;
+}
+
 function getStoredTheme() {
   try {
     return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
@@ -110,6 +123,8 @@ function initAppMenu() {
 
   document.addEventListener('keydown', (event) => {
     if (menu.hidden) return;
+
+    if (activateMenuItemWithSpace(event)) return;
 
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -527,23 +542,51 @@ const RIPPLE_SELECTOR = [
   '.more-sheet__item',
   '.more-menu__item',
   '.button',
+  '.snackbar__action',
   '[data-copy]'
 ].join(',');
 
 let snackbarTimer = null;
+let snackbarReturnFocus = null;
 const copyIconTimers = new WeakMap();
+
+function clearSnackbarTimer() {
+  if (snackbarTimer === null) return;
+  window.clearTimeout(snackbarTimer);
+  snackbarTimer = null;
+}
+
+function scheduleSnackbarHide() {
+  clearSnackbarTimer();
+
+  const snackbar = document.getElementById('snackbar');
+  if (snackbar && snackbar.contains(document.activeElement)) return;
+
+  snackbarTimer = window.setTimeout(() => {
+    snackbarTimer = null;
+    hideSnackbar();
+  }, SNACKBAR_VISIBLE_MS);
+}
 
 function hideSnackbar() {
   const snackbar = document.getElementById('snackbar');
   if (!snackbar) return;
 
-  if (snackbarTimer !== null) {
-    window.clearTimeout(snackbarTimer);
-    snackbarTimer = null;
-  }
+  const text = document.getElementById('snackbar-text');
+  const focusInside = snackbar.contains(document.activeElement);
+  const returnFocus = snackbarReturnFocus;
 
+  clearSnackbarTimer();
   snackbar.classList.remove('is-visible');
   snackbar.hidden = true;
+  if (text) {
+    text.textContent = '';
+  }
+  snackbarReturnFocus = null;
+
+  if (focusInside && returnFocus && returnFocus.isConnected) {
+    returnFocus.focus({ preventScroll: true });
+  }
 }
 
 function showSnackbar(message) {
@@ -552,25 +595,41 @@ function showSnackbar(message) {
   if (!snackbar || !text) return;
 
   const wasHidden = snackbar.hidden;
-  text.textContent = message;
-  snackbar.hidden = false;
+  const activeElement = document.activeElement;
+  if (wasHidden || !snackbar.contains(activeElement)) {
+    snackbarReturnFocus = activeElement instanceof HTMLElement ? activeElement : null;
+  }
 
   if (wasHidden) {
+    /* Сначала показываем live-регион, затем пишем текст: так он объявляется. */
+    text.textContent = '';
+    snackbar.hidden = false;
     snackbar.classList.remove('is-visible');
     /* Фиксируем стартовое состояние, чтобы сработал переход. */
     void snackbar.offsetWidth;
     snackbar.classList.add('is-visible');
   }
 
+  text.textContent = message;
+
   const action = document.getElementById('snackbar-action');
   if (action) {
     action.onclick = hideSnackbar;
   }
 
-  if (snackbarTimer !== null) {
-    window.clearTimeout(snackbarTimer);
-  }
-  snackbarTimer = window.setTimeout(hideSnackbar, SNACKBAR_VISIBLE_MS);
+  scheduleSnackbarHide();
+}
+
+function initSnackbar() {
+  const snackbar = document.getElementById('snackbar');
+  if (!snackbar) return;
+
+  snackbar.addEventListener('focusin', clearSnackbarTimer);
+  snackbar.addEventListener('focusout', (event) => {
+    if (snackbar.hidden) return;
+    if (event.relatedTarget instanceof Node && snackbar.contains(event.relatedTarget)) return;
+    scheduleSnackbarHide();
+  });
 }
 
 async function copyToClipboard(text) {
@@ -994,6 +1053,8 @@ function initNavigation() {
 
     if (menu.hidden) return;
 
+    if (activateMenuItemWithSpace(event)) return;
+
     const items = navigation.menuItems;
     if (!items.length) return;
 
@@ -1061,6 +1122,7 @@ function init() {
   initStatsFm();
   initClock();
   initQuotes();
+  initSnackbar();
   initCopyables();
   initRipple();
 }

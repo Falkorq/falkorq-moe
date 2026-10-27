@@ -31,7 +31,7 @@ test('More opens a dialog and returns focus', async ({ page }) => {
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'Yuna' })).toBeVisible();
   await page.keyboard.press('Tab');
-  const focusInside = await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+  const focusInside = await page.evaluate(() => !!document.activeElement?.closest('dialog'));
   expect(focusInside).toBe(true);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

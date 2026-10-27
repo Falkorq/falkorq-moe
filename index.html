@@ -444,7 +444,13 @@
               </ul>
             </article>
 
-            <figure class="card card--outlined signals-quote" id="signals-quote" tabindex="0">
+            <div
+              class="card card--outlined signals-quote"
+              id="signals-quote"
+              tabindex="0"
+              role="group"
+              aria-label="Цитата. При фокусе смена останавливается."
+            >
               <img
                 class="signals-quote__art"
                 src="assets/vanilla-signals.jpg"
@@ -454,15 +460,15 @@
                 loading="lazy"
                 decoding="async"
               >
-              <figcaption class="signals-quote__caption">
-                <blockquote class="signals-quote__text" id="quote-text">
+              <div class="signals-quote__caption">
+                <blockquote class="signals-quote__text" id="quote-text" lang="en">
                   No matter where you go, everyone's connected.
                 </blockquote>
                 <span class="signals-quote__source" id="quote-source">
                   Serial Experiments Lain
                 </span>
-              </figcaption>
-            </figure>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -977,7 +983,7 @@
         </div>
 
         <figure class="site-footer__quote">
-          <blockquote>
+          <blockquote lang="en">
             <p>No matter where you go, everyone's connected.</p>
           </blockquote>
           <figcaption>Serial Experiments Lain</figcaption>
@@ -1036,8 +1042,7 @@
       </button>
     </nav>
 
-    <!-- [html-validate-disable-next no-redundant-role] -->
-    <dialog class="more-sheet" id="more-sheet" role="dialog" aria-modal="true" aria-labelledby="more-sheet-title">
+    <dialog class="more-sheet" id="more-sheet" aria-modal="true" aria-labelledby="more-sheet-title">
       <div class="more-sheet__scrim" aria-hidden="true"></div>
       <div class="more-sheet__surface">
         <div class="more-sheet__handle" aria-hidden="true"></div>
