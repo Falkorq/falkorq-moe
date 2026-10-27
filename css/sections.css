@@ -1,6 +1,7 @@
 /* ==========================================================================
    Sections
-   A1 hero. Shared buttons and chips live in css/components.css.
+   A1 hero and About.
+   Shared buttons, chips, and cards live in css/components.css.
    Colors, type, shape, spacing, and motion come from css/tokens.css.
    ========================================================================== */
 
@@ -166,5 +167,120 @@
     gap: var(--md-sys-spacing-5);
     margin-block-start: 0;
     padding: var(--md-sys-spacing-6);
+  }
+}
+
+/* About -------------------------------------------------------------------- */
+
+.about {
+  display: grid;
+  gap: var(--md-sys-spacing-4);
+}
+
+.about-portrait {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-extra-large-increased);
+}
+
+.about-portrait picture {
+  display: block;
+}
+
+.about-portrait img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.about-portrait__caption {
+  position: absolute;
+  inset-block-start: var(--md-sys-spacing-4);
+  inset-inline-start: var(--md-sys-spacing-4);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  padding-inline: var(--md-sys-spacing-3);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+.about-lead {
+  display: grid;
+  gap: var(--md-sys-spacing-4);
+}
+
+.about-lead__text {
+  max-inline-size: 52ch;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-2);
+}
+
+.about-cards {
+  display: grid;
+  gap: var(--md-sys-spacing-4);
+}
+
+.feature-card {
+  display: grid;
+  gap: var(--md-sys-spacing-2);
+  border-radius: var(--md-sys-shape-corner-large-increased);
+}
+
+.feature-card__title {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight-emphasized);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
+.feature-card__text {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+@media (min-width: 840px) {
+  .about {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: var(--md-sys-spacing-8);
+  }
+
+  .about-portrait {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .about-lead {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .about-cards {
+    grid-column: 2;
+    grid-row: 2;
   }
 }

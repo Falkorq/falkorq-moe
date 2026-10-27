@@ -1,6 +1,6 @@
 /* ==========================================================================
    Components
-   Top app bar, icon buttons, menus, navigation, buttons, and chips.
+   Top app bar, icon buttons, menus, navigation, buttons, chips, and cards.
    Colors, shape, spacing, elevation, and motion come from css/tokens.css.
    ========================================================================== */
 
@@ -607,6 +607,29 @@ body.is-scroll-locked {
   line-height: var(--md-sys-typescale-label-large-line-height);
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
   white-space: nowrap;
+}
+
+/* Cards -------------------------------------------------------------------- */
+
+.card {
+  padding: var(--md-sys-spacing-5);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  color: var(--md-sys-color-on-surface);
+}
+
+.card--filled {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.card--outlined {
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+@media (min-width: 840px) {
+  .card {
+    padding: var(--md-sys-spacing-6);
+  }
 }
 
 /* Navigation responsive ---------------------------------------------------- */

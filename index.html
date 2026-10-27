@@ -191,8 +191,66 @@
         <div class="container">
           <header class="section-header">
             <h2 class="section-title" id="about-title">Обо мне</h2>
+            <p class="section-subtitle">Сообщества, перевод манги и личные инструменты</p>
           </header>
-          <!-- Задача 7: портрет, вводный текст и три карточки. -->
+
+          <div class="about">
+            <figure class="card card--outlined about-portrait">
+              <picture>
+                <source
+                  srcset="assets/portrait-640.webp 640w, assets/portrait-1080.webp 1080w"
+                  sizes="(min-width: 840px) 35vw, 100vw"
+                  type="image/webp"
+                >
+                <img
+                  src="assets/portrait.jpg"
+                  alt="Vanilla у моря"
+                  width="1080"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <figcaption class="about-portrait__caption">Vanilla · NEKOPARA</figcaption>
+            </figure>
+
+            <div class="card card--filled about-lead">
+              <p class="about-lead__text">
+                Меня зовут Yui. Семь лет я запускаю и веду Telegram-сообщества, перевожу и верстаю
+                мангу, делаю небольшие приложения и ботов.
+              </p>
+              <ul class="about-chips" aria-label="Ключевые факты">
+                <li class="chip">17 лет</li>
+                <li class="chip">Москва</li>
+                <li class="chip">RU / EN</li>
+              </ul>
+            </div>
+
+            <div class="about-cards">
+              <article class="card card--filled feature-card">
+                <h3 class="feature-card__title">Сообщества</h3>
+                <p class="feature-card__text">
+                  Веду пять Telegram-каналов: контент-план, ежедневные релизы, модерация и развитие.
+                </p>
+              </article>
+
+              <article class="card card--filled feature-card">
+                <h3 class="feature-card__title">Перевод и типографика</h3>
+                <p class="feature-card__text">
+                  Перевожу, чищу и верстаю мангу для трёх команд. Слежу за сроками и качеством
+                  релизов.
+                </p>
+              </article>
+
+              <article class="card card--filled feature-card">
+                <h3 class="feature-card__title">Инструменты и автоматизация</h3>
+                <p class="feature-card__text">
+                  Пишу личные приложения и ботов на Python и JavaScript, подключаю DeepSeek API,
+                  автоматизирую рутину.
+                </p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
