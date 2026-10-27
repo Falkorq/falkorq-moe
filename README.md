@@ -1,4 +1,4 @@
-[![falkorq.moe — личное пространство](docs/cover.svg)](https://falkorq.moe/)
+[![falkorq.moe: личный сайт Yui Titov](assets/share-1200x630.jpg)](https://falkorq.moe/)
 
 <p align="center">
   <a href="https://falkorq.moe/"><strong>Открыть сайт</strong></a> ·
@@ -8,33 +8,49 @@
 
 # falkorq.moe
 
-Личное пространство Yui / Falkorq: сообщества, перевод манги, фотография, музыка и сетап. Интерфейс полностью переработан в дизайн-системе **Google Material Design 3 (Material You / MD3)** строго по официальным спецификациям Google.
+Личный сайт Yui Titov (Falkorq): сообщества, перевод манги, фотография, музыка и сетап. Одна русскоязычная страница на Material 3 Expressive.
 
-## Material Design 3 (MD3) особенности
+## Что на сайте
 
-- **Динамическая дизайн-система Google Material 3**: строгая система токенов (`--md-sys-color-*`, `--md-sys-shape-*`, `--md-sys-elevation-*`, `--md-sys-typescale-*`).
-- **Тёмная и Светлая темы (Material You)**: поддержка переключения тем с сохранением в `localStorage`, гармоничная тональная палитра (Primary Cyan/Blue, Secondary Slate/Periwinkle, Tertiary Lavender/Plum).
-- **M3 Top App Bar**: умное возвышение (scroll elevation) до 2 уровня при скролле, живые часы Москвы, чип текущего трека и переключатель тем.
-- **Адаптивная навигация**: на десктопе — M3 Navigation Tabs с активным индикатором-пилюлей; на мобильных устройствах — официальный M3 Bottom Navigation Bar высотой 80dp с иконками и пилюлями.
-- **Компоненты Google M3**: карточки (Elevated, Filled, Outlined), кнопки (Filled, Tonal, Outlined, Text), чипы (Assist, Filter), FAB (Floating Action Button) и M3 Snackbar.
-- **M3 Ink Ripple**: физически точный эффект расходящейся волны (Material Ripple) на всех кликабельных элементах.
-- **Иконография**: официальные скруглённые иконки Google Material Symbols Rounded с переключением состояний заливки (`FILL` 0 / 1).
-- **Живая телеметрия**: трек из stats.fm с локальным кэшированием, счётчик дней Yuna, ротация цитат и мгновенное копирование криптокошельков с обратной связью через M3 Snackbar.
-
-## Без сборки
-
-**HTML5 · CSS3 (MD3 Tokens) · Vanilla JS · stats.fm API**
-
-Чистый статический веб-проект без npm-зависимостей и бандлеров.
-
-| Файл | Назначение |
+| Секция | Содержимое |
 | --- | --- |
-| `index.html` | Семантическая разметка компонентов Material Design 3 |
-| `style.css` | Полная дизайн-система Google Material 3: токены, типографика, состояния, компоненты |
-| `personal.css` | Специфичные сетки разделов, арт-карточки и оформление Falkorq |
-| `fonts.css` | Material Symbols Rounded, Roboto и резервные шрифты |
-| `script.js` | Движок тем, Material Ripple, M3 навигация, stats.fm, часы и Snackbar |
-| `assets/` | Иллюстрации Vanilla и файлы локальных шрифтов |
+| Главная | Кто такой Yui, ключевые факты и быстрые ссылки на работы и поддержку |
+| Обо мне | Биография, портрет и три карточки: сообщества, перевод, инструменты |
+| Работы | Пять проектов в группах «Управление» и «Перевод и типографика» |
+| Yuna | Счётчик дней вместе с 1 июня 2025 года и заметка |
+| Сигналы | Трек из stats.fm, часы Москвы, статусы и цитаты |
+| Сетап | Рабочая станция, телефоны, код и инструменты |
+| Сети | Telegram, соцсети, контакты, аниме и манга |
+| Поддержка | Кошельки TON, USDT TRC20, USDT TON и Telegram-инвойсы |
+
+## Интерфейс
+
+- **Material 3 Expressive.** Цвет, типографика, форма, движение и состояния собраны на токенах Google. Палитра построена от seed `#315E97`.
+- **Светлая тема по умолчанию.** Тёмная включается кнопкой в шапке, выбор сохраняется в `localStorage`, `theme-color` меняется вместе с темой.
+- **Навигация 5 + «Ещё».** На телефоне работает нижняя панель: Главная, Обо мне, Работы, Сигналы, Ещё. Пятый пункт открывает modal bottom sheet с Yuna, Сетапом, Сетями и Поддержкой. На ширине от 600 px работает боковой rail, а «Ещё» открывает меню.
+- **Top app bar.** Бренд, переключатель темы и меню с GitHub, почтой и Telegram. При скролле шапка меняет фон на `surface-container`.
+- **Компоненты M3.** Карточки, кнопки, чипы, списки, snackbar, ripple и focus ring. Иконки Material Symbols Rounded переключают FILL 0 и FILL 1.
+- **Живые данные.** stats.fm обновляется раз в пять минут и кэшируется, часы идут по Москве, цитаты меняются раз в девять секунд, кошельки копируются в один клик.
+
+## Файлы
+
+| Путь | Назначение |
+| --- | --- |
+| `index.html` | Разметка страницы, метаданные, Open Graph, JSON-LD и preload |
+| `css/tokens.css` | Токены M3: цветовые роли, типы, формы, elevation, motion, spacing |
+| `css/fonts.css` | Self-hosted Roboto Flex и Material Symbols Rounded |
+| `css/base.css` | Reset, базовая типографика, контейнер, focus ring, skip link |
+| `css/components.css` | Шапка, меню, навигация, bottom sheet, кнопки, чипы, карточки, snackbar, ripple |
+| `css/sections.css` | Сетки и оформление восьми секций и подвала |
+| `js/main.js` | Тема, навигация, sheet, stats.fm, часы, Yuna, цитаты, копирование, snackbar, ripple |
+| `assets/` | Изображения в JPG и WebP, обложка для соцсетей |
+| `assets/fonts/` | Локальные WOFF2: Roboto Flex и subset Material Symbols |
+| `tests/` | Playwright-тесты: навигация, темы, доступность, SEO, производительность |
+| `docs/` | Документация, спецификация и план редизайна |
+| `playwright.config.js` | Проекты mobile (Pixel 7) и desktop (Chrome 1280×800) |
+| `package.json` | Только dev tooling: Playwright, html-validate, шрифты и иконки |
+
+Сборки нет. `index.html` подключает пять CSS-файлов в фиксированном порядке и один deferred-скрипт. Runtime-зависимостей нет: сайт работает как статический набор файлов.
 
 ## Локальный запуск
 
@@ -44,10 +60,56 @@
 python -m http.server 8765
 ```
 
-Открой [localhost:8765](http://localhost:8765/). Установка пакетов и сборка не нужны.
+Открой [http://localhost:8765/](http://localhost:8765/). Установка пакетов и сборка не нужны. `npm run serve` запускает тот же сервер с привязкой к `127.0.0.1`.
 
-Подробное описание архитектуры токенов и тестирования приведено в [документации разработки](docs/DEVELOPMENT.md).
+## Разработка и тесты
+
+Поставь dev-зависимости и браузер Playwright:
+
+```sh
+npm install
+npx playwright install chromium
+```
+
+Запусти полный набор:
+
+```sh
+npm test
+```
+
+Playwright сам поднимает `python -m http.server 8765`, гоняет каждый тест в mobile и desktop проектах и переиспользует уже запущенный сервер на порту 8765.
+
+Проверка HTML:
+
+```sh
+npm run validate:html
+```
+
+Отдельные наборы:
+
+```sh
+npm run test:mobile
+npm run test:desktop
+```
+
+## Производительность
+
+Lighthouse mobile показывает **98-99** при сжатии gzip или Brotli. LCP держится в диапазоне **2.13-2.23 s**, CLS равен **0**, TBT равен **0 ms**.
+
+Локальный `python -m http.server` не сжимает ответы: с ним Lighthouse даёт 93 и LCP 2.9 s. Продовый сервер должен отдавать HTML, CSS, JS и JSON с Brotli или gzip. Проверка:
+
+```sh
+curl -I -H "Accept-Encoding: br,gzip" https://falkorq.moe/
+```
+
+Ответ содержит `content-encoding: br` или `content-encoding: gzip`.
+
+## Документация
+
+- [Разработка](docs/DEVELOPMENT.md): токены, шрифты, процедура пересборки иконок, компоненты, JS, адаптивность, доступность, производительность и тесты.
+- [Спецификация редизайна](docs/superpowers/specs/2026-10-27-falkorq-m3-redesign-design.md).
+- [План редизайна](docs/superpowers/plans/2026-10-27-falkorq-m3-redesign.md).
 
 ---
 
-[nyaaa.moe](https://nyaaa.moe/) — ещё один проект: кошачьи тесты, переводчик и кафе La Soleil.
+[nyaaa.moe](https://nyaaa.moe/): ещё один проект с кошачьими тестами, переводчиком и кафе La Soleil.
