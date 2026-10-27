@@ -1,3 +1,10 @@
+/* ==========================================================================
+   GOOGLE MATERIAL DESIGN 3 - TYPOGRAPHY & SYMBOLS
+   Roboto (Primary) & Material Symbols Rounded (Google M3 Iconography)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+/* Fallback local fonts for offline & high performance */
 /* Days One: cyrillic */
 @font-face {
   font-family: 'Days One';
