@@ -53,6 +53,26 @@ for (const viewport of SHORT_PHONES) {
   });
 }
 
+test('hero CTA clears the nav with a 34 px bottom safe-area inset', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--safe-area-bottom', '34px');
+  });
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+
+  const actions = await page.locator('.hero-actions').boundingBox();
+  const nav = await page.locator('.nav-bar').boundingBox();
+  expect(nav.height).toBeGreaterThanOrEqual(114);
+  expect(actions.y + actions.height).toBeLessThan(nav.y);
+
+  for (const button of await page.locator('.hero-actions .button').all()) {
+    const box = await button.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(48);
+  }
+});
+
 test('hero stays in one column on medium screens with capped art', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 });
   await page.goto('/');

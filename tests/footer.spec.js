@@ -5,20 +5,10 @@ test('footer has a surface, padding, and 48 px targets', async ({ page }) => {
   const footer = page.locator('.site-footer');
   await footer.scrollIntoViewIfNeeded();
 
-  const styles = await footer.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return {
-      background: style.backgroundColor,
-      paddingTop: style.paddingTop,
-      paddingBottom: style.paddingBottom,
-      borderTop: style.borderTopWidth
-    };
-  });
-
-  expect(styles.background).not.toBe('rgba(0, 0, 0, 0)');
-  expect(styles.paddingTop).toBe('32px');
-  expect(styles.paddingBottom).toBe('24px');
-  expect(styles.borderTop).toBe('1px');
+  await expect(footer).toHaveCSS('background-color', 'rgb(242, 243, 250)');
+  await expect(footer).toHaveCSS('padding-top', '32px');
+  await expect(footer).toHaveCSS('padding-bottom', '24px');
+  await expect(footer).toHaveCSS('border-top-width', '1px');
 
   const button = page.getByRole('button', { name: 'Наверх' });
   const buttonBox = await button.boundingBox();
@@ -28,6 +18,37 @@ test('footer has a surface, padding, and 48 px targets', async ({ page }) => {
     const box = await link.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(48);
   }
+});
+
+test('back-to-top ripple does not change the button box', async ({ page }) => {
+  await page.goto('/');
+  const button = page.locator('#back-to-top');
+  await button.scrollIntoViewIfNeeded();
+  await expect(button).toHaveCSS('display', 'flex');
+  const result = await button.evaluate((element) => {
+    const before = element.getBoundingClientRect();
+    const point = {
+      x: before.left + before.width / 2,
+      y: before.top + before.height / 2
+    };
+    element.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      clientX: point.x,
+      clientY: point.y
+    }));
+    const after = element.getBoundingClientRect();
+    return {
+      ripple: Boolean(element.querySelector(':scope > .ripple')),
+      before: { width: before.width, height: before.height },
+      after: { width: after.width, height: after.height }
+    };
+  });
+
+  expect(result.ripple).toBe(true);
+  expect(Math.abs(result.after.width - result.before.width)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(result.after.height - result.before.height)).toBeLessThanOrEqual(0.5);
 });
 
 test('footer fits at 360 px in both themes', async ({ page }) => {

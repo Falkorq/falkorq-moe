@@ -41,6 +41,33 @@ test('navigation indicators use 300 ms emphasized motion', async ({ page }) => {
   expect(rail.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
 });
 
+test('top app bar and rail respect top and side safe-area insets', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => {
+    const root = document.documentElement.style;
+    root.setProperty('--safe-area-top', '47px');
+    root.setProperty('--safe-area-left', '20px');
+    root.setProperty('--safe-area-right', '20px');
+  });
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+
+  const bar = await page.locator('#top-app-bar').boundingBox();
+  const brand = await page.locator('.brand').boundingBox();
+  const rail = await page.locator('#nav-rail').boundingBox();
+  const themeToggle = await page.locator('#theme-toggle').boundingBox();
+  const scrollPaddingTop = await page.evaluate(
+    () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+  );
+
+  expect(bar.height).toBeGreaterThanOrEqual(111);
+  expect(brand.y).toBeGreaterThanOrEqual(47);
+  expect(brand.y + brand.height).toBeLessThanOrEqual(bar.y + bar.height + 0.5);
+  expect(themeToggle.x + themeToggle.width).toBeLessThanOrEqual(1280 - 20);
+  expect(rail.y).toBeGreaterThanOrEqual(bar.y + bar.height - 0.5);
+  expect(scrollPaddingTop).toBeGreaterThanOrEqual(111);
+});
+
 test('More opens a dialog and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

@@ -295,4 +295,10 @@
   --md-sys-layout-gap-compact: 12px;
   --md-sys-layout-gap: 16px;
   --md-sys-layout-max-width: 1100px;
+
+  /* Safe areas (active with viewport-fit=cover). --------------------------- */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
 }

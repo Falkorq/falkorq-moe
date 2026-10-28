@@ -12,7 +12,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: calc(64px + var(--safe-area-top));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
