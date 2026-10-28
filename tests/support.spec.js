@@ -1,16 +1,20 @@
 import { test, expect } from './fixtures.js';
 
 const wallets = {
-  ton: 'UQAUYIuLb0QuCONNoDoH6Q0IQn-MD7Xmhy8-Qdlk1uOecIa-',
-  usdtTrc20: 'TVqZm7VYQTk6rUZLn3MTBKVU6K3EGdKv7F',
-  usdtTon: 'UQBMcNt9SLaOxz8aJhJmEXXP_qNUrTztZy_ngVyE2FnenCDS'
+  ton: 'yui-falkorq.ton',
+  usdtTon: 'UQCOGta6B5ZbLof5cj1DbUP-wYy7ykKo2H36EAmJmw1_f2Bf',
+  usdtTrc20: 'TEPySusN6jabYBA1Be4oQto1Bj2CtDPTbP',
+  usdtEth: '0x04d40C59aCdD888d097eDA766C917F267e47e733',
+  usdtBnb: '0x04d40C59aCdD888d097eDA766C917F267e47e733',
+  usdtSol: 'G2STbQWyuaQmtzeec64TNK3bLAkf3mAWgoZMBCEZ4Zfb'
 };
 
 test('support keeps all wallets and invoices', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 2, name: 'Поддержка' })).toBeVisible();
+  await expect(page.locator('.wallet-tile')).toHaveCount(6);
   for (const value of Object.values(wallets)) {
-    await expect(page.locator(`[data-copy="${value}"]`)).toBeAttached();
+    await expect(page.locator(`[data-copy="${value}"]`).first()).toBeAttached();
   }
   await expect(page.locator('#support').getByText('Telegram Send')).toBeVisible();
   await expect(page.locator('#support').getByText('xRocket')).toBeVisible();

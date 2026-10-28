@@ -148,7 +148,7 @@ Hero использует A1: арт-карточка сверху, карточ
 
 - Заголовок: «Поддержка».
 - Подзаголовок: «Кошельки и Telegram-инвойсы. TON предпочтительнее.»
-- Кошельки: TON, USDT TRC20, USDT TON. Адреса не меняются.
+- Кошельки: TON, USDT TON, USDT TRC20, USDT ETH, USDT BNB, USDT SOL. Адреса не меняются.
 - Инвойсы: Telegram Send, xRocket.
 - Colophon: «Falkorq / Yui Titov · Москва» и ссылка на Telegram.
 
