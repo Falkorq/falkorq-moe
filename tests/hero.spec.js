@@ -56,6 +56,37 @@ for (const viewport of SHORT_PHONES) {
   });
 }
 
+test('hero card keeps symmetrical side padding on short phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto('/');
+  const data = await page.evaluate(() => {
+    const copy = document.querySelector('.hero-copy');
+    const style = getComputedStyle(copy);
+    const copyRect = copy.getBoundingClientRect();
+    const rangeRight = (selector) => {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(selector));
+      return range.getBoundingClientRect().right;
+    };
+    const boxRight = (selector) =>
+      document.querySelector(selector).getBoundingClientRect().right;
+    return {
+      paddingLeft: style.paddingLeft,
+      paddingRight: style.paddingRight,
+      titleGap: copyRect.right - rangeRight('.hero-title'),
+      textGap: copyRect.right - rangeRight('.hero-text'),
+      chipsGap: copyRect.right - boxRight('.hero-chips'),
+      actionsGap: copyRect.right - boxRight('.hero-actions')
+    };
+  });
+
+  expect(data.paddingLeft).toBe('16px');
+  expect(data.paddingRight).toBe('16px');
+  for (const gap of [data.titleGap, data.textGap, data.chipsGap, data.actionsGap]) {
+    expect(gap).toBeGreaterThanOrEqual(16);
+  }
+});
+
 test('hero CTA clears the nav with a 34 px bottom safe-area inset', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
