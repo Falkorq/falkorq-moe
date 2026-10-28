@@ -311,13 +311,13 @@ npm run validate:html
 
 ## Деплой
 
-Сайт состоит из статических файлов. Выложи `index.html`, `css/`, `js/`, `assets/` и `favicon.png`. Каталоги `node_modules/`, `tests/`, `test-results/` и `playwright-report/` на прод не нужны.
+Сайт состоит из статических файлов. Выложи `index.html`, `css/`, `js/`, `assets/`, `favicon.png` и `apple-touch-icon.png`. Каталоги `node_modules/`, `tests/`, `test-results/` и `playwright-report/` на прод не нужны.
 
 Серверу не нужны Node.js, база данных, переменные окружения и серверный код. Настрой сжатие из раздела выше и длинный кэш для `assets/`.
 
 ### Cache-busting
 
-Пять CSS-файлов и `js/main.js` подключаются с версией `?v=20261028-7`. При каждом деплое меняй версию в `index.html` и в тесте `CSS and JS are cache-busted with a deploy version`, чтобы браузеры получили новые стили и скрипт, пока `assets/` отдаётся с `immutable`-кэшем. HTML и версионированные CSS/JS должны отдаваться с коротким кэшем или `no-cache`.
+Пять CSS-файлов и `js/main.js` подключаются с версией `?v=20261028-8`. При каждом деплое меняй версию в `index.html` и в тесте `CSS and JS are cache-busted with a deploy version`, чтобы браузеры получили новые стили и скрипт, пока `assets/` отдаётся с `immutable`-кэшем. HTML и версионированные CSS/JS должны отдаваться с коротким кэшем или `no-cache`.
 
 После деплоя проверь:
 

@@ -69,6 +69,29 @@ test('theme-color follows the selected theme', async ({ page }) => {
   await expect(themeColor).toHaveAttribute('content', '#111318');
 });
 
+test('favicon and apple touch icon are square PNGs', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /favicon\.png\?v=/);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+
+  const sizes = await page.evaluate(async () => {
+    const load = async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return { width: image.naturalWidth, height: image.naturalHeight };
+    };
+    return {
+      icon: await load('/favicon.png'),
+      apple: await load('/apple-touch-icon.png')
+    };
+  });
+
+  expect(sizes.icon.width).toBe(sizes.icon.height);
+  expect(sizes.icon.width).toBeGreaterThanOrEqual(256);
+  expect(sizes.apple).toEqual({ width: 180, height: 180 });
+});
+
 test('share image is a 1200 by 630 JPEG', async ({ page }) => {
   await page.goto('/');
   const image = await page.evaluate(async () => {
