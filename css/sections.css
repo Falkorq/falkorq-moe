@@ -928,6 +928,17 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 839.98px) {
+  .spec-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--md-sys-spacing-1);
+  }
+
+  .spec-row__value {
+    text-align: left;
+  }
+}
+
 .tool-chips {
   display: flex;
   flex-wrap: wrap;

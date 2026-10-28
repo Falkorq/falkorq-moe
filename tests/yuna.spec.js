@@ -22,7 +22,7 @@ test('Yuna counter matches days since 2025-06-01', async ({ page }) => {
 test('Yuna keeps photo and note', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 2, name: 'Yuna' })).toBeVisible();
-  await expect(page.getByText('Рядом каждый день.')).toBeVisible();
+  await expect(page.getByText('Поддерживаем друг друга и придумываем новое.')).toBeVisible();
   await expect(page.locator('.yuna-photo img')).toBeVisible();
 });
 

@@ -8,7 +8,7 @@ test('work lists five projects and roles', async ({ page }) => {
   }
   await expect(page.locator('#work').getByText('Управление')).toBeVisible();
   await expect(page.locator('#work').getByText('Перевод и типографика')).toBeVisible();
-  await expect(page.getByText('Менеджер')).toHaveCount(2);
+  await expect(page.locator('#work').getByText('Менеджер')).toHaveCount(0);
   await expect(page.getByText('Сооснователь')).toHaveCount(2);
   await expect(page.getByText('Участник')).toHaveCount(1);
 });

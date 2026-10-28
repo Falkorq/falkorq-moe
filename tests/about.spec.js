@@ -8,6 +8,6 @@ test('about keeps bio, portrait, and three cards', async ({ page }) => {
   for (const name of ['Сообщества', 'Перевод и типографика', 'Инструменты и автоматизация']) {
     await expect(page.getByRole('heading', { level: 3, name })).toBeVisible();
   }
-  await expect(page.locator('#about').getByText('17 лет')).toBeVisible();
+  await expect(page.locator('#about').getByText('18 лет')).toBeVisible();
   await expect(page.locator('#about').getByText('RU / EN')).toBeVisible();
 });

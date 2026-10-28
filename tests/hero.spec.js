@@ -18,7 +18,9 @@ test('hero uses display large and A1 overlap on mobile', async ({ page }) => {
 test('hero keeps content and actions', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('#home');
-  await expect(hero.getByText('Строю сообщества, перевожу мангу и делаю личные инструменты.')).toBeVisible();
+  await expect(hero.getByText('Работаю с Telegram-сообществами')).toBeVisible();
+  await expect(hero.getByText('Охват больше 30 тыс.')).toBeVisible();
+  await expect(hero.getByText('30K+ охвата')).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Смотреть работы' })).toHaveAttribute('href', '#work');
   await expect(hero.getByRole('link', { name: 'Поддержать' })).toHaveAttribute('href', '#support');
   await expect(hero.locator('.hero-art img')).toHaveAttribute('alt', 'Vanilla из NEKOPARA');
