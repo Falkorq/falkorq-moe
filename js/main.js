@@ -54,6 +54,8 @@ function initTheme() {
 
   toggle.addEventListener('click', () => {
     const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    toggle.classList.add('is-switching');
+    window.setTimeout(() => toggle.classList.remove('is-switching'), 260);
     applyTheme(nextTheme);
     try {
       localStorage.setItem(THEME_KEY, nextTheme);
@@ -882,6 +884,7 @@ function scrollToSection(id, { updateHistory = false } = {}) {
     history.pushState(null, '', `#${id}`);
   }
 
+  section.classList.add('is-revealed');
   scrollspyLockUntil = performance.now() + SCROLLSPY_LOCK_MS;
   setActiveSection(id);
   section.scrollIntoView({ behavior, block: 'start' });
@@ -1125,11 +1128,39 @@ function initNavigation() {
   initScrollspy();
 }
 
+function initSectionReveal() {
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+  const sections = Array.from(document.querySelectorAll('main section[data-section]'))
+    .filter((section) => section.dataset.section !== 'home');
+  if (!sections.length) return;
+
+  document.documentElement.classList.add('has-reveal');
+  const reveal = (section) => section.classList.add('is-revealed');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      reveal(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  sections.forEach((section) => observer.observe(section));
+
+  const hashTarget = window.location.hash.slice(1);
+  if (hashTarget) {
+    const target = document.getElementById(hashTarget);
+    if (target && sections.includes(target)) reveal(target);
+  }
+
+  window.setTimeout(() => sections.forEach(reveal), 4000);
+}
+
 function init() {
   initTheme();
   initTopAppBar();
   initAppMenu();
   initNavigation();
+  initSectionReveal();
   initYunaCounter();
   initStatsFm();
   initClock();

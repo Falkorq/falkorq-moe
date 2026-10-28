@@ -21,24 +21,69 @@ test('active bottom navigation indicator uses primary container', async ({ page 
   await expect(indicator).toHaveCSS('color', 'rgb(0, 29, 54)');
 });
 
+function splitTopLevel(value) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    const character = value[index];
+    if (character === '(') {
+      depth += 1;
+    } else if (character === ')') {
+      depth -= 1;
+    } else if (character === ',' && depth === 0) {
+      parts.push(value.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(value.slice(start).trim());
+  return parts;
+}
+
+function readBackgroundMotion(style) {
+  const properties = splitTopLevel(style.transitionProperty);
+  const durations = splitTopLevel(style.transitionDuration);
+  const timings = splitTopLevel(style.transitionTimingFunction);
+  const index = properties.indexOf('background-color');
+  return { duration: durations[index], timing: timings[index] };
+}
+
 test('navigation indicators use 300 ms emphasized motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
   const mobile = await page.locator('.nav-bar__indicator').first().evaluate((element) => {
     const style = getComputedStyle(element);
-    return { duration: style.transitionDuration, timing: style.transitionTimingFunction };
+    return {
+      properties: style.transitionProperty,
+      durations: style.transitionDuration,
+      timings: style.transitionTimingFunction
+    };
   });
-  expect(mobile.duration).toBe('0.3s');
-  expect(mobile.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
+  const mobileMotion = readBackgroundMotion({
+    transitionProperty: mobile.properties,
+    transitionDuration: mobile.durations,
+    transitionTimingFunction: mobile.timings
+  });
+  expect(mobileMotion.duration).toBe('0.3s');
+  expect(mobileMotion.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
 
   await page.setViewportSize({ width: 1280, height: 800 });
   const rail = await page.locator('.nav-rail__indicator').first().evaluate((element) => {
     const style = getComputedStyle(element);
-    return { duration: style.transitionDuration, timing: style.transitionTimingFunction };
+    return {
+      properties: style.transitionProperty,
+      durations: style.transitionDuration,
+      timings: style.transitionTimingFunction
+    };
   });
-  expect(rail.duration).toBe('0.3s');
-  expect(rail.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
+  const railMotion = readBackgroundMotion({
+    transitionProperty: rail.properties,
+    transitionDuration: rail.durations,
+    transitionTimingFunction: rail.timings
+  });
+  expect(railMotion.duration).toBe('0.3s');
+  expect(railMotion.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
 });
 
 test('top app bar and rail respect top and side safe-area insets', async ({ page }) => {

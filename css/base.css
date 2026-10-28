@@ -15,6 +15,17 @@ html {
   scroll-padding-top: calc(64px + var(--safe-area-top));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+[role="button"],
+[role="link"],
+[role="menuitem"],
+.m3-interactive {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body {
@@ -117,6 +128,28 @@ button:disabled {
 
 .section {
   padding-block: var(--md-sys-spacing-10);
+}
+
+/* Section reveal. Only active after JS adds .has-reveal, so no-JS content stays visible. */
+html.has-reveal .section:not(.section--home) {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 600ms var(--md-sys-motion-easing-emphasized-decelerate),
+    transform 600ms var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+html.has-reveal .section:not(.section--home).is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-reveal .section:not(.section--home) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .section-header {

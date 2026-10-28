@@ -135,7 +135,7 @@ test('compact avatars load their 160 px WebP variant', async ({ page }) => {
 
 test('CSS and JS are cache-busted with a deploy version', async ({ page }) => {
   await page.goto('/');
-  const version = '20261028-4';
+  const version = '20261028-5';
   const styles = await page.locator('link[rel="stylesheet"]').evaluateAll(
     (nodes) => nodes.map((node) => node.getAttribute('href'))
   );

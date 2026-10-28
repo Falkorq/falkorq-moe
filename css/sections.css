@@ -55,6 +55,7 @@
   gap: var(--md-sys-spacing-4);
   margin-block-start: -32px;
   padding: var(--md-sys-spacing-4);
+  padding-block-start: calc(var(--md-sys-spacing-4) + var(--md-sys-spacing-2));
   border-radius: var(--md-sys-shape-corner-extra-large-increased);
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
@@ -117,6 +118,52 @@
   gap: var(--md-sys-spacing-3);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art {
+    animation: hero-fade-in 650ms var(--md-sys-motion-easing-emphasized-decelerate) both;
+  }
+
+  .hero-copy {
+    animation: hero-fade-in 650ms var(--md-sys-motion-easing-emphasized-decelerate) 80ms both;
+  }
+
+  .hero-heading {
+    animation: hero-rise-in 520ms var(--md-sys-motion-easing-emphasized-decelerate) 120ms both;
+  }
+
+  .hero-text {
+    animation: hero-rise-in 520ms var(--md-sys-motion-easing-emphasized-decelerate) 190ms both;
+  }
+
+  .hero-chips {
+    animation: hero-rise-in 520ms var(--md-sys-motion-easing-emphasized-decelerate) 250ms both;
+  }
+
+  .hero-actions {
+    animation: hero-fade-in 520ms var(--md-sys-motion-easing-emphasized-decelerate) 310ms both;
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (max-width: 599.98px) {
   .section--home {
     padding-block-start: var(--md-sys-spacing-4);
@@ -142,6 +189,7 @@
   .hero-copy {
     gap: var(--md-sys-spacing-2);
     padding: var(--md-sys-spacing-3);
+    padding-block-start: calc(var(--md-sys-spacing-3) + var(--md-sys-spacing-1));
   }
 
   .hero-heading {
@@ -163,6 +211,7 @@
 
   .hero-copy {
     gap: var(--md-sys-spacing-1);
+    padding-block-start: calc(var(--md-sys-spacing-3) + var(--md-sys-spacing-1));
   }
 
   .hero-actions {
@@ -1189,8 +1238,10 @@
   inline-size: 100%;
   min-inline-size: 0;
   text-align: start;
-  transition: background-color var(--md-sys-motion-duration-short)
-    var(--md-sys-motion-easing-standard);
+  transition:
+    transform 240ms var(--md-sys-motion-easing-emphasized),
+    background-color var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard);
 }
 
 .wallet-tile:hover {
