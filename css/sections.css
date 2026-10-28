@@ -79,20 +79,22 @@
   margin: 0;
   color: var(--md-sys-color-on-primary-container);
   font-family: var(--md-sys-typescale-display-large-font);
-  font-size: var(--md-sys-typescale-display-large-size);
-  font-weight: 700;
-  font-variation-settings: "wght" 700;
-  line-height: var(--md-sys-typescale-display-large-line-height);
-  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  font-size: clamp(60px, 16vw, 76px);
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
 }
 
 .hero-name {
   color: var(--md-sys-color-on-primary-container);
-  font-family: var(--md-sys-typescale-title-medium-font);
-  font-size: var(--md-sys-typescale-title-medium-size);
-  font-weight: var(--md-sys-typescale-title-medium-weight-emphasized);
-  line-height: var(--md-sys-typescale-title-medium-line-height);
-  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 600;
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .hero-text {
@@ -102,7 +104,7 @@
   font-size: var(--md-sys-typescale-body-large-size);
   font-weight: var(--md-sys-typescale-body-large-weight);
   line-height: var(--md-sys-typescale-body-large-line-height);
-  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  letter-spacing: 0.1px;
 }
 
 .hero-chips {

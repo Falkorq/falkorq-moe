@@ -317,7 +317,7 @@ npm run validate:html
 
 ### Cache-busting
 
-Пять CSS-файлов и `js/main.js` подключаются с версией `?v=20261028-5`. При каждом деплое меняй версию в `index.html` и в тесте `CSS and JS are cache-busted with a deploy version`, чтобы браузеры получили новые стили и скрипт, пока `assets/` отдаётся с `immutable`-кэшем. HTML и версионированные CSS/JS должны отдаваться с коротким кэшем или `no-cache`.
+Пять CSS-файлов и `js/main.js` подключаются с версией `?v=20261028-6`. При каждом деплое меняй версию в `index.html` и в тесте `CSS and JS are cache-busted with a deploy version`, чтобы браузеры получили новые стили и скрипт, пока `assets/` отдаётся с `immutable`-кэшем. HTML и версионированные CSS/JS должны отдаваться с коротким кэшем или `no-cache`.
 
 После деплоя проверь:
 

@@ -346,6 +346,53 @@ test('primary navigation is reached before main content in tab order', async ({ 
   expect(mainIndex).toBeGreaterThan(navIndex);
 });
 
+test('section navigation lands below the top app bar without sideways drift', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+
+  for (const [id, label] of [['about', 'Обо мне'], ['work', 'Работы'], ['signals', 'Сигналы']]) {
+    await nav.getByRole('link', { name: label }).click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await page.waitForTimeout(1400);
+
+    const layout = await page.evaluate((sectionId) => {
+      const section = document.getElementById(sectionId);
+      const bar = document.getElementById('top-app-bar');
+      const root = document.documentElement;
+      return {
+        gap: section.getBoundingClientRect().top - bar.getBoundingClientRect().bottom,
+        scrollX: window.scrollX,
+        scrollWidth: root.scrollWidth,
+        clientWidth: root.clientWidth
+      };
+    }, id);
+
+    expect(layout.gap).toBeGreaterThanOrEqual(-0.5);
+    expect(layout.gap).toBeLessThanOrEqual(1);
+    expect(layout.scrollX).toBe(0);
+    expect(layout.scrollWidth).toBe(layout.clientWidth);
+  }
+});
+
+test('navigation indicators change color without a pop or twitch', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+  await nav.getByRole('link', { name: 'Сигналы' }).click();
+
+  const style = await nav
+    .getByRole('link', { name: 'Сигналы' })
+    .locator('.nav-bar__indicator')
+    .evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return { animationName: computed.animationName, transform: computed.transform };
+    });
+
+  expect(style.animationName).toBe('none');
+  expect(style.transform).toBe('none');
+});
+
 test('More links show a visible selected state', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

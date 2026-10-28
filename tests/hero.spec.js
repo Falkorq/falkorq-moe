@@ -1,14 +1,15 @@
 import { test, expect } from './fixtures.js';
 
-test('hero uses display large and A1 overlap on mobile', async ({ page }) => {
+test('hero uses an expressive display title with A1 overlap on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const title = page.getByRole('heading', { level: 1, name: 'FALKORQ' });
   await expect(title).toBeVisible();
-  const fontSize = await title.evaluate(el => getComputedStyle(el).fontSize);
-  expect(fontSize).toBe('57px');
+  const fontSize = await title.evaluate(el => Number.parseFloat(getComputedStyle(el).fontSize));
+  expect(fontSize).toBeGreaterThanOrEqual(60);
+  expect(fontSize).toBeLessThanOrEqual(76);
   const weight = await title.evaluate(el => getComputedStyle(el).fontWeight);
-  expect(Number(weight)).toBeGreaterThanOrEqual(700);
+  expect(Number(weight)).toBeGreaterThanOrEqual(600);
 
   const art = await page.locator('.hero-art').boundingBox();
   const copy = await page.locator('.hero-copy').boundingBox();

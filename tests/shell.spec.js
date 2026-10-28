@@ -37,6 +37,21 @@ test('no horizontal overflow at 360 px', async ({ page }) => {
   expect(overflow).toBe(false);
 });
 
+test('page cannot be panned sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const result = await page.evaluate(() => {
+    window.scrollTo(240, 0);
+    return {
+      scrollX: window.scrollX,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth
+    };
+  });
+  expect(result.scrollX).toBe(0);
+  expect(result.scrollWidth).toBe(result.clientWidth);
+});
+
 test('bottom navigation precedes main in document order', async ({ page }) => {
   await page.goto('/');
   const navBeforeMain = await page.evaluate(() => {
