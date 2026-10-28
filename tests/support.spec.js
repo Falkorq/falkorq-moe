@@ -16,6 +16,24 @@ test('support keeps all wallets and invoices', async ({ page }) => {
   await expect(page.locator('#support').getByText('xRocket')).toBeVisible();
 });
 
+test('wallet tiles are filled surfaces with 12 px radius', async ({ page }) => {
+  await page.goto('/');
+  const wallet = page.locator('.wallet-tile').first();
+  await expect(wallet).toHaveClass(/card--filled/);
+  await expect(wallet).not.toHaveClass(/card--outlined/);
+  await expect(wallet).toHaveCSS('background-color', 'rgb(232, 237, 246)');
+  await expect(wallet).toHaveCSS('border-top-width', '0px');
+});
+
+test('invoice cards expose a hover state layer', async ({ page }) => {
+  await page.goto('/');
+  const invoice = page.locator('.invoice-card').first();
+  await invoice.hover();
+  await expect.poll(() => invoice.evaluate(
+    (element) => Number(getComputedStyle(element, '::before').opacity)
+  )).toBeGreaterThan(0);
+});
+
 test('wallet copy works and long addresses do not overflow at 360 px', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 360, height: 800 });

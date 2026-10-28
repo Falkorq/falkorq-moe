@@ -106,3 +106,42 @@ test('below-fold art offers WebP with a JPG fallback', async ({ page }) => {
     await expect(picture.locator('img')).toHaveAttribute('decoding', 'async');
   }
 });
+
+test('compact avatars load their 160 px WebP variant', async ({ page }) => {
+  await page.goto('/');
+  const avatars = [
+    { container: '#setup .setup-avatar', name: 'vanilla-setup', fullWidth: 736 },
+    { container: '#networks .networks-avatar', name: 'vanilla-links', fullWidth: 736 },
+    { container: '#support .support-avatar', name: 'vanilla-support', fullWidth: 686 }
+  ];
+
+  for (const avatar of avatars) {
+    const picture = page.locator(avatar.container).first();
+    const source = picture.locator('source[type="image/webp"]');
+    await expect(source).toHaveAttribute('srcset', new RegExp(`${avatar.name}-160\\.webp 160w`));
+    await expect(source).toHaveAttribute(
+      'srcset',
+      new RegExp(`${avatar.name}\\.webp ${avatar.fullWidth}w`)
+    );
+    await expect(source).toHaveAttribute('sizes', '(min-width: 840px) 80px, 56px');
+
+    const image = picture.locator('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((node) => node.naturalWidth)).toBeGreaterThan(0);
+    const currentSrc = await image.evaluate((node) => node.currentSrc);
+    expect(currentSrc).toContain(`${avatar.name}-160.webp`);
+  }
+});
+
+test('CSS and JS are cache-busted with a deploy version', async ({ page }) => {
+  await page.goto('/');
+  const version = '20261028-1';
+  const styles = await page.locator('link[rel="stylesheet"]').evaluateAll(
+    (nodes) => nodes.map((node) => node.getAttribute('href'))
+  );
+  expect(styles).toHaveLength(5);
+  styles.forEach((href) => {
+    expect(href).toBe(`css/${href.split('/').pop().split('?')[0]}?v=${version}`);
+  });
+  await expect(page.locator(`script[src="js/main.js?v=${version}"]`)).toHaveCount(1);
+});

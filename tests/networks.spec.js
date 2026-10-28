@@ -15,6 +15,13 @@ test('networks includes new contacts and links', async ({ page }) => {
   }
 });
 
+test('network rows use 16 px radius and padding', async ({ page }) => {
+  await page.goto('/');
+  const row = page.locator('.networks-item').first();
+  await expect(row).toHaveCSS('border-radius', '16px');
+  await expect(row).toHaveCSS('padding', '16px');
+});
+
 test('copying Discord shows a snackbar', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');

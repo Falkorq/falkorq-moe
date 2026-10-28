@@ -21,6 +21,26 @@ test('active bottom navigation indicator uses primary container', async ({ page 
   await expect(indicator).toHaveCSS('color', 'rgb(0, 29, 54)');
 });
 
+test('navigation indicators use 300 ms emphasized motion', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const mobile = await page.locator('.nav-bar__indicator').first().evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { duration: style.transitionDuration, timing: style.transitionTimingFunction };
+  });
+  expect(mobile.duration).toBe('0.3s');
+  expect(mobile.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const rail = await page.locator('.nav-rail__indicator').first().evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { duration: style.transitionDuration, timing: style.transitionTimingFunction };
+  });
+  expect(rail.duration).toBe('0.3s');
+  expect(rail.timing).toBe('cubic-bezier(0.2, 0, 0, 1)');
+});
+
 test('More opens a dialog and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -92,13 +112,15 @@ test('clicking a nav item scrolls and marks active', async ({ page }) => {
   await expect(nav.getByRole('link', { name: 'Работы' })).toHaveAttribute('aria-current', 'location');
 });
 
-test('footer back-to-top returns to the top', async ({ page }) => {
+test('footer back-to-top returns to the top, sets #home, and focuses the heading', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Наверх' }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page).toHaveURL(/#home$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'FALKORQ' })).toBeFocused();
 });
 
 test('sheet closes on backdrop click and returns focus', async ({ page }) => {
@@ -227,4 +249,52 @@ test('swipe down closes the sheet', async ({ page }) => {
 
   await expect(dialog).toBeHidden();
   await expect(more).toBeFocused();
+});
+
+test('primary navigation is reached before main content in tab order', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const sequence = [];
+  for (let index = 0; index < 14; index += 1) {
+    await page.keyboard.press('Tab');
+    sequence.push(await page.evaluate(() => {
+      const active = document.activeElement;
+      if (!active) return 'none';
+      if (active.closest('#nav-bar')) return 'nav';
+      if (active.closest('main')) return 'main';
+      if (active.closest('.site-footer')) return 'footer';
+      return active.tagName.toLowerCase();
+    }));
+  }
+
+  const navIndex = sequence.indexOf('nav');
+  const mainIndex = sequence.indexOf('main');
+  expect(navIndex).toBeGreaterThanOrEqual(0);
+  expect(mainIndex).toBeGreaterThan(navIndex);
+});
+
+test('More links show a visible selected state', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+  await nav.getByRole('button', { name: 'Ещё' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Ещё' });
+  await dialog.getByRole('link', { name: 'Yuna' }).click();
+
+  await nav.getByRole('button', { name: 'Ещё' }).click();
+  const selected = dialog.getByRole('link', { name: 'Yuna' });
+  const unselected = dialog.getByRole('link', { name: 'Сетап' });
+  const selectedStyle = await selected.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      background: style.backgroundColor,
+      fill: getComputedStyle(element.querySelector('.m3-icon')).fontVariationSettings
+    };
+  });
+  const unselectedBackground = await unselected.evaluate(
+    (element) => getComputedStyle(element).backgroundColor
+  );
+  expect(selectedStyle.background).not.toBe(unselectedBackground);
+  expect(selectedStyle.fill).toContain('"FILL" 1');
 });

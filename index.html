@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="light">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Yui Titov / Falkorq</title>
     <meta
       name="description"
@@ -65,11 +65,11 @@
       crossorigin
     >
 
-    <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/fonts.css?v=20261028-1">
+    <link rel="stylesheet" href="css/tokens.css?v=20261028-1">
+    <link rel="stylesheet" href="css/base.css?v=20261028-1">
+    <link rel="stylesheet" href="css/components.css?v=20261028-1">
+    <link rel="stylesheet" href="css/sections.css?v=20261028-1">
 
     <script>
       try {
@@ -174,6 +174,47 @@
           <span class="m3-icon" aria-hidden="true">more_horiz</span>
         </span>
         <span class="nav-rail__label">Ещё</span>
+      </button>
+    </nav>
+
+    <nav class="nav-bar" id="nav-bar" aria-label="Основная навигация">
+      <a class="nav-bar__item" href="#home" aria-current="location">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">home</span>
+        </span>
+        <span class="nav-bar__label">Главная</span>
+      </a>
+      <a class="nav-bar__item" href="#about">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">person</span>
+        </span>
+        <span class="nav-bar__label">Обо мне</span>
+      </a>
+      <a class="nav-bar__item" href="#work">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">work</span>
+        </span>
+        <span class="nav-bar__label">Работы</span>
+      </a>
+      <a class="nav-bar__item" href="#signals">
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">sensors</span>
+        </span>
+        <span class="nav-bar__label">Сигналы</span>
+      </a>
+      <button
+        class="nav-bar__item nav-bar__item--more"
+        id="more-button"
+        type="button"
+        aria-label="Ещё"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="more-sheet"
+      >
+        <span class="nav-bar__indicator">
+          <span class="m3-icon" aria-hidden="true">more_horiz</span>
+        </span>
+        <span class="nav-bar__label">Ещё</span>
       </button>
     </nav>
 
@@ -425,8 +466,8 @@
                   id="now-playing-cover"
                   src="assets/vanilla-signals.jpg"
                   alt=""
-                  width="96"
-                  height="96"
+                  width="64"
+                  height="64"
                   loading="lazy"
                   decoding="async"
                   hidden
@@ -449,7 +490,7 @@
                   href="https://stats.fm/user/falkorq"
                   target="_blank"
                   rel="noopener noreferrer"
-                >Открыть трек</a>
+                >Открыть профиль</a>
               </div>
             </article>
 
@@ -523,7 +564,11 @@
               <p class="section-subtitle">Рабочая станция, телефоны и инструменты</p>
             </header>
             <picture class="setup-avatar">
-              <source srcset="assets/vanilla-setup.webp" type="image/webp">
+              <source
+                srcset="assets/vanilla-setup-160.webp 160w, assets/vanilla-setup.webp 736w"
+                sizes="(min-width: 840px) 80px, 56px"
+                type="image/webp"
+              >
               <img
                 src="assets/vanilla-setup.jpg"
                 alt=""
@@ -607,7 +652,11 @@
               <p class="section-subtitle">Где меня найти</p>
             </header>
             <picture class="networks-avatar">
-              <source srcset="assets/vanilla-links.webp" type="image/webp">
+              <source
+                srcset="assets/vanilla-links-160.webp 160w, assets/vanilla-links.webp 736w"
+                sizes="(min-width: 840px) 80px, 56px"
+                type="image/webp"
+              >
               <img
                 src="assets/vanilla-links.jpg"
                 alt=""
@@ -907,7 +956,11 @@
               <p class="section-subtitle">Кошельки и Telegram-инвойсы. TON предпочтительнее.</p>
             </header>
             <picture class="support-avatar">
-              <source srcset="assets/vanilla-support.webp" type="image/webp">
+              <source
+                srcset="assets/vanilla-support-160.webp 160w, assets/vanilla-support.webp 686w"
+                sizes="(min-width: 840px) 80px, 56px"
+                type="image/webp"
+              >
               <img
                 src="assets/vanilla-support.jpg"
                 alt=""
@@ -922,7 +975,7 @@
           <div class="support-body">
             <div class="support-wallets" role="group" aria-label="Кошельки">
               <button
-                class="card card--outlined wallet-tile"
+                class="card card--filled wallet-tile"
                 type="button"
                 data-copy="UQAUYIuLb0QuCONNoDoH6Q0IQn-MD7Xmhy8-Qdlk1uOecIa-"
               >
@@ -940,7 +993,7 @@
               </button>
 
               <button
-                class="card card--outlined wallet-tile"
+                class="card card--filled wallet-tile"
                 type="button"
                 data-copy="TVqZm7VYQTk6rUZLn3MTBKVU6K3EGdKv7F"
               >
@@ -958,7 +1011,7 @@
               </button>
 
               <button
-                class="card card--outlined wallet-tile"
+                class="card card--filled wallet-tile"
                 type="button"
                 data-copy="UQBMcNt9SLaOxz8aJhJmEXXP_qNUrTztZy_ngVyE2FnenCDS"
               >
@@ -1042,53 +1095,12 @@
           <a href="mailto:qq@nyaaa.moe">qq@nyaaa.moe</a>
         </nav>
 
-        <button class="site-footer__top" id="back-to-top" type="button">
+        <button class="site-footer__top m3-interactive" id="back-to-top" type="button">
           <span class="m3-icon" aria-hidden="true">arrow_upward</span>
           <span>Наверх</span>
         </button>
       </div>
     </footer>
-
-    <nav class="nav-bar" id="nav-bar" aria-label="Основная навигация">
-      <a class="nav-bar__item" href="#home" aria-current="location">
-        <span class="nav-bar__indicator">
-          <span class="m3-icon" aria-hidden="true">home</span>
-        </span>
-        <span class="nav-bar__label">Главная</span>
-      </a>
-      <a class="nav-bar__item" href="#about">
-        <span class="nav-bar__indicator">
-          <span class="m3-icon" aria-hidden="true">person</span>
-        </span>
-        <span class="nav-bar__label">Обо мне</span>
-      </a>
-      <a class="nav-bar__item" href="#work">
-        <span class="nav-bar__indicator">
-          <span class="m3-icon" aria-hidden="true">work</span>
-        </span>
-        <span class="nav-bar__label">Работы</span>
-      </a>
-      <a class="nav-bar__item" href="#signals">
-        <span class="nav-bar__indicator">
-          <span class="m3-icon" aria-hidden="true">sensors</span>
-        </span>
-        <span class="nav-bar__label">Сигналы</span>
-      </a>
-      <button
-        class="nav-bar__item nav-bar__item--more"
-        id="more-button"
-        type="button"
-        aria-label="Ещё"
-        aria-haspopup="dialog"
-        aria-expanded="false"
-        aria-controls="more-sheet"
-      >
-        <span class="nav-bar__indicator">
-          <span class="m3-icon" aria-hidden="true">more_horiz</span>
-        </span>
-        <span class="nav-bar__label">Ещё</span>
-      </button>
-    </nav>
 
     <dialog class="more-sheet" id="more-sheet" aria-modal="true" aria-labelledby="more-sheet-title">
       <div class="more-sheet__scrim" aria-hidden="true"></div>
@@ -1142,30 +1154,32 @@
       </div>
     </dialog>
 
-    <div class="more-menu" id="more-menu" role="menu" aria-label="Ещё" hidden>
-      <a class="more-menu__item" href="#yuna" role="menuitem">
-        <span class="m3-icon" aria-hidden="true">favorite</span>
-        <span>Yuna</span>
-      </a>
-      <a class="more-menu__item" href="#setup" role="menuitem">
-        <span class="m3-icon" aria-hidden="true">devices</span>
-        <span>Сетап</span>
-      </a>
-      <a class="more-menu__item" href="#networks" role="menuitem">
-        <span class="m3-icon" aria-hidden="true">public</span>
-        <span>Сети</span>
-      </a>
-      <a class="more-menu__item" href="#support" role="menuitem">
-        <span class="m3-icon" aria-hidden="true">volunteer_activism</span>
-        <span>Поддержка</span>
-      </a>
-    </div>
+    <nav class="more-menu-region" aria-label="Дополнительная навигация" hidden>
+      <div class="more-menu" id="more-menu" role="menu" aria-label="Ещё" hidden>
+        <a class="more-menu__item" href="#yuna" role="menuitem">
+          <span class="m3-icon" aria-hidden="true">favorite</span>
+          <span>Yuna</span>
+        </a>
+        <a class="more-menu__item" href="#setup" role="menuitem">
+          <span class="m3-icon" aria-hidden="true">devices</span>
+          <span>Сетап</span>
+        </a>
+        <a class="more-menu__item" href="#networks" role="menuitem">
+          <span class="m3-icon" aria-hidden="true">public</span>
+          <span>Сети</span>
+        </a>
+        <a class="more-menu__item" href="#support" role="menuitem">
+          <span class="m3-icon" aria-hidden="true">volunteer_activism</span>
+          <span>Поддержка</span>
+        </a>
+      </div>
+    </nav>
 
     <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-atomic="true" hidden>
       <span class="snackbar__text" id="snackbar-text"></span>
       <button class="snackbar__action" id="snackbar-action" type="button">Закрыть</button>
     </div>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=20261028-1" defer></script>
   </body>
 </html>

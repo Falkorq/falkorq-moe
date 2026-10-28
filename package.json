@@ -2,6 +2,9 @@
   "name": "falkorq-moe",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.8"
+  },
   "scripts": {
     "serve": "python -m http.server 8765 --bind 127.0.0.1",
     "test": "playwright test",

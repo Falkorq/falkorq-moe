@@ -318,8 +318,10 @@ function renderNowPlaying(track, { cached = false } = {}) {
 
   const link = document.getElementById('now-playing-link');
   if (link) {
-    link.href = track.url || STATS_FM_PROFILE;
-    link.textContent = 'Открыть трек';
+    const isSpotifyTrack = typeof track.url === 'string'
+      && track.url.startsWith('https://open.spotify.com/track/');
+    link.href = isSpotifyTrack ? track.url : STATS_FM_PROFILE;
+    link.textContent = isSpotifyTrack ? 'Открыть трек' : 'Открыть профиль';
   }
 
   const listening = document.getElementById('current-listening');
@@ -386,7 +388,6 @@ async function fetchRecentTrack() {
       artist,
       image: item.track.albums?.[0]?.image || '',
       url: spotifyId ? `https://open.spotify.com/track/${spotifyId}` : STATS_FM_PROFILE,
-      endTime: item.endTime || '',
       fetchedAt: new Date().toISOString()
     };
 
@@ -799,10 +800,11 @@ function positionMoreMenu() {
 function openMore() {
   if (!navigation) return;
 
-  const { menu, railMoreButton, sheet, moreButton, sheetClose } = navigation;
+  const { menu, menuRegion, railMoreButton, sheet, moreButton, sheetClose } = navigation;
 
   if (window.matchMedia(DESKTOP_NAV_QUERY).matches) {
     if (!menu.hidden) return;
+    if (menuRegion) menuRegion.hidden = false;
     menu.hidden = false;
     positionMoreMenu();
     railMoreButton.setAttribute('aria-expanded', 'true');
@@ -825,7 +827,7 @@ function openMore() {
 function closeMore({ returnFocus = false } = {}) {
   if (!navigation) return;
 
-  const { menu, railMoreButton, sheet, moreButton } = navigation;
+  const { menu, menuRegion, railMoreButton, sheet, moreButton } = navigation;
   const sheetWasOpen = sheet.open;
   const menuWasOpen = !menu.hidden;
   const trigger = sheetWasOpen ? moreButton : menuWasOpen ? railMoreButton : null;
@@ -838,6 +840,7 @@ function closeMore({ returnFocus = false } = {}) {
 
   if (menuWasOpen) {
     menu.hidden = true;
+    if (menuRegion) menuRegion.hidden = true;
     railMoreButton.setAttribute('aria-expanded', 'false');
   }
 
@@ -897,6 +900,7 @@ function navigateToSection(id) {
 function handleSectionLinkClick(event) {
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
+  if (link.classList.contains('skip-link')) return;
 
   const id = link.getAttribute('href').slice(1);
   if (!id || !document.getElementById(id)) return;
@@ -943,6 +947,7 @@ function initNavigation() {
   const railMoreButton = document.getElementById('rail-more-button');
   const sheet = document.getElementById('more-sheet');
   const menu = document.getElementById('more-menu');
+  const menuRegion = menu ? menu.closest('.more-menu-region') : null;
   const backToTop = document.getElementById('back-to-top');
   const sheetClose = document.getElementById('more-sheet-close');
   const sheetSurface = sheet ? sheet.querySelector('.more-sheet__surface') : null;
@@ -957,6 +962,7 @@ function initNavigation() {
     railMoreButton,
     sheet,
     menu,
+    menuRegion,
     sheetClose,
     barLinks: Array.from(bar.querySelectorAll('a[href^="#"]')),
     railLinks: Array.from(rail.querySelectorAll('a[href^="#"]')),
@@ -967,10 +973,7 @@ function initNavigation() {
     menuItems: Array.from(menu.querySelectorAll('[role="menuitem"]'))
   };
 
-  const containers = [bar, rail, sheet, menu];
-  containers.forEach((container) => {
-    container.addEventListener('click', handleSectionLinkClick);
-  });
+  document.addEventListener('click', handleSectionLinkClick);
 
   moreButton.addEventListener('click', () => {
     if (sheet.open) {
@@ -1098,10 +1101,19 @@ function initNavigation() {
 
   if (backToTop) {
     backToTop.addEventListener('click', () => {
+      history.replaceState(null, '', '#home');
+      scrollspyLockUntil = performance.now() + SCROLLSPY_LOCK_MS;
+      setActiveSection('home');
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion() ? 'auto' : 'smooth'
       });
+
+      const heading = document.getElementById('home-title');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
     });
   }
 

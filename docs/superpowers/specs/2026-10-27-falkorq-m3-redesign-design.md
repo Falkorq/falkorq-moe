@@ -230,7 +230,7 @@ GitHub-профиль `F:\projects\Falkorq-profile`: позиционирова�
 - светлая тема по умолчанию, тёмная включается кнопкой и сохраняется в `localStorage`;
 - `meta[name="theme-color"]` меняется вместе с темой;
 - градиенты, `backdrop-filter`, декоративные тени и произвольные полупрозрачные поверхности не используем;
-- цвет не несёт смысл в одиночку, активный пункт навигации получает индикатор, иконку FILL 1 и `aria-current`.
+- цвет не несёт смысл в одиночку, активный пункт навигации получает индикатор, иконку FILL 1 и `aria-current`; для Yuna, Сетапа, Сетей и Поддержки кнопка «Ещё» получает класс `is-active`, а ссылки внутри sheet и меню — `aria-current="location"`.
 
 ### 4.2. Типографика
 
@@ -403,9 +403,9 @@ Breakpoints M3:
 | Класс | Ширина | Сетка |
 | --- | --- | --- |
 | compact | < 600 px | 1 колонка, bottom nav |
-| medium | 600–839 px | 2 колонки, rail |
-| expanded | 840–1199 px | 2–3 колонки, rail |
-| large | >= 1200 px | 3 колонки, rail, max-width 1100 px |
+| medium | 600–839 px | 2 колонки для контентных секций; hero остаётся одной колонкой с ограниченным артом; rail |
+| expanded | 840–1199 px | section-specific сетки на 2–3 колонки, rail |
+| large | >= 1200 px | section-specific сетки, rail, max-width 1100 px |
 
 Правила:
 
@@ -413,7 +413,11 @@ Breakpoints M3:
 - отступы 16 px на compact, 24 px на medium, 32 px на expanded;
 - gap 12 или 16 px;
 - hero на compact: одна колонка, арт сверху, текстовая карточка с наездом -32 px;
-- hero на medium+: две колонки, текст слева, арт справа;
+- hero на medium (600–839 px): одна колонка с ограниченным артом, чтобы вордмарк и CTA оставались читаемыми;
+- hero на expanded и large (840+ px): две колонки, текст слева, арт справа;
+- на коротких телефонах арт hero ограничен: 240 px при высоте экрана до 820 px и 180 px при высоте до 740 px, CTA остаются над bottom nav;
+- About, Work, Networks, Signals, Yuna, Setup и Support переходят на две колонки с 600 px там, где контент это выдерживает;
+- кошельки Support: 2 колонки на medium, 3 на expanded и large;
 - все изображения получают `width` и `height`, `max-width: 100%`;
 - длинные адреса кошельков и ссылки не ломают layout, используем `overflow-wrap: anywhere`;
 - safe-area для bottom nav и bottom sheet;
@@ -475,10 +479,11 @@ Breakpoints M3:
 
 ## 12. Проверка
 
-- 360×800, 390×844, 768×1024, 1280×800.
-- Chrome, Safari, Firefox.
+- 375×667, 360×740, 390×760, 390×844, 768×1024, 1280×800.
+- Chrome, Safari и Firefox: Chrome в mobile/desktop, WebKit и Firefox в `@compat`-проектах.
+- 200% zoom: прокси-viewport 640×800.
 - Светлая и тёмная темы.
-- Клавиатура: skip link, меню, bottom sheet, фокус.
+- Клавиатура: skip link, меню, bottom sheet, фокус, порядок nav до main.
 - Lighthouse mobile.
 - HTML validation.
 - Консоль без ошибок.

@@ -47,7 +47,7 @@
 | `assets/fonts/` | Используемые WOFF2: Roboto Flex и subset Material Symbols; рядом лежат старые Days One, IBM Plex Sans и JetBrains Mono |
 | `tests/` | Playwright-тесты: навигация, темы, доступность, SEO, производительность |
 | `docs/` | Документация, спецификация и план редизайна |
-| `playwright.config.js` | Проекты mobile (Pixel 7) и desktop (Chrome 1280×800) |
+| `playwright.config.js` | Проекты mobile (Pixel 7), desktop (Chrome 1280×800) и compat для WebKit/Firefox |
 | `package.json` | Только dev tooling: Playwright, html-validate, шрифты и иконки |
 
 Сборки нет. `index.html` подключает пять CSS-файлов в фиксированном порядке и один deferred-скрипт. Runtime-зависимостей нет: сайт работает как статический набор файлов.
@@ -68,7 +68,7 @@ python -m http.server 8765
 
 ```sh
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit firefox
 ```
 
 Запусти полный набор:
@@ -77,7 +77,7 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright сам поднимает `python -m http.server 8765`, гоняет каждый тест в mobile и desktop проектах и переиспользует уже запущенный сервер на порту 8765.
+Playwright сам поднимает `python -m http.server 8765`, гоняет основной набор в mobile и desktop проектах, а `@compat`-тесты отдельно в WebKit и Firefox. Сервер на порту 8765 переиспользуется. Для тестов нужен Node >= 24.8.
 
 Проверка HTML:
 
@@ -94,7 +94,9 @@ npm run test:desktop
 
 ## Производительность
 
-Lighthouse mobile показывает **98-99** с gzip. Brotli сайт поддерживает, но замеры с ним не проводились. LCP держится в диапазоне **2.13-2.23 s**, CLS равен **0**, TBT равен **0 ms**.
+Lighthouse mobile показывает **98-99** с gzip. Brotli сайт поддерживает, но замеры с ним не проводились. LCP держится в диапазоне **2.11-2.21 s**, CLS равен **0**, TBT равен **0 ms**.
+
+CSS и `js/main.js` подключаются с `?v=20261028-1`. При деплое обнови версию, чтобы сбросить кэш стилей и скрипта.
 
 Локальный `python -m http.server` не сжимает ответы: с ним Lighthouse даёт 93 и LCP 2.9 s. Продовый сервер должен отдавать HTML, CSS, JS и JSON с Brotli или gzip. Проверка:
 

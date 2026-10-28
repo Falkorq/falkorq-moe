@@ -36,3 +36,20 @@ test('no horizontal overflow at 360 px', async ({ page }) => {
   );
   expect(overflow).toBe(false);
 });
+
+test('bottom navigation precedes main in document order', async ({ page }) => {
+  await page.goto('/');
+  const navBeforeMain = await page.evaluate(() => {
+    const nav = document.getElementById('nav-bar');
+    const main = document.querySelector('main');
+    return Boolean(nav.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(navBeforeMain).toBe(true);
+});
+
+test('desktop More menu lives inside a navigation landmark', async ({ page }) => {
+  await page.goto('/');
+  const landmark = page.locator('nav[aria-label="Дополнительная навигация"]');
+  await expect(landmark).toHaveCount(1);
+  await expect(landmark.locator('#more-menu')).toHaveCount(1);
+});

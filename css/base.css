@@ -68,8 +68,7 @@ ol {
 img,
 picture,
 svg,
-video,
-canvas {
+video {
   display: block;
   max-width: 100%;
 }
@@ -143,15 +142,6 @@ button:disabled {
   font-weight: var(--md-sys-typescale-body-large-weight);
   line-height: var(--md-sys-typescale-body-large-line-height);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
-}
-
-.hero-title {
-  margin: 0;
-  font-family: var(--md-sys-typescale-display-medium-font);
-  font-size: var(--md-sys-typescale-display-medium-size);
-  font-weight: var(--md-sys-typescale-display-medium-weight-emphasized);
-  line-height: var(--md-sys-typescale-display-medium-line-height);
-  letter-spacing: var(--md-sys-typescale-display-medium-tracking);
 }
 
 @media (min-width: 600px) {

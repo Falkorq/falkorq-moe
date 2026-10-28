@@ -27,12 +27,42 @@ for (const viewport of VIEWPORTS) {
         document.documentElement.dataset.theme = nextTheme;
       }, theme);
       await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
+      await page.evaluate(() => document.fonts.ready);
 
       const results = await new AxeBuilder({ page }).analyze();
       expect(summarize(results.violations)).toEqual([]);
     });
   }
 }
+
+test('axe finds no violations with the mobile More sheet open', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Основная навигация' })
+    .getByRole('button', { name: 'Ещё' }).click();
+  await expect(page.getByRole('dialog', { name: 'Ещё' })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
+
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(summarize(results.violations)).toEqual([]);
+});
+
+test('axe finds no violations with the desktop More menu open', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Боковая навигация' })
+    .getByRole('button', { name: 'Ещё' }).click();
+  await expect(page.getByRole('menu', { name: 'Ещё' })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
+
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(summarize(results.violations)).toEqual([]);
+});
 
 test('skip link moves focus to main', async ({ page }) => {
   await page.goto('/');

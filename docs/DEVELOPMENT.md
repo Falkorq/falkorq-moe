@@ -20,11 +20,11 @@ python -m http.server 8765
 
 ```sh
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit firefox
 npm test
 ```
 
-Playwright запускает `python -m http.server 8765 --bind 127.0.0.1` через `webServer` в `playwright.config.js`. Если сервер уже работает на порту 8765, Playwright переиспользует его.
+Playwright запускает `python -m http.server 8765 --bind 127.0.0.1` через `webServer` в `playwright.config.js`. Если сервер уже работает на порту 8765, Playwright переиспользует его. Для тестов и `html-validate` нужен Node >= 24.8, версия зафиксирована в `engines` в `package.json`.
 
 Проверка разметки:
 
@@ -41,14 +41,14 @@ npm run validate:html
 | `css/tokens.css` | Токены M3: цвет, типографика, форма, elevation, state, motion, spacing |
 | `css/base.css` | Reset, базовая типографика, контейнер, focus ring, skip link, reduced motion |
 | `css/components.css` | Шапка, меню, bottom navigation, rail, bottom sheet, кнопки, чипы, карточки, snackbar, ripple |
-| `css/sections.css` | Hero, About, Work, Yuna, Signals, Setup, Networks, Support и подвал |
+| `css/sections.css` | Hero, About, Work, Yuna, Signals, Setup, Networks, Support и подвал (footer) |
 | `js/main.js` | Вся логика страницы |
 | `assets/fonts/` | Локальные WOFF2 |
 | `assets/*.jpg`, `assets/*.webp` | Исходные изображения и WebP-варианты |
 | `assets/share-1200x630.jpg` | Обложка для Open Graph и Twitter |
 | `tests/` | Playwright-тесты |
-| `playwright.config.js` | Проекты mobile и desktop, запуск сервера |
-| `package.json` | Скрипты и dev-зависимости |
+| `playwright.config.js` | Проекты mobile, desktop и compat для WebKit/Firefox, запуск сервера |
+| `package.json` | Скрипты и dev-зависимости; Node >= 24.8 |
 
 Порядок подключения CSS задан в `index.html`:
 
@@ -159,7 +159,8 @@ npm test -- tests/performance.spec.js
 - **App menu.** Выпадающее меню с GitHub, почтой и Telegram. `role="menu"`, `aria-expanded`, закрытие по Escape, клику вне меню и Tab, возврат фокуса, навигация стрелками, Home и End.
 - **Bottom navigation.** Показывается до 600 px. Высота 80 px плюс `safe-area-inset-bottom`. Пять пунктов: Главная, Обо мне, Работы, Сигналы, Ещё. Активный индикатор 64×32 px, цвет `primary-container`, иконка FILL 1.
 - **Navigation rail.** Показывается от 600 px. Ширина 80 px, те же пять пунктов. Контент получает отступ слева 80 px. От 600 px «Ещё» открывает popover-меню.
-- **Bottom sheet.** Нативный `<dialog>` с `showModal()`, `aria-modal="true"` и `aria-labelledby`. Верхние углы 28 px, drag handle, scrim, четыре пункта: Yuna, Сетап, Сети, Поддержка. Закрывается по scrim, Escape и свайпу вниз. Блокирует скролл body и возвращает фокус на кнопку «Ещё».
+- **Bottom sheet.** Нативный `<dialog>` с `showModal()`, `aria-modal="true"` и `aria-labelledby`. Верхние углы 28 px, drag handle, scrim, четыре пункта: Yuna, Сетап, Сети, Поддержка. Закрывается по scrim, Escape и свайпу вниз. Блокирует скролл body и возвращает фокус на кнопку «Ещё». Активная вторичная секция получает `aria-current` и фон `primary-container`.
+- **Footer.** `surface-container-low`, верхний разделитель `outline-variant`, отступы 32/24 px. Внутри бренд, цитата, ссылки GitHub и email с target 48 px и текстовая кнопка «Наверх» с ripple. На 840+ раскладывается в три колонки.
 - **Карточки.** Filled на `surface-container` и outlined на `surface` с `outline-variant`. Радиусы 20 или 28 px, без теней.
 - **Кнопки.** Filled и tonal варианты. Базовая `.button` даёт text-стиль, outlined-варианта нет. Высота 48 px, полный радиус.
 - **Чипы.** Высота 32 px, полный радиус, Label Large. Показывают роли проектов и ключевые факты.
@@ -187,7 +188,7 @@ npm test -- tests/performance.spec.js
 | `initCopyables` | Копирует `data-copy`, меняет иконку на `check_circle` на 2 секунды |
 | `initRipple` | Рисует ripple на интерактивных элементах |
 
-Навигация использует `SECONDARY_SECTIONS`: `yuna`, `setup`, `networks`, `support`. Когда активна одна из этих секций, кнопка «Ещё» получает класс `is-active`.
+Навигация использует `SECONDARY_SECTIONS`: `yuna`, `setup`, `networks`, `support`. Когда активна одна из этих секций, кнопка «Ещё» получает класс `is-active`, а ссылки внутри bottom sheet и меню получают `aria-current="location"` и видимый фон `primary-container`. Кнопки «Ещё» не получают `aria-current`: они управляют списком, а не являются ссылкой на секцию.
 
 `stats.fm` не блокирует первый рендер. При ошибке остаётся кэш, а без кэша карточка показывает «Нет данных» и ссылку на профиль.
 
@@ -197,9 +198,10 @@ npm test -- tests/performance.spec.js
 | --- | --- |
 | `< 380 px` | Кнопки hero получают меньшие боковые отступы, оба CTA остаются в одной строке |
 | `< 600 px` | Bottom navigation, одна колонка, отступы 16 px, нижний отступ body под панель |
-| `600-839 px` | Navigation rail 80 px, отступы 24 px, контент сдвинут вправо на 80 px |
-| `>= 840 px` | Отступы 32 px, hero и крупные сетки переходят в две или три колонки, ширина контента до 1100 px |
-| Высота `<= 820 px` на телефоне | Hero-арт ограничен 280 px, чтобы CTA оставались над нижней панелью |
+| `600-839 px` | Navigation rail 80 px, отступы 24 px, контент сдвинут вправо на 80 px; About, Work, Networks, Signals, Yuna, Setup и Support используют две колонки, hero остаётся одной колонкой с артом до 320 px |
+| `>= 840 px` | Отступы 32 px, section-specific сетки на две или три колонки, ширина контента до 1100 px; hero переходит в две колонки |
+| Высота `<= 820 px` на телефоне | Hero-арт ограничен 240 px, чтобы CTA оставались над нижней панелью |
+| Высота `<= 740 px` на телефоне | Hero-арт ограничен 180 px, копия и CTA сжимаются сильнее |
 
 Правила:
 
@@ -216,7 +218,7 @@ npm test -- tests/performance.spec.js
 - Семантические `header`, `nav`, `main`, `section`, `footer`.
 - Skip link «Перейти к содержанию» ведёт на `#main` с `tabindex="-1"`.
 - Все интерактивные элементы доступны с клавиатуры. Focus ring 2 px `primary` с отступом 2 px.
-- `aria-current="location"` на активном пункте навигации, `aria-expanded` и `aria-controls` на кнопках меню и sheet.
+- `aria-current="location"` на активном пункте навигации, `aria-expanded` и `aria-controls` на кнопках меню и sheet. Для Yuna, Сетапа, Сетей и Поддержки `aria-current` стоит на ссылках внутри sheet и меню, а кнопка «Ещё» получает `.is-active`.
 - Bottom sheet использует нативный `<dialog>`, получает `aria-modal="true"`, закрывается по Escape и возвращает фокус.
 - Snackbar имеет `role="status"`, `aria-live="polite"` и `aria-atomic="true"`. Текст пишется после показа контейнера, чтобы screen reader объявил сообщение.
 - Иконки декоративные и получают `aria-hidden="true"`. Кнопки без текста получают `aria-label`.
@@ -231,17 +233,17 @@ npm test -- tests/performance.spec.js
 | Параметр | Цель | Текущее значение |
 | --- | --- | --- |
 | Lighthouse mobile | 90+ | 98-99 при gzip |
-| LCP | < 2.5 s | 2.13-2.23 s |
+| LCP | < 2.5 s | 2.11-2.21 s |
 | CLS | < 0.1 | 0 |
 | INP | < 200 ms | в lab не измеряется, ориентир TBT 0 ms |
-| Transfer | нет цели | около 414 KiB |
+| Transfer | нет цели | около 415 KiB |
 | Subset иконок | < 250 000 байт | 46 656 байт |
 | CSS | нет цели | пять файлов без внешних импортов |
 | JS | нет цели | один deferred-файл без библиотек |
 
 Спецификация задаёт цели: Lighthouse mobile 90+, LCP < 2.5 s, CLS < 0.1, INP < 200 ms. Lighthouse в lab-режиме не считает INP, поэтому отзывчивость контролируется по TBT, он равен 0 ms.
 
-Числа 98-99 и LCP 2.13-2.23 s получены на сервере с gzip. Brotli поддерживается, отдельного замера с ним нет.
+Числа 98-99 и LCP 2.11-2.21 s получены на сервере с gzip. Brotli поддерживается, отдельного замера с ним нет.
 
 Что даёт результат:
 
@@ -250,6 +252,8 @@ npm test -- tests/performance.spec.js
 - hero использует WebP с JPG-fallback, `fetchpriority="high"`, `width`, `height`, `decoding="async"`;
 - остальные изображения получают `loading="lazy"` и `decoding="async"`;
 - stats.fm работает с таймаутом и кэшем, не задерживает первый рендер;
+- три компактных аватара в Setup, Networks и Support используют WebP 160w через `srcset` и `sizes="(min-width: 840px) 80px, 56px"`, поэтому не тянут 736 px исходник;
+- work-art ограничен 736 px и не апскейлит исходник;
 - CSS и JS можно отдавать с длинным кэшем на проде.
 
 Локальный `python -m http.server` не сжимает ответы и не отдаёт кэш-заголовки. С ним Lighthouse показывает 93 и LCP 2.9 s. Для проверки реальных условий запусти статический сервер со сжатием, например `npx serve@14.2.4 -l tcp://127.0.0.1:8765`, и повтори Lighthouse.
@@ -268,25 +272,30 @@ curl -I -H "Accept-Encoding: br,gzip" https://falkorq.moe/
 
 ## Тесты
 
-Playwright запускает два проекта:
+Playwright запускает четыре проекта:
 
 - `mobile`: Pixel 7;
-- `desktop`: Chrome, viewport 1280×800.
+- `desktop`: Chrome, viewport 1280×800;
+- `compat-webkit`: Desktop Safari, только тесты с `@compat`;
+- `compat-firefox`: Desktop Firefox, только тесты с `@compat`.
 
-Каждый тест выполняется в обоих проектах. В CI включены `forbidOnly` и два ретрая.
+Проекты `mobile` и `desktop` исключают `@compat`-тесты через `grepInvert`, поэтому полный прогон не дублирует каждый тест четыре раза. Перед первым запуском поставь все три браузера: `npx playwright install chromium webkit firefox`. В CI включены `forbidOnly` и два ретрая. Текущий полный прогон: 228 тестов (109 mobile, 109 desktop, 5 WebKit, 5 Firefox).
 
 | Файл | Что проверяет |
 | --- | --- |
 | `smoke.spec.js` | Статический сервер отдаёт сайт |
-| `shell.spec.js` | Восемь секций, landmarks, пять пунктов навигации, отсутствие старых декоративных слоёв, отсутствие горизонтального скролла на 360 px |
+| `shell.spec.js` | Восемь секций, landmarks, пять пунктов навигации, порядок nav до main, отсутствие старых декоративных слоёв, отсутствие горизонтального скролла на 360 px |
 | `theme.spec.js` | Светлая тема по умолчанию, сохранение тёмной, меню шапки, фон при скролле |
-| `navigation.spec.js` | Bottom nav и rail, bottom sheet, фокус, scroll lock, swipe, Escape, hash и заголовок |
-| `hero.spec.js` | Композиция hero на телефоне и десктопе, CTA над нижней панелью |
+| `navigation.spec.js` | Bottom nav и rail, bottom sheet, фокус, scroll lock, swipe, Escape, hash и заголовок, tab-order, видимое состояние More |
+| `hero.spec.js` | Композиция hero на телефоне, коротких экранах, medium и десктопе; CTA над нижней панелью; hash и фокус |
+| `breakpoints.spec.js` | Двухколоночные сетки секций на 768 px, кошельки 2/3 колонки, ограничение work-art |
+| `footer.spec.js` | Фон, отступы, 48 px targets и отсутствие overflow в подвале |
 | `about.spec.js`, `work.spec.js`, `yuna.spec.js`, `signals.spec.js`, `setup.spec.js`, `networks.spec.js`, `support.spec.js` | Контент и поведение каждой секции |
-| `accessibility.spec.js` | Axe в двух темах и на двух viewport, skip link, имена, dialog, snackbar, клавиатура |
-| `performance.spec.js` | Запрет старых эффектов, preload, WebP, lazy-loading, размер subset |
+| `accessibility.spec.js` | Axe в двух темах и на двух viewport, open-state axe для sheet и More, skip link, имена, dialog, snackbar, клавиатура |
+| `performance.spec.js` | Запрет старых эффектов, preload, WebP, avatar `srcset`, lazy-loading, размер subset, cache-busting |
 | `seo.spec.js` | Title, description, canonical, Open Graph, Twitter, JSON-LD, theme-color, размер share-картинки |
 | `tokens.spec.js` | Роли light и dark, доступность Roboto Flex |
+| `compat.spec.js` | `@compat`: загрузка, один h1, тема, mobile sheet, desktop rail/menu, footer, 640×800 как прокси 200% zoom |
 
 Команды:
 
@@ -304,7 +313,13 @@ npm run validate:html
 
 Сайт состоит из статических файлов. Выложи `index.html`, `css/`, `js/`, `assets/` и `favicon.png`. Каталоги `node_modules/`, `tests/`, `test-results/` и `playwright-report/` на прод не нужны.
 
-Серверу не нужны Node.js, база данных, переменные окружения и серверный код. Настрой сжатие из раздела выше и длинный кэш для `assets/`. После деплоя проверь:
+Серверу не нужны Node.js, база данных, переменные окружения и серверный код. Настрой сжатие из раздела выше и длинный кэш для `assets/`.
+
+### Cache-busting
+
+Пять CSS-файлов и `js/main.js` подключаются с версией `?v=20261028-1`. При каждом деплое меняй версию в `index.html` и в тесте `CSS and JS are cache-busted with a deploy version`, чтобы браузеры получили новые стили и скрипт, пока `assets/` отдаётся с `immutable`-кэшем. HTML и версионированные CSS/JS должны отдаваться с коротким кэшем или `no-cache`.
+
+После деплоя проверь:
 
 - `https://falkorq.moe/` открывается без ошибок в консоли;
 - переключатель темы сохраняет выбор после перезагрузки;

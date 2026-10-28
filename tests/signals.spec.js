@@ -25,6 +25,54 @@ test('stats.fm renders a track', async ({ page }) => {
   await expect(page.locator('#now-playing-artist')).toHaveText('Test Artist');
 });
 
+test('now-playing uses a 64 px cover and Title Medium track', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#now-playing-track')).toHaveText('Test Track');
+  const cover = page.locator('#now-playing-cover');
+  await expect(cover).toHaveAttribute('width', '64');
+  await expect(cover).toHaveAttribute('height', '64');
+  const media = await page.locator('.now-playing__media').boundingBox();
+  expect(media.width).toBe(64);
+  expect(media.height).toBe(64);
+  const track = await page.locator('#now-playing-track').evaluate(
+    (element) => {
+      const style = getComputedStyle(element);
+      return { size: style.fontSize, weight: style.fontWeight };
+    }
+  );
+  expect(track.size).toBe('16px');
+  expect(Number(track.weight)).toBeGreaterThanOrEqual(500);
+});
+
+test('profile destination is labelled as a profile link', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('#now-playing-link');
+  await expect(link).toHaveAttribute('href', 'https://stats.fm/user/falkorq');
+  await expect(link).toHaveText('Открыть профиль');
+});
+
+test('Spotify track destination is labelled as a track link', async ({ page }) => {
+  await page.unroute('**/api.stats.fm/**');
+  await page.route('**/api.stats.fm/**', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      items: [{
+        track: {
+          name: 'Test Track',
+          artists: [{ name: 'Test Artist' }],
+          albums: [{ image: '' }],
+          externalIds: { spotify: ['2F8gs2ZyxlNIjvJIOVS3DP'] }
+        }
+      }]
+    })
+  }));
+  await page.goto('/');
+  const link = page.locator('#now-playing-link');
+  await expect(link).toHaveAttribute('href', 'https://open.spotify.com/track/2F8gs2ZyxlNIjvJIOVS3DP');
+  await expect(link).toHaveText('Открыть трек');
+});
+
 test('stats.fm shows update time', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#now-playing-track')).toHaveText('Test Track');

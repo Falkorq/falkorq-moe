@@ -18,7 +18,21 @@ export default defineConfig({
     timeout: 120000
   },
   projects: [
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } }
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, grepInvert: /@compat/ },
+    {
+      name: 'desktop',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
+      grepInvert: /@compat/
+    },
+    {
+      name: 'compat-webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } },
+      grep: /@compat/
+    },
+    {
+      name: 'compat-firefox',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } },
+      grep: /@compat/
+    }
   ]
 });

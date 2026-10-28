@@ -14,7 +14,7 @@
 
 - Сайт остаётся статическим. Нет runtime-зависимостей и сборки.
 - Dev-зависимости нужны только для тестов и шрифтов.
-- Node 24+, Python 3, Playwright Chromium.
+- Node >=24.8, Python 3, Playwright Chromium, WebKit и Firefox.
 - Главная тема светлая. Тёмная включается кнопкой. Ключ `falkorq-theme`.
 - 8 секций: `home`, `about`, `work`, `yuna`, `signals`, `setup`, `networks`, `support`.
 - Навигация: 5 пунктов и More. Mobile bottom bar, desktop rail.
@@ -55,6 +55,9 @@
   "name": "falkorq-moe",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.8"
+  },
   "scripts": {
     "serve": "python -m http.server 8765 --bind 127.0.0.1",
     "test": "playwright test",
@@ -94,8 +97,22 @@ export default defineConfig({
     timeout: 120000
   },
   projects: [
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } }
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, grepInvert: /@compat/ },
+    {
+      name: 'desktop',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
+      grepInvert: /@compat/
+    },
+    {
+      name: 'compat-webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } },
+      grep: /@compat/
+    },
+    {
+      name: 'compat-firefox',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } },
+      grep: /@compat/
+    }
   ]
 });
 ```
@@ -156,7 +173,7 @@ Add `node_modules/`, `test-results/`, `playwright-report/`, `blob-report/`.
 - [ ] **Step 6: Install and run**
 
 Run: `npm install`
-Run: `npx playwright install chromium`
+Run: `npx playwright install chromium webkit firefox`
 Run: `npm test -- tests/smoke.spec.js`
 Expected: PASS in mobile and desktop projects.
 
@@ -613,7 +630,7 @@ python -c "from PIL import Image; im=Image.open('assets/vanilla-hero.jpg'); im.s
 
 - [ ] **Step 4: Add hero markup and styles**
 
-Use `<picture>` with `assets/vanilla-hero-640.webp` and `assets/vanilla-hero.jpg` fallback. Add the copy card, chips, and buttons from spec §3.2. Mobile: art 32 px radius, copy card overlaps by 32 px. Desktop: two columns, text left, art right. Use `display-large` with variable weight 700 for the wordmark.
+Use `<picture>` with `assets/vanilla-hero-640.webp` and `assets/vanilla-hero.jpg` fallback. Add the copy card, chips, and buttons from spec §3.2. Mobile: art 32 px radius, copy card overlaps by 32 px. Medium (600–839 px): keep one column and cap the art at 320 px so the wordmark and CTA stay readable. Desktop (840+ px): two columns, text left, art right. Short phones (height <=820/740 px) cap the art at 240/180 px so the CTA row stays above the bottom navigation. Use `display-large` with variable weight 700 for the wordmark.
 
 - [ ] **Step 5: Run test to verify it passes**
 
@@ -667,7 +684,7 @@ Expected: FAIL, content is missing.
 
 - [ ] **Step 3: Add About markup and styles**
 
-Copy spec §3.3. Use a portrait card with `<picture>` and the existing WebP sources, a lead card, and three feature cards. Mobile: one column. Desktop: portrait 0.7fr, text 1.3fr.
+Copy spec §3.3. Use a portrait card with `<picture>` and the existing WebP sources, a lead card, and three feature cards. Mobile: one column. From 600 px: portrait 0.7fr, text 1.3fr; keep the same two-column layout at 840+ with a wider gap.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -722,7 +739,7 @@ Expected: FAIL, projects are missing.
 
 - [ ] **Step 3: Add Work markup and styles**
 
-Copy spec §3.4. Use list rows with a title, description, and role chip. Project names are `h3`. Group labels are `<p class="work-group__label">`, not headings, because the About section already has an h3 with the same text. Keep the art break card. On desktop, two groups side by side with the art below.
+Copy spec §3.4. Use list rows with a title, description, and role chip. Project names are `h3`. Group labels are `<p class="work-group__label">`, not headings, because the About section already has an h3 with the same text. Keep the art break card. From 600 px, the two project groups sit side by side with the art below, capped at 736 px; from 840 px the rows become horizontal.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -1016,7 +1033,7 @@ Expected: FAIL, networks content and copy logic are missing.
 
 - [ ] **Step 3: Add Networks markup and styles**
 
-Copy spec §3.8. Add Telegram, social, contacts, and anime/manga groups. Add `data-copy="nyuriri"` to the Discord tile and `data-copy="qq@nyaaa.moe"` to the email tile. Add GitHub link with `target="_blank"` and `rel="noopener noreferrer"`.
+Copy spec §3.8. Add Telegram, social, contacts, and anime/manga groups. Add `data-copy="nyuriri"` to the Discord tile and `data-copy="qq@nyaaa.moe"` to the email tile. Add GitHub link with `target="_blank"` and `rel="noopener noreferrer"`. From 600 px the groups use two columns with 16 px list-row padding; from 840 px the gap grows to 32 px.
 
 - [ ] **Step 4: Add snackbar and copy logic**
 
@@ -1092,7 +1109,7 @@ Expected: FAIL, support content is missing.
 
 - [ ] **Step 3: Add Support markup and styles**
 
-Copy spec §3.9. Keep the three wallet addresses exact. Wallet tiles use `data-copy` and `overflow-wrap: anywhere`. Add the two invoices and the colophon. No new JS.
+Copy spec §3.9. Keep the three wallet addresses exact. Wallet tiles use `data-copy` and `overflow-wrap: anywhere`. Add the two invoices and the colophon. No new JS. Wallet tiles use filled `surface-container`: 2 columns from 600 px and 3 from 840 px.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -1289,7 +1306,7 @@ test('icon font payload stays small', async ({ page }) => {
 
 - [ ] **Step 5: Update images and preloads**
 
-Use `<picture>` with WebP source and JPG/JPEG fallback. Add `fetchpriority="high"`, `decoding="async"`, `width`, and `height` to the hero. Add `loading="lazy"` and `decoding="async"` to below-fold images. Add:
+Use `<picture>` with WebP source and JPG/JPEG fallback. Add `fetchpriority="high"`, `decoding="async"`, `width`, and `height` to the hero. Add `loading="lazy"` and `decoding="async"` to below-fold images. Add 160 px WebP variants for the three compact avatars and a `sizes="(min-width: 840px) 80px, 56px"` source so the small tile does not download the 736 px file. The Support source keeps its real 686 px width. Add:
 
 ```html
 <link rel="preload" as="image" href="assets/vanilla-hero-640.webp" type="image/webp" fetchpriority="high">
@@ -1427,11 +1444,11 @@ git commit -m "docs: update redesign documentation"
 - [ ] **Step 1: Run the full suite**
 
 Run: `npm test`
-Expected: all tests pass in mobile and desktop projects.
+Expected: all tests pass in mobile, desktop, compat-webkit, and compat-firefox projects. Compat tests cover page load, one h1, theme persistence, navigation surfaces, footer, no overflow at 390, and a 640x800 200% zoom proxy.
 
 - [ ] **Step 2: Check viewports**
 
-Manual or Playwright screenshots at 360x800, 390x844, 768x1024, 1280x800. Check: no overflow, bottom nav and rail switch correctly, bottom sheet fits, hero is readable, wallet addresses wrap.
+Manual or Playwright screenshots at 375x667, 360x740, 390x760, 390x844, 768x1024, 1280x800. Check: no overflow, bottom nav and rail switch correctly, bottom sheet fits, hero is readable, wallet addresses wrap.
 
 - [ ] **Step 3: Check themes and motion**
 
@@ -1448,7 +1465,11 @@ Expected: no errors.
 
 Run Lighthouse mobile. Confirm performance 90+, accessibility 90+, no console errors.
 
-- [ ] **Step 6: Final commit**
+- [ ] **Step 6: Final review amendments**
+
+The 2026-10-28 review added the final fix wave: footer styles, short-phone hero clearance, 600 px medium grids with the hero exception, bottom-nav DOM order and open-state axe tests, WebKit/Firefox compat projects, avatar `srcset`, M3 consistency fixes, hash/focus handling, cache-busting, docs accuracy, and dead-code cleanup. The implementation and test contracts live in this repository at HEAD after that wave.
+
+- [ ] **Step 7: Final commit**
 
 If any fixes landed:
 
