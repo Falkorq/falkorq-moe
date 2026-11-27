@@ -1,83 +1,94 @@
-[![falkorq.moe: личный сайт Yui Titov](assets/share-1200x630.jpg)](https://falkorq.moe/)
-
-<p align="center">
-  <a href="https://falkorq.moe/"><strong>Открыть сайт</strong></a> ·
-  <a href="#локальный-запуск">Запустить локально</a> ·
-  <a href="docs/DEVELOPMENT.md">Документация</a>
-</p>
-
 # falkorq.moe
 
-Личный сайт Yui Titov (Falkorq): сообщества, перевод манги, фотография, музыка и сетап. Одна русскоязычная страница на Material 3 Expressive.
+Личный сайт Yui Titov (Falkorq) на Material 3 Expressive: сообщества,
+перевод манги, код, сигналы и поддержка. Одна русскоязычная страница,
+статический HTML, CSS и vanilla JavaScript. Без фреймворка, гидратации и
+runtime-зависимостей.
 
-## Что на сайте
+## Что на странице
 
 | Секция | Содержимое |
 | --- | --- |
-| Главная | Кто такой Yui, ключевые факты и быстрые ссылки на работы и поддержку |
-| Обо мне | Биография, портрет и три карточки: сообщества, перевод, инструменты |
-| Работы | Пять проектов в группах «Управление» и «Перевод и типографика» |
-| Yuna | Счётчик дней вместе с 1 июня 2025 года и заметка |
-| Сигналы | Трек из stats.fm, часы Москвы, статусы и цитаты |
-| Сетап | Рабочая станция, телефоны, код и инструменты |
-| Сети | Telegram, соцсети, контакты, аниме и манга |
-| Поддержка | Кошельки TON, USDT TON, TRC20, ETH, BNB, SOL и Telegram-инвойсы |
+| Hero | Профиль в духе баннера: squiggle-аватар, «meow.», имя `yui / falkorq.`, факты, две кнопки и четыре быстрые ссылки |
+| Обо мне | Био, портрет в арке, три карточки и цифры |
+| Yuna | Дни вместе, фото и заметка |
+| Работы | Пять проектов в двух группах + арт |
+| Сигналы | stats.fm, часы Москвы, статусы, GitHub-статистика и цитата |
+| Сетап | Три вкладки: станция, телефоны, код |
+| Связь | Telegram, соцсети, почта, аниме-профили |
+| Поддержка | Шесть кошельков и два инвойса, копирование в один клик |
 
-## Интерфейс
+## Material 3 Expressive
 
-- **Material 3 Expressive.** Цвет, типографика, форма, движение и состояния собраны на токенах Google. Палитра построена от seed `#315E97`.
-- **Светлая тема по умолчанию.** Тёмная включается кнопкой в шапке, выбор сохраняется в `localStorage`, `theme-color` меняется вместе с темой.
-- **Четыре основных пункта и «Ещё».** На телефоне работает нижняя панель: Главная, Обо мне, Работы, Сигналы и Ещё. Кнопка «Ещё» открывает modal bottom sheet с Yuna, Сетапом, Сетями и Поддержкой. На ширине от 600 px работает боковой rail, а «Ещё» открывает меню.
-- **Top app bar.** Бренд, переключатель темы и меню с GitHub, почтой и Telegram. При скролле шапка меняет фон на `surface-container`.
-- **Компоненты M3.** Карточки, кнопки, чипы, списки, snackbar, ripple и focus ring. Иконки Material Symbols Rounded переключают FILL 0 и FILL 1.
-- **Живые данные.** stats.fm обновляется раз в пять минут и кэшируется, часы идут по Москве, цитаты меняются раз в девять секунд, кошельки копируются в один клик.
+- **Цвет.** Роли M3 из Material Color Utilities: схема `expressive`,
+  ColorSpec 2025, seed `#315E97`, контраст standard. Светлая тема идёт от
+  голубого и мятного, тёмная — от глубокого синего. Кастомная роль `love`
+  (seed `#C25E83`) используется только в блоке Yuna и сердцах.
+- **Типографика.** 15 ролей M3 и emphasized-варианты. Roboto Flex
+  (официальный шрифт M3 с кириллицей) для всех ролей; JetBrains Mono для
+  адресов кошельков.
+- **Форма.** Шкала 4/8/12/16/20/28/32/48/full, squiggle-аватар из Material
+  Shape Library (Cookie 9-sided), арка портрета (Arch), Flower/Sunny/Clover
+  в декоре. Нажатия меняют радиус по spring.
+- **Движение.** Схема expressive: spatial springs для позиции, размера,
+  поворота и формы; effects springs для цвета и прозрачности. CSS
+  `linear()` с cubic-bezier fallback.
+- **Компоненты.** Top app bar, floating navigation bar, rail, bottom sheet,
+  menus, buttons, icon buttons, chips, cards, lists, tabs, snackbar, dialog,
+  ripple, state layers.
+- **Доступность.** Focus ring 3 px, touch-target ≥ 48 px, safe-area,
+  клавиатурная навигация, `aria-current`, `prefers-reduced-motion`.
+- **Тема.** Светлая по умолчанию, тёмная сохраняется в `localStorage`.
+  Переключение через View Transition circular reveal с fallback.
 
 ## Файлы
 
 | Путь | Назначение |
 | --- | --- |
-| `index.html` | Разметка страницы, метаданные, Open Graph, JSON-LD и preload |
-| `css/tokens.css` | Токены M3: цветовые роли, типы, формы, elevation, motion, spacing |
-| `css/fonts.css` | Self-hosted Roboto Flex и Material Symbols Rounded |
-| `css/base.css` | Reset, базовая типографика, контейнер, focus ring, skip link |
-| `css/components.css` | Шапка, меню, навигация, bottom sheet, кнопки, чипы, карточки, snackbar, ripple |
-| `css/sections.css` | Сетки и оформление восьми секций и подвала |
-| `js/main.js` | Тема, навигация, sheet, stats.fm, часы, Yuna, цитаты, копирование, snackbar, ripple |
-| `assets/` | Изображения в JPG и WebP, обложка для соцсетей |
-| `assets/fonts/` | Используемые WOFF2: Roboto Flex и subset Material Symbols; рядом лежат старые Days One, IBM Plex Sans и JetBrains Mono |
-| `tests/` | Playwright-тесты: навигация, темы, доступность, SEO, производительность |
-| `docs/` | Документация, спецификация и план редизайна |
-| `playwright.config.js` | Проекты mobile (Pixel 7), desktop (Chrome 1280×800) и compat для WebKit/Firefox |
-| `package.json` | Только dev tooling: Playwright, html-validate, шрифты и иконки |
+| `index.html` | Разметка, метаданные, Open Graph, JSON-LD, preload, inline theme bootstrap |
+| `css/fonts.css` | `@font-face` для Roboto Flex, JetBrains Mono и Material Symbols |
+| `css/tokens.css` | Сгенерированные M3-токены: цвет, типы, форма, state, elevation, motion |
+| `css/base.css` | Reset, документ, контейнер, focus ring, skip link, print |
+| `css/components.css` | App bar, nav bar, rail, меню, sheet, кнопки, чипы, tabs, snackbar, футер |
+| `css/sections.css` | Hero, About, Yuna, Work, Signals, Setup, Networks, Support |
+| `css/site.css` | Единый stylesheet для продакшена, собранный из пяти файлов выше |
+| `js/main.js` | Тема, навигация, меню, sheet, scrollspy, reveal, tabs, часы, Yuna, stats.fm, GitHub, цитаты, копирование, ripple |
+| `assets/` | WebP/JPG-иллюстрации, аватары, OG-обложка и шрифты |
+| `scripts/` | Генератор токенов, сборка CSS, OG-карточка, gzip-сервер, скриншоты |
+| `tests/` | Playwright + axe: smoke, темы, навигация, контент, сигналы, a11y, perf, SEO, compat |
+| `docs/` | Дизайн-документ, разработка и отчёт о проверке |
 
-Сборки нет. `index.html` подключает пять CSS-файлов в фиксированном порядке и один deferred-скрипт. Runtime-зависимостей нет: сайт работает как статический набор файлов.
+Сборки нет. `index.html` подключает `css/site.css` и один deferred-скрипт.
 
 ## Локальный запуск
-
-Из корня репозитория:
 
 ```sh
 python -m http.server 8765
 ```
 
-Открой [http://localhost:8765/](http://localhost:8765/). Установка пакетов и сборка не нужны. `npm run serve` запускает тот же сервер с привязкой к `127.0.0.1`.
+Открой [http://localhost:8765/](http://localhost:8765/).
 
-## Разработка и тесты
+После правок в `css/fonts.css`, `css/tokens.css`, `css/base.css`,
+`css/components.css` или `css/sections.css` пересобери единый stylesheet:
 
-Поставь dev-зависимости и браузер Playwright:
+```sh
+npm run build:css
+```
+
+Для проверки производительности с Brotli/gzip:
+
+```sh
+npm run serve:gzip
+# http://127.0.0.1:8767/
+```
+
+## Тесты
 
 ```sh
 npm install
 npx playwright install chromium webkit firefox
-```
-
-Запусти полный набор:
-
-```sh
 npm test
 ```
-
-Playwright сам поднимает `python -m http.server 8765`, гоняет основной набор в mobile и desktop проектах, а `@compat`-тесты отдельно в WebKit и Firefox. Сервер на порту 8765 переиспользуется. Для тестов нужен Node >= 24.8.
 
 Проверка HTML:
 
@@ -85,33 +96,57 @@ Playwright сам поднимает `python -m http.server 8765`, гоняет 
 npm run validate:html
 ```
 
-Отдельные наборы:
-
-```sh
-npm run test:mobile
-npm run test:desktop
-```
+Playwright запускает `python -m http.server 8765` и прогоняет mobile, desktop,
+WebKit и Firefox. Тесты используют моки stats.fm и GitHub, поэтому сеть не
+нужна.
 
 ## Производительность
 
-Lighthouse mobile показывает **98-99** с gzip. Brotli сайт поддерживает, но замеры с ним не проводились. LCP держится в диапазоне **2.11-2.21 s**, CLS равен **0**, TBT равен **0 ms**.
+Замер 27 ноября 2026: Lighthouse 13.6, mobile, local `serve:gzip`, Brotli.
+Два прогона: 100 и 99 по performance; остальные категории 100.
 
-CSS и `js/main.js` подключаются с `?v=20261028-8`. При деплое обнови версию, чтобы сбросить кэш стилей и скрипта.
+| Метрика | Значение |
+| --- | --- |
+| Performance | **99–100** |
+| Accessibility | **100** |
+| Best Practices | **100** |
+| SEO | **100** |
+| LCP | **0.8–1.0 s** |
+| TBT | **70–110 ms** |
+| CLS | **0** |
+| Transfer | ~260–327 KiB (с Brotli) |
 
-Локальный `python -m http.server` не сжимает ответы: с ним Lighthouse даёт 93 и LCP 2.9 s. Продовый сервер должен отдавать HTML, CSS, JS и JSON с Brotli или gzip. Проверка:
+Что даёт результат:
 
-```sh
-curl -I -H "Accept-Encoding: br,gzip" https://falkorq.moe/
-```
+- один CSS-файл и один deferred JS;
+- preload LCP-текста/шрифтов и портрета;
+- eager-portrait только в первом экране, остальные изображения lazy;
+- `content-visibility: auto` для длинных секций ниже первого экрана;
+- на телефоне нет бесконечных анимаций; амбиент-движение только на desktop;
+- hero и about появляются сразу, scroll-reveal остаётся ниже;
+- никаких внешних шрифтов, CSS-фреймворков и runtime-библиотек.
 
-Ответ содержит `content-encoding: br` или `content-encoding: gzip`.
+Числа получены локально и зависят от машины и сети. Продовый сервер должен
+отдавать HTML, CSS, JS и JSON с Brotli или gzip.
+
+## Шрифты и иконки
+
+Шрифты лежат в `assets/fonts`. Иконки — subset Material Symbols Rounded,
+только используемые лигатуры. Пересборка описана в
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Деплой
+
+Обнови `?v=20261127-1` у `css/site.css` и `js/main.js` в `index.html` при
+выкатке, чтобы сбросить кэш. CSS собирается командой `npm run build:css`.
 
 ## Документация
 
-- [Разработка](docs/DEVELOPMENT.md): токены, шрифты, процедура пересборки иконок, компоненты, JS, адаптивность, доступность, производительность и тесты.
-- [Спецификация редизайна](docs/superpowers/specs/2026-10-27-falkorq-m3-redesign-design.md).
-- [План редизайна](docs/superpowers/plans/2026-10-27-falkorq-m3-redesign.md).
+- [Дизайн Material 3 Expressive](docs/EXPRESSIVE-2026-11-27.md)
+- [Разработка](docs/DEVELOPMENT.md)
+- [Проверка](docs/VERIFICATION.md)
 
 ---
 
-[nyaaa.moe](https://nyaaa.moe/): ещё один проект с кошачьими тестами, переводчиком и кафе La Soleil.
+[nyaaa.moe](https://nyaaa.moe/): ещё один проект с кошачьими тестами,
+переводчиком и кафе La Soleil.

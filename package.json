@@ -7,6 +7,10 @@
   },
   "scripts": {
     "serve": "python -m http.server 8765 --bind 127.0.0.1",
+    "serve:gzip": "node scripts/serve.mjs",
+    "build:css": "node scripts/build-css.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "screenshot:og": "node scripts/screenshot-og.mjs",
     "test": "playwright test",
     "test:mobile": "playwright test --project=mobile",
     "test:desktop": "playwright test --project=desktop",

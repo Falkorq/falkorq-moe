@@ -1,50 +1,77 @@
 import { test, expect } from './fixtures.js';
 
-test('light theme is default and toggle persists', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Переключить тему' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  const saved = await page.evaluate(() => localStorage.getItem('falkorq-theme'));
-  expect(saved).toBe('dark');
-  const themeColor = await page.locator('meta[name="theme-color"]').getAttribute('content');
-  expect(themeColor.toLowerCase()).toBe('#111318');
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('saved dark theme applies before paint', async ({ page }) => {
+test('light theme is the default and can switch to dark', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f9f9ff');
+  await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-label', 'Включить тёмную тему');
+  await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'false');
+
+  await page.locator('#theme-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#060e1b');
+  await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-label', 'Включить светлую тему');
+  await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#theme-icon')).toHaveText('light_mode');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('falkorq-theme'))).toBe('dark');
+});
+
+test('saved dark theme applies before paint and survives reload', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('falkorq-theme', 'dark'));
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(17, 19, 24)');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#060e1b');
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('#theme-icon')).toHaveText('light_mode');
 });
 
-test('top app bar menu opens and closes', async ({ page }) => {
+test('dark theme can switch back to light', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('falkorq-theme', 'dark'));
   await page.goto('/');
-  const button = page.getByRole('button', { name: 'Меню сайта' });
-  await button.click();
-  const menu = page.getByRole('menu', { name: 'Меню сайта' });
-  await expect(menu).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(menu).toBeHidden();
-  await expect(button).toBeFocused();
+  await page.locator('#theme-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f9f9ff');
+  await expect(page.locator('#theme-icon')).toHaveText('dark_mode');
 });
 
-test('top app bar changes surface on scroll', async ({ page }) => {
+test('theme toggle works on the view-transition path', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  const bar = page.locator('#top-app-bar');
-  await expect(bar).not.toHaveClass(/is-scrolled/);
+  await page.locator('#theme-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#060e1b');
+  await expect.poll(() => errors).toEqual([]);
+});
 
-  const maxScroll = await page.evaluate(() => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo(0, Math.max(1, Math.min(320, max)));
-    return max;
+test('both themes keep the M3 color roles', async ({ page }) => {
+  await page.goto('/');
+  const light = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    return {
+      primary: style.getPropertyValue('--md-sys-color-primary').trim(),
+      surface: style.getPropertyValue('--md-sys-color-surface').trim(),
+      onSurface: style.getPropertyValue('--md-sys-color-on-surface').trim()
+    };
   });
-  expect(maxScroll).toBeGreaterThan(0);
-  await expect(bar).toHaveClass(/is-scrolled/);
-  await expect(bar).toHaveCSS('background-color', 'rgb(232, 237, 246)');
+  expect(light.primary).toBe('#2060a6');
+  expect(light.surface).toBe('#f9f9ff');
 
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(bar).not.toHaveClass(/is-scrolled/);
-  await expect(bar).toHaveCSS('background-color', 'rgb(248, 249, 255)');
+  await page.locator('#theme-toggle').click();
+  const dark = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    return {
+      primary: style.getPropertyValue('--md-sys-color-primary').trim(),
+      surface: style.getPropertyValue('--md-sys-color-surface').trim()
+    };
+  });
+  expect(dark.primary).toBe('#a6c8ff');
+  expect(dark.surface).toBe('#060e1b');
 });

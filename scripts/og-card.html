@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <title>falkorq.moe share card</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1200px; height: 630px; }
+      body {
+        display: grid;
+        place-items: center;
+        background: #f9f9ff;
+        color: var(--md-sys-color-on-surface);
+        font-family: var(--md-ref-typeface-plain);
+        overflow: hidden;
+      }
+      .card {
+        position: relative;
+        width: 1136px;
+        height: 566px;
+        overflow: hidden;
+        padding: 38px 44px 30px;
+        border-radius: 44px;
+        background: #fff;
+        border: 1px solid #c9d9f2;
+      }
+      .flower {
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        top: -74px;
+        right: -46px;
+        background: #9cc3ff;
+        opacity: 0.55;
+        clip-path: url(#flower);
+      }
+      .sunny {
+        position: absolute;
+        width: 92px;
+        height: 92px;
+        right: 26px;
+        bottom: 148px;
+        background: #d0fbe0;
+        clip-path: url(#sunny);
+      }
+      .clover {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        top: 114px;
+        right: 94px;
+        background: #9bfdbe;
+        clip-path: url(#clover);
+      }
+      .dot {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        top: 78px;
+        right: 28px;
+        background: #a94a6f;
+        opacity: 0.7;
+      }
+      .top { display: flex; align-items: center; gap: 52px; height: 360px; }
+      .avatar-wrap { position: relative; width: 320px; height: 320px; flex: none; }
+      .avatar {
+        width: 320px;
+        height: 320px;
+        padding: 7px;
+        background: #9cc3ff;
+        clip-path: url(#avatar);
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        clip-path: url(#avatar);
+        transform: scale(1.02);
+      }
+      .sticker {
+        position: absolute;
+        left: -10px;
+        bottom: 6px;
+        padding: 6px 16px 8px;
+        border-radius: 999px;
+        background: #fff;
+        border: 3px solid #f9f9ff;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+        font-family: var(--md-ref-typeface-brand);
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        transform: rotate(-7deg);
+      }
+      .copy { min-width: 0; }
+      .greeting { color: #2060a6; font-size: 18px; font-weight: 500; }
+      h1 {
+        margin: 4px 0 0;
+        font-family: var(--md-ref-typeface-brand);
+        font-size: 86px;
+        font-weight: 700;
+        line-height: 0.94;
+        letter-spacing: -0.055em;
+        white-space: nowrap;
+      }
+      h1 b { color: #2060a6; font-weight: inherit; }
+      .tagline { margin: 18px 0 0; color: #486084; font-size: 25px; line-height: 1.35; }
+      .meta { display: flex; gap: 10px; margin-top: 22px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 0 15px;
+        border-radius: 999px;
+        background: #e7eeff;
+        color: #486084;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .chip i { font-style: normal; color: #2060a6; font-size: 18px; }
+      .links {
+        position: absolute;
+        left: 44px;
+        right: 44px;
+        bottom: 30px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid #c9d9f2;
+        border-radius: 26px;
+        background: #c9d9f2;
+      }
+      .link {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 76px;
+        padding: 10px 14px;
+        background: #f0f3ff;
+      }
+      .link .ico {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border-radius: 50%;
+        background: #9cc3ff;
+        color: #003d74;
+        font-size: 23px;
+      }
+      .link small { display: block; color: #486084; font-size: 12px; font-weight: 500; }
+      .link strong { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+      .credit {
+        position: absolute;
+        left: 46px;
+        bottom: 118px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #486084;
+        font-size: 12px;
+      }
+      .credit b { color: #a94a6f; font-weight: 500; }
+      .material-symbols-rounded {
+        font-family: 'Material Symbols Rounded';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        -webkit-font-feature-settings: 'liga';
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="avatar" clipPathUnits="objectBoundingBox">
+          <path d="M0.5 0.0142C0.5365 0.0142 0.573 0.0273 0.6019 0.0535C0.6313 0.0801 0.67 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.263 0.8916 0.2986 0.923 0.3229C0.9847 0.3708 1 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.955 0.7128 0.9109 0.7891 0.8366 0.813C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.813C0.0891 0.7891 0.045 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0 0.4576 0.0153 0.3708 0.077 0.3229C0.1084 0.2986 0.1289 0.263 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.33 0.0942 0.3687 0.0801 0.3981 0.0535C0.427 0.0273 0.4635 0.0142 0.5 0.0142Z"/>
+        </clipPath>
+        <clipPath id="flower" clipPathUnits="objectBoundingBox">
+          <path d="M0.3697 0.1864C0.3785 0.16 0.3873 0.1337 0.3961 0.1073C0.409 0.0687 0.4331 0.035 0.4654 0.0103C0.4742 0.0037 0.4849 0 0.496 0C0.4983 0 0.5007 0 0.5031 0C0.5141 0 0.5248 0.0036 0.5336 0.0103C0.566 0.0348 0.5902 0.0686 0.6031 0.1071C0.612 0.1334 0.6208 0.1598 0.6297 0.1861C0.6545 0.1737 0.6794 0.1613 0.7042 0.1489C0.7406 0.1307 0.7815 0.1239 0.8218 0.1293C0.8327 0.1308 0.8429 0.1358 0.8507 0.1436C0.8524 0.1453 0.854 0.147 0.8557 0.1486C0.8635 0.1564 0.8686 0.1666 0.8701 0.1775C0.8756 0.2177 0.8689 0.2587 0.8508 0.2951C0.8384 0.32 0.826 0.3449 0.8136 0.3697C0.84 0.3785 0.8663 0.3873 0.8927 0.3961C0.9313 0.409 0.965 0.4331 0.9897 0.4654C0.9963 0.4742 1 0.4849 1 0.496C1 0.4983 1 0.5007 1 0.5031C1 0.5141 0.9964 0.5248 0.9897 0.5336C0.9652 0.566 0.9314 0.5902 0.8929 0.6031C0.8666 0.612 0.8402 0.6208 0.8139 0.6297C0.8263 0.6545 0.8387 0.6794 0.8511 0.7042C0.8693 0.7406 0.8761 0.7815 0.8707 0.8218C0.8692 0.8327 0.8642 0.8429 0.8564 0.8507C0.8547 0.8524 0.853 0.854 0.8514 0.8557C0.8436 0.8635 0.8334 0.8686 0.8225 0.8701C0.7823 0.8756 0.7413 0.8689 0.7049 0.8508C0.68 0.8384 0.6551 0.826 0.6303 0.8136C0.6215 0.84 0.6127 0.8663 0.6039 0.8927C0.591 0.9313 0.5669 0.965 0.5346 0.9897C0.5258 0.9963 0.5151 1 0.504 1C0.5017 1 0.4993 1 0.4969 1C0.4859 1 0.4752 0.9964 0.4664 0.9897C0.434 0.9652 0.4098 0.9314 0.3969 0.8929C0.388 0.8666 0.3792 0.8402 0.3703 0.8139C0.3455 0.8263 0.3206 0.8387 0.2958 0.8511C0.2594 0.8693 0.2185 0.8761 0.1782 0.8707C0.1673 0.8692 0.1571 0.8642 0.1493 0.8564C0.1476 0.8547 0.146 0.853 0.1443 0.8514C0.1365 0.8436 0.1314 0.8334 0.1299 0.8225C0.1244 0.7823 0.1311 0.7413 0.1492 0.7049C0.1616 0.68 0.174 0.6551 0.1864 0.6303C0.16 0.6215 0.1337 0.6127 0.1073 0.6039C0.0687 0.591 0.035 0.5669 0.0103 0.5346C0.0037 0.5258 0 0.5151 0 0.504C0 0.5017 0 0.4993 0 0.4969C0 0.4859 0.0036 0.4752 0.0103 0.4664C0.0348 0.434 0.0686 0.4098 0.1071 0.3969C0.1334 0.388 0.1598 0.3792 0.1861 0.3703C0.1737 0.3455 0.1613 0.3206 0.1489 0.2958C0.1307 0.2594 0.1239 0.2185 0.1293 0.1782C0.1308 0.1673 0.1358 0.1571 0.1436 0.1493C0.1453 0.1476 0.147 0.146 0.1486 0.1443C0.1564 0.1365 0.1666 0.1314 0.1775 0.1299C0.2177 0.1244 0.2587 0.1311 0.2951 0.1492C0.32 0.1616 0.3449 0.174 0.3697 0.1864Z"/>
+        </clipPath>
+        <clipPath id="sunny" clipPathUnits="objectBoundingBox">
+          <path d="M0.9969 0.5C0.9969 0.5179 0.9907 0.5359 0.9783 0.5504C0.953 0.5801 0.9277 0.6098 0.9024 0.6395C0.8918 0.6519 0.8854 0.6674 0.8841 0.6837C0.881 0.7226 0.8779 0.7615 0.8748 0.8004C0.8718 0.8384 0.8415 0.8687 0.8035 0.8717C0.7646 0.8748 0.7257 0.8779 0.6868 0.881C0.6705 0.8823 0.655 0.8887 0.6426 0.8993C0.6129 0.9246 0.5832 0.9499 0.5535 0.9752C0.5245 1 0.4817 1 0.4527 0.9752C0.423 0.9499 0.3933 0.9246 0.3636 0.8993C0.3511 0.8887 0.3357 0.8823 0.3194 0.881C0.2805 0.8779 0.2416 0.8748 0.2027 0.8717C0.1646 0.8687 0.1344 0.8384 0.1314 0.8004C0.1283 0.7615 0.1252 0.7226 0.1221 0.6837C0.1208 0.6674 0.1144 0.6519 0.1038 0.6395C0.0785 0.6098 0.0532 0.5801 0.0279 0.5504C0.0031 0.5214 0.0031 0.4786 0.0279 0.4496C0.0532 0.4199 0.0785 0.3902 0.1038 0.3605C0.1144 0.3481 0.1208 0.3326 0.1221 0.3163C0.1252 0.2774 0.1283 0.2385 0.1314 0.1996C0.1344 0.1616 0.1646 0.1313 0.2027 0.1283C0.2416 0.1252 0.2805 0.1221 0.3194 0.119C0.3357 0.1177 0.3511 0.1113 0.3636 0.1007C0.3933 0.0754 0.423 0.0501 0.4527 0.0248C0.4817 0 0.5245 0 0.5535 0.0248C0.5832 0.0501 0.6129 0.0754 0.6426 0.1007C0.655 0.1113 0.6705 0.1177 0.6868 0.119C0.7257 0.1221 0.7646 0.1252 0.8035 0.1283C0.8415 0.1313 0.8718 0.1616 0.8748 0.1996C0.8779 0.2385 0.881 0.2774 0.8841 0.3163C0.8854 0.3326 0.8918 0.3481 0.9024 0.3605C0.9277 0.3902 0.953 0.4199 0.9783 0.4496C0.9907 0.4641 0.9969 0.4821 0.9969 0.5Z"/>
+        </clipPath>
+        <clipPath id="clover" clipPathUnits="objectBoundingBox">
+          <path d="M0.5 0.0981C0.5048 0.0944 0.5097 0.0907 0.5145 0.087C0.6276 0 0.7877 0.0104 0.8887 0.1113C0.9896 0.2123 1 0.3724 0.913 0.4855C0.9093 0.4903 0.9056 0.4952 0.9019 0.5C0.9056 0.5048 0.9093 0.5097 0.913 0.5145C1 0.6276 0.9896 0.7877 0.8887 0.8887C0.7877 0.9896 0.6276 1 0.5145 0.913C0.5097 0.9093 0.5048 0.9056 0.5 0.9019C0.4952 0.9056 0.4903 0.9093 0.4855 0.913C0.3724 1 0.2123 0.9896 0.1113 0.8887C0.0104 0.7877 0 0.6276 0.087 0.5145C0.0907 0.5097 0.0944 0.5048 0.0981 0.5C0.0944 0.4952 0.0907 0.4903 0.087 0.4855C0 0.3724 0.0104 0.2123 0.1113 0.1113C0.2123 0.0104 0.3724 0 0.4855 0.087C0.4903 0.0907 0.4952 0.0944 0.5 0.0981Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="card">
+      <span class="flower"></span>
+      <span class="sunny"></span>
+      <span class="clover"></span>
+      <span class="dot"></span>
+
+      <div class="top">
+        <div class="avatar-wrap">
+          <div class="avatar"><img src="../assets/avatar-640.webp" alt=""></div>
+          <span class="sticker">meow.</span>
+        </div>
+        <div class="copy">
+          <div class="greeting">привет, я</div>
+          <h1>yui <b>/</b> falkorq<b>.</b></h1>
+          <p class="tagline">телеграм, манга и всякое своё.</p>
+          <div class="meta">
+            <span class="chip"><i>place</i>Москва</span>
+            <span class="chip"><i>cake</i>18 лет</span>
+            <span class="chip"><i>calendar_month</i>май</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="credit"><b>favorite</b> с Yuna с 1 июня 2025</div>
+
+      <div class="links">
+        <div class="link"><span class="ico">public</span><span><small>сайт</small><strong>falkorq.moe</strong></span></div>
+        <div class="link"><span class="ico">favorite</span><span><small>жизнь</small><strong>@maybefalkor</strong></span></div>
+        <div class="link"><span class="ico">music_note</span><span><small>flac</small><strong>@PLFLK</strong></span></div>
+        <div class="link"><span class="ico">send</span><span><small>написать</small><strong>@falkorq</strong></span></div>
+      </div>
+    </div>
+
+    <script>
+      // Material Symbols are ligature based; apply the icon font to the chips.
+      for (const icon of document.querySelectorAll('.chip i, .credit b, .link .ico')) {
+        icon.classList.add('material-symbols-rounded');
+      }
+    </script>
+  </body>
+</html>

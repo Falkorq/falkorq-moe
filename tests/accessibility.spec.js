@@ -6,8 +6,6 @@ const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800 }
 ];
 
-const THEMES = ['light', 'dark'];
-
 function summarize(violations) {
   return violations.map((violation) => ({
     id: violation.id,
@@ -17,8 +15,19 @@ function summarize(violations) {
   }));
 }
 
+async function ready(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll('.section').forEach((section) => {
+      section.style.contentVisibility = 'visible';
+    });
+  });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
+  await page.evaluate(() => document.fonts.ready);
+}
+
 for (const viewport of VIEWPORTS) {
-  for (const theme of THEMES) {
+  for (const theme of ['light', 'dark']) {
     test(`axe finds no violations at ${viewport.name} in the ${theme} theme`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -26,9 +35,7 @@ for (const viewport of VIEWPORTS) {
       await page.evaluate((nextTheme) => {
         document.documentElement.dataset.theme = nextTheme;
       }, theme);
-      await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
-      await page.evaluate(() => document.fonts.ready);
+      await ready(page);
 
       const results = await new AxeBuilder({ page }).analyze();
       expect(summarize(results.violations)).toEqual([]);
@@ -40,11 +47,9 @@ test('axe finds no violations with the mobile More sheet open', async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('navigation', { name: 'Основная навигация' })
-    .getByRole('button', { name: 'Ещё' }).click();
+  await page.locator('#more-button').click();
   await expect(page.getByRole('dialog', { name: 'Ещё' })).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
+  await ready(page);
 
   const results = await new AxeBuilder({ page }).analyze();
   expect(summarize(results.violations)).toEqual([]);
@@ -54,11 +59,9 @@ test('axe finds no violations with the desktop More menu open', async ({ page })
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('navigation', { name: 'Боковая навигация' })
-    .getByRole('button', { name: 'Ещё' }).click();
+  await page.locator('#rail-more-button').click();
   await expect(page.getByRole('menu', { name: 'Ещё' })).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
+  await ready(page);
 
   const results = await new AxeBuilder({ page }).analyze();
   expect(summarize(results.violations)).toEqual([]);
@@ -84,42 +87,31 @@ test('interactive elements have accessible names', async ({ page }) => {
   expect(unnamed).toBe(0);
 });
 
-test('more sheet relies on native dialog semantics', async ({ page }) => {
+test('More sheet relies on native dialog semantics', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('#more-sheet')).not.toHaveAttribute('role', 'dialog');
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('navigation', { name: 'Основная навигация' })
-    .getByRole('button', { name: 'Ещё' }).click();
+  await page.locator('#more-button').click();
   await expect(page.getByRole('dialog', { name: 'Ещё' })).toBeVisible();
-});
-
-test('quote card is a named group and English quotes declare their language', async ({ page }) => {
-  await page.goto('/');
-  const quote = page.locator('#signals-quote');
-  await expect(quote).toHaveAttribute('role', 'group');
-  await expect(quote).toHaveAttribute('aria-label', /Цитата/);
-  await expect(page.getByRole('group', { name: /Цитата/ })).toBeVisible();
-  await expect(page.locator('#quote-text')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('.site-footer__quote blockquote')).toHaveAttribute('lang', 'en');
 });
 
 test('active navigation icons use the filled Material Symbol', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-
   const mobileFill = await page.locator('.nav-bar__item[aria-current="location"] .m3-icon')
     .evaluate((icon) => getComputedStyle(icon).fontVariationSettings);
   expect(mobileFill).toContain('"FILL" 1');
 
   await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
   const desktopFill = await page.locator('.nav-rail__item[aria-current="location"] .m3-icon')
     .evaluate((icon) => getComputedStyle(icon).fontVariationSettings);
   expect(desktopFill).toContain('"FILL" 1');
 });
 
-test('app menu items keep the global focus ring', async ({ page }) => {
+test('app menu items keep the 3 px M3 focus ring', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
@@ -139,33 +131,8 @@ test('app menu items keep the global focus ring', async ({ page }) => {
     };
   });
   expect(ring.focusVisible).toBe(true);
-  expect(ring.width).toBe('2px');
+  expect(ring.width).toBe('3px');
   expect(ring.offset).toBe('2px');
-});
-
-test('Space activates links in the app menu and the More menu', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-
-  await page.locator('#app-menu-button').click();
-  const appItem = page.locator('#app-menu [role="menuitem"]').first();
-  await expect(appItem).toBeFocused();
-  await page.evaluate(() => {
-    const item = document.querySelector('#app-menu [role="menuitem"]');
-    item.setAttribute('href', '#networks');
-    item.removeAttribute('target');
-  });
-  await page.keyboard.press('Space');
-  await expect(page).toHaveURL(/#networks$/);
-  await expect(page.locator('#app-menu')).toBeHidden();
-
-  await page.getByRole('navigation', { name: 'Боковая навигация' })
-    .getByRole('button', { name: 'Ещё' }).click();
-  const moreItem = page.getByRole('menuitem', { name: 'Yuna' });
-  await expect(moreItem).toBeFocused();
-  await page.keyboard.press('Space');
-  await expect(page).toHaveURL(/#yuna$/);
-  await expect(page.getByRole('menu', { name: 'Ещё' })).toBeHidden();
 });
 
 test('snackbar becomes visible before its message is set', async ({ page }) => {
@@ -200,6 +167,7 @@ test('snackbar becomes visible before its message is set', async ({ page }) => {
 
   await page.locator('[data-copy="nyuriri"]').click();
   await expect(page.locator('#snackbar')).toBeVisible();
+  await expect(page.locator('#snackbar-text')).toHaveText('Скопировано');
 
   const records = await page.evaluate(() => window.__snackbarRecords);
   const hiddenIndex = records.findIndex(
@@ -231,12 +199,21 @@ test('snackbar pauses auto-hide while focused and restores focus', async ({ page
   await expect(tile).toBeFocused();
 });
 
-test('snackbar action participates in the ripple', async ({ page }) => {
+test('reduced motion keeps content visible and removes spatial animation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.locator('[data-copy="nyuriri"]').click();
 
-  const action = page.locator('#snackbar-action');
-  await expect(action).toBeVisible();
-  await action.dispatchEvent('pointerdown', { button: 0, clientX: 16, clientY: 16 });
-  await expect(action.locator('.ripple')).toHaveCount(1);
+  const hero = await page.locator('.hero-avatar').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { opacity: style.opacity, animation: style.animationName };
+  });
+  expect(hero.opacity).toBe('1');
+  expect(hero.animation).toBe('none');
+
+  const shape = await page.locator('.hero-decor__shape').first().evaluate((element) => getComputedStyle(element).animationName);
+  expect(shape).toBe('none');
+
+  const reveal = await page.locator('[data-reveal]').first().evaluate((element) => getComputedStyle(element).opacity);
+  expect(reveal).toBe('1');
 });

@@ -1,141 +1,79 @@
 import { test, expect } from './fixtures.js';
 
-const QUOTE_CASES = [
-  {
-    text: "No matter where you go, everyone's connected.",
-    source: 'Serial Experiments Lain'
-  },
-  {
-    text: 'The universe has a beginning, but no end.',
-    source: 'Steins;Gate'
-  },
-  {
-    text: 'Humans are so interesting.',
-    source: 'Death Note'
-  },
-  {
-    text: 'Present day. Present time.',
-    source: 'Serial Experiments Lain'
-  }
-];
-
-test('stats.fm renders a track', async ({ page }) => {
+test('Moscow clock renders local time and date', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#now-playing-track')).toHaveText('Test Track');
-  await expect(page.locator('#now-playing-artist')).toHaveText('Test Artist');
+  await expect(page.locator('#moscow-clock')).toHaveText(/^\d{2}:\d{2}$/);
+  await expect(page.locator('#moscow-seconds')).toHaveText(/^:\d{2}$/);
+  await expect(page.locator('#moscow-date')).not.toHaveText('—');
+  await expect(page.locator('#moscow-date')).toContainText(/\d/);
 });
 
-test('now-playing uses a 64 px cover and Title Medium track', async ({ page }) => {
+test('stats.fm renders the current track and Spotify destination', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#now-playing-track')).toHaveText('Test Track');
-  const cover = page.locator('#now-playing-cover');
-  await expect(cover).toHaveAttribute('width', '64');
-  await expect(cover).toHaveAttribute('height', '64');
-  const media = await page.locator('.now-playing__media').boundingBox();
-  expect(media.width).toBe(64);
-  expect(media.height).toBe(64);
-  const track = await page.locator('#now-playing-track').evaluate(
-    (element) => {
-      const style = getComputedStyle(element);
-      return { size: style.fontSize, weight: style.fontWeight };
-    }
-  );
-  expect(track.size).toBe('16px');
-  expect(Number(track.weight)).toBeGreaterThanOrEqual(500);
+  await expect(page.locator('#now-track')).toHaveText('Test Track', { timeout: 5000 });
+  await expect(page.locator('#now-artist')).toHaveText('Test Artist');
+  await expect(page.locator('#now-source')).toContainText('stats.fm');
+  await expect(page.locator('#status-track')).toHaveText('Test Artist · Test Track');
+  await expect(page.locator('#now-link')).toHaveText(/Трек в Spotify/);
+  await expect(page.locator('#now-link')).toHaveAttribute('href', 'https://open.spotify.com/track/0123456789abcdefghijkl');
+  await expect(page.locator('#now-cover-fallback')).toBeVisible();
+  await expect(page.locator('.now-card')).toHaveClass(/has-track/);
 });
 
-test('profile destination is labelled as a profile link', async ({ page }) => {
+test('GitHub renders repositories, followers, stars and languages', async ({ page }) => {
   await page.goto('/');
-  const link = page.locator('#now-playing-link');
-  await expect(link).toHaveAttribute('href', 'https://stats.fm/user/falkorq');
-  await expect(link).toHaveText('Открыть профиль');
+  await expect(page.locator('#gh-repos')).toHaveText('12', { timeout: 5000 });
+  await expect(page.locator('#gh-followers')).toHaveText('34');
+  await expect(page.locator('#gh-stars')).toHaveText('17');
+  await expect(page.locator('#lang-legend')).toContainText('JavaScript');
+  await expect(page.locator('#lang-legend')).toContainText('Python');
+  await expect(page.locator('#lang-legend')).toContainText('CSS');
+  const widths = await page.evaluate(() => ['one', 'two', 'three'].map((key) => document.querySelector(`#lang-${key}`).style.width));
+  expect(widths.every((width) => parseFloat(width) > 0)).toBe(true);
 });
 
-test('Spotify track destination is labelled as a track link', async ({ page }) => {
+test('stats.fm failure falls back to a readable empty state', async ({ page }) => {
   await page.unroute('**/api.stats.fm/**');
-  await page.route('**/api.stats.fm/**', (route) => route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    body: JSON.stringify({
-      items: [{
-        track: {
-          name: 'Test Track',
-          artists: [{ name: 'Test Artist' }],
-          albums: [{ image: '' }],
-          externalIds: { spotify: ['2F8gs2ZyxlNIjvJIOVS3DP'] }
-        }
-      }]
-    })
-  }));
+  await page.route('**/api.stats.fm/**', (route) => route.abort());
   await page.goto('/');
-  const link = page.locator('#now-playing-link');
-  await expect(link).toHaveAttribute('href', 'https://open.spotify.com/track/2F8gs2ZyxlNIjvJIOVS3DP');
-  await expect(link).toHaveText('Открыть трек');
+  await expect(page.locator('#now-track')).toHaveText('Нет данных', { timeout: 5000 });
+  await expect(page.locator('#now-source')).toHaveText('Профиль пока недоступен');
+  await expect(page.locator('#status-track')).toHaveText('Нет данных');
+  await expect(page.locator('.now-card')).not.toHaveClass(/has-track/);
 });
 
-test('stats.fm shows update time', async ({ page }) => {
+test('GitHub failure falls back without breaking the card', async ({ page }) => {
+  await page.unroute('**/api.github.com/**');
+  await page.route('**/api.github.com/**', (route) => route.abort());
   await page.goto('/');
-  await expect(page.locator('#now-playing-track')).toHaveText('Test Track');
-  await expect(page.locator('#now-playing-source')).toContainText('Обновлено');
+  await expect(page.locator('#gh-repos')).toHaveText('—', { timeout: 5000 });
+  await expect(page.locator('#lang-legend')).toContainText('GitHub временно недоступен');
 });
 
-test('stats.fm failure shows fallback', async ({ page }) => {
-  await page.unroute('**/api.stats.fm/**');
-  await page.route('**/api.stats.fm/**', route => route.abort());
-  await page.goto('/');
-  await expect(page.locator('#now-playing-track')).toHaveText('Нет данных');
-  await expect(page.locator('#now-playing-link')).toHaveAttribute('href', 'https://stats.fm/user/falkorq');
-});
-
-test('cached track survives offline reload', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#now-playing-track')).toHaveText('Test Track');
-  await page.unroute('**/api.stats.fm/**');
-  await page.route('**/api.stats.fm/**', route => route.abort());
-  await page.reload();
-  await expect(page.locator('#now-playing-track')).toHaveText('Test Track');
-  await expect(page.locator('#now-playing-source')).toContainText('Кэш');
-});
-
-test('clock uses Moscow time', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#moscow-clock')).toHaveText(/^Москва \d{2}:\d{2}:\d{2}$/);
-});
-
-test('reduced motion disables quote rotation', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('a cached track survives a failed refresh', async ({ page }) => {
   await page.addInitScript(() => {
-    window.__intervals = [];
-    const original = window.setInterval;
-    window.setInterval = (fn, ms) => {
-      window.__intervals.push(ms);
-      return original(fn, ms);
-    };
+    localStorage.setItem('falkorq-recent-track-v2', JSON.stringify({
+      title: 'Cached Track',
+      artist: 'Cached Artist',
+      image: '',
+      url: 'https://stats.fm/user/falkorq',
+      fetchedAt: new Date().toISOString()
+    }));
   });
+  await page.unroute('**/api.stats.fm/**');
+  await page.route('**/api.stats.fm/**', (route) => route.abort());
   await page.goto('/');
-  const intervals = await page.evaluate(() => window.__intervals);
-  expect(intervals).not.toContain(9000);
-  await expect(page.locator('#quote-source')).toHaveText('Serial Experiments Lain');
+  await expect(page.locator('#now-track')).toHaveText('Cached Track', { timeout: 5000 });
+  await expect(page.locator('#now-artist')).toHaveText('Cached Artist');
+  await expect(page.locator('#now-source')).toContainText('из кэша');
 });
 
-test('quote length does not shift the card', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
+test('quote card is a named group with English quotes', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-
-  const heights = await page.evaluate((quotes) => {
-    const text = document.getElementById('quote-text');
-    const source = document.getElementById('quote-source');
-    const card = document.getElementById('signals-quote');
-
-    return quotes.map((quote) => {
-      text.textContent = quote.text;
-      source.textContent = quote.source;
-      return card.getBoundingClientRect().height;
-    });
-  }, QUOTE_CASES);
-
-  heights.forEach((height) => {
-    expect(Math.abs(height - heights[0])).toBeLessThanOrEqual(1);
-  });
+  const quote = page.locator('#quote-card');
+  await expect(quote).toHaveAttribute('role', 'group');
+  await expect(quote).toHaveAttribute('aria-label', /Цитата/);
+  await expect(page.locator('#quote-text')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#quote-text')).toContainText("everyone's connected");
+  await expect(page.locator('.site-footer__quote blockquote')).toHaveAttribute('lang', 'en');
 });
