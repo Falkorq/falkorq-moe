@@ -1,5 +1,7 @@
 # falkorq.moe
 
+![falkorq.moe: профиль на Material 3 Expressive](docs/screenshots/desktop-light.jpg)
+
 Личный сайт Yui Titov (Falkorq) на Material 3 Expressive: сообщества,
 перевод манги, код, сигналы и поддержка. Одна русскоязычная страница,
 статический HTML, CSS и vanilla JavaScript. Без фреймворка, гидратации и
