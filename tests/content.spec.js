@@ -104,27 +104,40 @@ test('networks expose all contacts and copy Discord', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('nyuriri');
 });
 
-test('support keeps six wallets and two invoices, with copy', async ({ page }) => {
+test('support is compact, switches wallet networks and copies the selected address', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.wallet')).toHaveCount(6);
-  await expect(page.locator('.invoice')).toHaveCount(2);
-  await expect(page.locator('.wallet').first()).toContainText('yui-falkorq.ton');
-  await expect(page.locator('.wallet').first()).toContainText('Предпочтительно');
+  await page.locator('#support').scrollIntoViewIfNeeded();
 
-  await page.locator('.wallet').first().scrollIntoViewIfNeeded();
-  await page.locator('.wallet').first().click();
+  await expect(page.locator('.wallet-picker__item')).toHaveCount(6);
+  await expect(page.locator('.invoice')).toHaveCount(2);
+  await expect(page.locator('#wallet-address')).toHaveText('yui-falkorq.ton');
+  await expect(page.locator('#wallet-tag')).toHaveText('Предпочтительно');
+  await expect(page.locator('.wallet-picker__item[data-wallet="ton"]')).toHaveAttribute('aria-pressed', 'true');
+
+  const height = await page.locator('.support-compact').evaluate((element) => element.getBoundingClientRect().height);
+  expect(height).toBeLessThan(560);
+
+  await page.locator('.wallet-picker__item[data-wallet="usdt-ton"]').click();
+  await expect(page.locator('.wallet-picker__item[data-wallet="usdt-ton"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#wallet-address')).toHaveText('UQCOGta6B5ZbLof5cj1DbUP-wYy7ykKo2H36EAmJmw1_f2Bf');
+  await expect(page.locator('#wallet-tag')).toHaveText('TON');
+  await expect(page.locator('#wallet-copy')).toHaveAttribute('aria-label', 'Скопировать адрес USDT TON');
+
+  await page.locator('#wallet-copy').click();
   await expect(page.locator('#snackbar-text')).toHaveText('Скопировано');
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('yui-falkorq.ton');
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe('UQCOGta6B5ZbLof5cj1DbUP-wYy7ykKo2H36EAmJmw1_f2Bf');
 });
 
 test('long wallet addresses never overflow at 360 px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await page.locator('#support').scrollIntoViewIfNeeded();
+  await page.locator('.wallet-picker__item[data-wallet="sol"]').click();
   const overflow = await page.evaluate(() => {
-    const wallets = [...document.querySelectorAll('.wallet')];
-    return wallets.some((wallet) => wallet.scrollWidth > wallet.clientWidth + 1);
+    const nodes = [...document.querySelectorAll('.wallet-panel, .wallet-panel__address')];
+    return nodes.some((node) => node.scrollWidth > node.clientWidth + 1);
   });
   expect(overflow).toBe(false);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);

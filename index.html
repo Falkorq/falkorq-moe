@@ -782,14 +782,11 @@
                 </div>
               </dl>
 
-              <div class="language-bar" aria-hidden="true">
-                <span class="language-bar__seg language-bar__seg--one" id="lang-one"></span>
-                <span class="language-bar__seg language-bar__seg--two" id="lang-two"></span>
-                <span class="language-bar__seg language-bar__seg--three" id="lang-three"></span>
-              </div>
+              <div class="language-bar" id="language-bar" aria-hidden="true"></div>
               <ul class="language-legend" id="lang-legend">
-                <li><span class="language-dot language-dot--one"></span><span id="lang-one-label">Загрузка</span></li>
+                <li>Загрузка</li>
               </ul>
+              <p class="github-card__scope" id="gh-scope">публичные репозитории</p>
             </article>
 
             <div class="quote-card" id="quote-card" tabindex="0" role="group" aria-label="Цитата. При фокусе смена останавливается." data-reveal style="--delay: 4">
@@ -1141,92 +1138,122 @@
             </div>
           </header>
 
-          <div class="support-grid">
-            <div class="wallets" role="group" aria-label="Кошельки">
-              <button class="wallet wallet--featured m3-interactive" type="button" data-copy="yui-falkorq.ton">
-                <span class="wallet__top">
-                  <span class="wallet__category">TON</span>
-                  <span class="wallet__copy m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
-                </span>
-                <span class="wallet__address">yui-falkorq.ton</span>
-                <span class="chip wallet__tag">Предпочтительно</span>
-                <span class="visually-hidden">Скопировать адрес TON</span>
-              </button>
+          <div class="support-compact" data-reveal>
+            <header class="support-compact__head">
+              <div>
+                <p class="support-compact__eyebrow">кошелёк</p>
+                <h3 class="support-compact__title">Выберите сеть</h3>
+              </div>
+              <span class="chip support-compact__count">6 сетей</span>
+            </header>
 
-              <button class="wallet m3-interactive" type="button" data-copy="UQCOGta6B5ZbLof5cj1DbUP-wYy7ykKo2H36EAmJmw1_f2Bf">
-                <span class="wallet__top">
-                  <span class="wallet__category">USDT</span>
-                  <span class="wallet__copy m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
-                </span>
-                <span class="wallet__address">UQCOGta6…1_f2Bf</span>
-                <span class="chip wallet__tag">TON</span>
-                <span class="visually-hidden">Скопировать адрес USDT TON</span>
-              </button>
+            <div class="support-compact__wallet">
+              <div class="wallet-picker" role="group" aria-label="Сеть кошелька">
+                <button
+                  class="wallet-picker__item is-active"
+                  type="button"
+                  data-wallet="ton"
+                  data-address="yui-falkorq.ton"
+                  data-category="TON"
+                  data-tag="Предпочтительно"
+                  data-name="TON"
+                  aria-pressed="true"
+                >TON</button>
+                <button
+                  class="wallet-picker__item"
+                  type="button"
+                  data-wallet="usdt-ton"
+                  data-address="UQCOGta6B5ZbLof5cj1DbUP-wYy7ykKo2H36EAmJmw1_f2Bf"
+                  data-category="USDT"
+                  data-tag="TON"
+                  data-name="USDT TON"
+                  aria-pressed="false"
+                >USDT TON</button>
+                <button
+                  class="wallet-picker__item"
+                  type="button"
+                  data-wallet="trc20"
+                  data-address="TEPySusN6jabYBA1Be4oQto1Bj2CtDPTbP"
+                  data-category="USDT"
+                  data-tag="TRC20"
+                  data-name="USDT TRC20"
+                  aria-pressed="false"
+                >TRC20</button>
+                <button
+                  class="wallet-picker__item"
+                  type="button"
+                  data-wallet="eth"
+                  data-address="0x04d40C59aCdD888d097eDA766C917F267e47e733"
+                  data-category="USDT"
+                  data-tag="ETH"
+                  data-name="USDT ETH"
+                  aria-pressed="false"
+                >ETH</button>
+                <button
+                  class="wallet-picker__item"
+                  type="button"
+                  data-wallet="bnb"
+                  data-address="0x04d40C59aCdD888d097eDA766C917F267e47e733"
+                  data-category="USDT"
+                  data-tag="BNB"
+                  data-name="USDT BNB"
+                  aria-pressed="false"
+                >BNB</button>
+                <button
+                  class="wallet-picker__item"
+                  type="button"
+                  data-wallet="sol"
+                  data-address="G2STbQWyuaQmtzeec64TNK3bLAkf3mAWgoZMBCEZ4Zfb"
+                  data-category="USDT"
+                  data-tag="SOL"
+                  data-name="USDT SOL"
+                  aria-pressed="false"
+                >SOL</button>
+              </div>
 
-              <button class="wallet m3-interactive" type="button" data-copy="TEPySusN6jabYBA1Be4oQto1Bj2CtDPTbP">
-                <span class="wallet__top">
-                  <span class="wallet__category">USDT</span>
-                  <span class="wallet__copy m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
-                </span>
-                <span class="wallet__address">TEPySusN…DPTbP</span>
-                <span class="chip wallet__tag">TRC20</span>
-                <span class="visually-hidden">Скопировать адрес USDT TRC20</span>
-              </button>
-
-              <button class="wallet m3-interactive" type="button" data-copy="0x04d40C59aCdD888d097eDA766C917F267e47e733">
-                <span class="wallet__top">
-                  <span class="wallet__category">USDT</span>
-                  <span class="wallet__copy m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
-                </span>
-                <span class="wallet__address">0x04d40C…47e733</span>
-                <span class="chip wallet__tag">ETH</span>
-                <span class="visually-hidden">Скопировать адрес USDT ETH</span>
-              </button>
-
-              <button class="wallet m3-interactive" type="button" data-copy="0x04d40C59aCdD888d097eDA766C917F267e47e733">
-                <span class="wallet__top">
-                  <span class="wallet__category">USDT</span>
-                  <span class="wallet__copy m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
-                </span>
-                <span class="wallet__address">0x04d40C…47e733</span>
-                <span class="chip wallet__tag">BNB</span>
-                <span class="visually-hidden">Скопировать адрес USDT BNB</span>
-              </button>
-
-              <button class="wallet m3-interactive" type="button" data-copy="G2STbQWyuaQmtzeec64TNK3bLAkf3mAWgoZMBCEZ4Zfb">
-                <span class="wallet__top">
-                  <span class="wallet__category">USDT</span>
-                  <span class="wallet__copy m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
-                </span>
-                <span class="wallet__address">G2STbQW…EZ4Zfb</span>
-                <span class="chip wallet__tag">SOL</span>
-                <span class="visually-hidden">Скопировать адрес USDT SOL</span>
-              </button>
+              <div class="wallet-panel">
+                <div class="wallet-panel__top">
+                  <span class="wallet-panel__category" id="wallet-category">TON</span>
+                  <span class="wallet-panel__tag" id="wallet-tag">Предпочтительно</span>
+                </div>
+                <p class="wallet-panel__address" id="wallet-address">yui-falkorq.ton</p>
+                <button
+                  class="wallet-panel__copy m3-interactive"
+                  id="wallet-copy"
+                  type="button"
+                  data-copy="yui-falkorq.ton"
+                  aria-label="Скопировать адрес TON"
+                >
+                  <span class="m3-icon" aria-hidden="true" data-copy-icon>content_copy</span>
+                  <span>Скопировать адрес</span>
+                </button>
+              </div>
+              <p class="visually-hidden" id="wallet-status" role="status" aria-live="polite">Выбран кошелёк TON</p>
             </div>
 
-            <div class="support-side">
-              <a class="invoice m3-interactive" href="https://t.me/send?start=IVYPbNupMYK5" target="_blank" rel="noopener noreferrer">
-                <span class="invoice__icon"><span class="m3-icon" aria-hidden="true">send</span></span>
-                <span class="invoice__text">
-                  <span class="invoice__title">Telegram Send</span>
-                  <span class="invoice__note">Счёт в Telegram</span>
-                </span>
-                <span class="invoice__trail m3-icon" aria-hidden="true">open_in_new</span>
-              </a>
+            <div class="support-compact__side">
+              <div class="support-invoices" role="group" aria-label="Счета">
+                <a class="invoice m3-interactive" href="https://t.me/send?start=IVYPbNupMYK5" target="_blank" rel="noopener noreferrer">
+                  <span class="invoice__icon"><span class="m3-icon" aria-hidden="true">send</span></span>
+                  <span class="invoice__text">
+                    <span class="invoice__title">Telegram Send</span>
+                    <span class="invoice__note">Счёт в Telegram</span>
+                  </span>
+                </a>
 
-              <a class="invoice m3-interactive" href="https://t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ" target="_blank" rel="noopener noreferrer">
-                <span class="invoice__icon"><span class="m3-icon" aria-hidden="true">rocket_launch</span></span>
-                <span class="invoice__text">
-                  <span class="invoice__title">xRocket</span>
-                  <span class="invoice__note">Счёт через бота</span>
-                </span>
-                <span class="invoice__trail m3-icon" aria-hidden="true">open_in_new</span>
-              </a>
-
-              <div class="support-note">
-                <span class="support-note__heart m3-icon" aria-hidden="true">favorite</span>
-                <p>Спасибо, что читаете. Поддержка идёт на домен, мангу и кофе.</p>
+                <a class="invoice m3-interactive" href="https://t.me/xrocket?start=inv_bsdKPdlbwMeZBEJ" target="_blank" rel="noopener noreferrer">
+                  <span class="invoice__icon"><span class="m3-icon" aria-hidden="true">rocket_launch</span></span>
+                  <span class="invoice__text">
+                    <span class="invoice__title">xRocket</span>
+                    <span class="invoice__note">Счёт через бота</span>
+                  </span>
+                </a>
               </div>
+
+              <p class="support-note">
+                <span class="support-note__heart m3-icon" aria-hidden="true">favorite</span>
+                <span>Спасибо, что читаете. Поддержка идёт на домен, мангу и кофе.</span>
+              </p>
             </div>
           </div>
         </div>

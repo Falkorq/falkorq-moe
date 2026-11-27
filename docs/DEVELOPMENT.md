@@ -116,8 +116,10 @@ npm test
 | `initReveal` | above-fold → `is-visible is-instant`; ниже — observer |
 | `initTabs` | ARIA tabs, Arrow/Home/End, spring indicator, ResizeObserver |
 | `initQuotes` | cross-fade раз в 9 s, пауза на focus/hover/hidden/reduced |
+| `initWallets` | компактный выбор сети TON/USDT; адрес, тег и `data-copy` меняются без перезагрузки |
 | `initStatsFm` | recent track, cache, 5 min poll, fallback |
-| `initGithub` | user + repos, stars, languages, cache, 1 h poll, fallback |
+| `initGithub` | сначала `data/github.json`, затем публичный API с байтами языков; cache, 1 h poll, fallback |
+| `fetch-github-languages.mjs` | GraphQL с `GH_LANGUAGES_TOKEN` (все репо) или публичный REST-агрегат |
 | `initCopyables` | clipboard + fallback, icon cross-fade, snackbar |
 | `initRipple` | pointerdown, currentColor, удаление по animationend |
 | `initVisibility` | пауза CSS-анимаций, часов, опросов |
@@ -147,6 +149,42 @@ npm test
 - `contain-intrinsic-size: auto 900px` не даёт скачка высоты;
 - в print секции и reveal принудительно видимы.
 
+## GitHub-языки
+
+`data/github.json` — единственный источник агрегата языков. Его обновляет
+`.github/workflows/github-languages.yml` через
+`scripts/fetch-github-languages.mjs`.
+
+- Без `GH_LANGUAGES_TOKEN` скрипт собирает публичные репозитории через REST
+  и ставит `scope: "public"`. Карточка подписывает это как «публичные
+  репозитории».
+- С `GH_LANGUAGES_TOKEN` скрипт идёт в GraphQL `viewer`, суммирует байты
+  языков по всем репозиториям, включая приватные, и ставит `scope: "all"`.
+- В JSON нет имён репозиториев, путей, кода или приватных файлов: только
+  `name`, `color`, `bytes`, `percent` и публичные `repos`/`followers`/`stars`.
+- Workflow требует secret `GH_LANGUAGES_TOKEN`; без него job падает, а не
+  перезаписывает полный агрегат публичным.
+- Токен: fine-grained `Metadata: Read-only` + `Contents: Read-only` на все
+  репозитории или classic `repo` read. Хранить только в GitHub Secrets.
+- Локально: `npm run data:github` (без токена — public, с токеном — all).
+- В рантайме `js/main.js` сначала делает `fetch('data/github.json')`; при
+  ошибке или отсутствии файла переходит на публичный API и сам считает
+  байты через `languages_url` (до 30 репозиториев, батчами по 6).
+- Языковая полоса и легенда строятся динамически: до 6 языков + «Другие».
+  Цвета берутся из GitHub/Linguist-приближения; текст и контраст остаются
+  на M3-ролях.
+
+## Поддержка
+
+Секция поддержки — один компактный блок:
+
+- chips `TON / USDT TON / TRC20 / ETH / BNB / SOL`;
+- одна карточка выбранного адреса, полный адрес, копирование;
+- `aria-pressed` на chips, `aria-live` статус выбора, `data-copy`
+  обновляется в `initWallets`;
+- два инвойса в сетке 2×1 (на узких экранах — 1 колонка);
+- TON остаётся выбранным по умолчанию и помечен «Предпочтительно».
+
 ## Доступность
 
 - `lang="ru"`, один h1, h2 секций, h3 карточек.
@@ -169,11 +207,11 @@ npm test
 
 | Параметр | Цель | Сейчас |
 | --- | --- | --- |
-| Lighthouse performance | 90+ | 100 |
-| LCP | < 2.5 s | 1.0 s |
-| TBT | < 200 ms | 70 ms |
+| Lighthouse performance | 90+ | 98–100 |
+| LCP | < 2.5 s | 0.8–1.0 s |
+| TBT | < 200 ms | 70–160 ms |
 | CLS | < 0.1 | 0 |
-| Transfer | — | ~327 KiB |
+| Transfer | — | ~257–327 KiB |
 | Icon font | < 250 KB | 59.7 KB |
 | CSS | — | 1 файл, ~99 KB source / ~13.5 KB br |
 | JS | — | 1 файл, ~38.5 KB source |

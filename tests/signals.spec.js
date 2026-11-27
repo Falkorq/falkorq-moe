@@ -20,16 +20,33 @@ test('stats.fm renders the current track and Spotify destination', async ({ page
   await expect(page.locator('.now-card')).toHaveClass(/has-track/);
 });
 
-test('GitHub renders repositories, followers, stars and languages', async ({ page }) => {
+test('GitHub renders repositories, followers, stars and the aggregate languages', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#gh-repos')).toHaveText('12', { timeout: 5000 });
   await expect(page.locator('#gh-followers')).toHaveText('34');
   await expect(page.locator('#gh-stars')).toHaveText('17');
+  await expect(page.locator('#gh-scope')).toContainText('все мои репозитории');
+  await expect(page.locator('#lang-legend')).toContainText('TypeScript 70%');
+  await expect(page.locator('#lang-legend')).toContainText('CSS 10%');
+  await expect(page.locator('#lang-legend')).toContainText('JavaScript 8%');
+  await expect(page.locator('#lang-legend')).toContainText('Python 6%');
+  await expect(page.locator('#lang-legend')).toContainText('Shell 4%');
+  await expect(page.locator('#lang-legend')).toContainText('PowerShell 2%');
+  const segments = await page.locator('#language-bar .language-bar__seg').count();
+  expect(segments).toBe(6);
+  const widths = await page.evaluate(() => [...document.querySelectorAll('#language-bar .language-bar__seg')].map((node) => node.style.width));
+  expect(widths.every((width) => parseFloat(width) > 0)).toBe(true);
+});
+
+test('public GitHub fallback uses language bytes and labels its scope', async ({ page }) => {
+  await page.unroute('**/data/github.json');
+  await page.route('**/data/github.json', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('#gh-scope')).toContainText('публичные репозитории');
   await expect(page.locator('#lang-legend')).toContainText('JavaScript');
   await expect(page.locator('#lang-legend')).toContainText('Python');
   await expect(page.locator('#lang-legend')).toContainText('CSS');
-  const widths = await page.evaluate(() => ['one', 'two', 'three'].map((key) => document.querySelector(`#lang-${key}`).style.width));
-  expect(widths.every((width) => parseFloat(width) > 0)).toBe(true);
+  await expect(page.locator('#gh-repos')).toHaveText('12');
 });
 
 test('stats.fm failure falls back to a readable empty state', async ({ page }) => {
@@ -43,10 +60,13 @@ test('stats.fm failure falls back to a readable empty state', async ({ page }) =
 });
 
 test('GitHub failure falls back without breaking the card', async ({ page }) => {
+  await page.unroute('**/data/github.json');
+  await page.route('**/data/github.json', (route) => route.abort());
   await page.unroute('**/api.github.com/**');
   await page.route('**/api.github.com/**', (route) => route.abort());
   await page.goto('/');
   await expect(page.locator('#gh-repos')).toHaveText('—', { timeout: 5000 });
+  await expect(page.locator('#gh-scope')).toHaveText('нет данных');
   await expect(page.locator('#lang-legend')).toContainText('GitHub временно недоступен');
 });
 

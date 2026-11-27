@@ -4,7 +4,7 @@
   const MOSCOW_TIME_ZONE = 'Europe/Moscow';
   const THEME_KEY = 'falkorq-theme';
   const RECENT_TRACK_CACHE_KEY = 'falkorq-recent-track-v2';
-  const GITHUB_CACHE_KEY = 'falkorq-github-v2';
+  const GITHUB_CACHE_KEY = 'falkorq-github-v3';
   const STATS_FM_PROFILE = 'https://stats.fm/user/falkorq';
   const STATS_FM_RECENT_URL = 'https://api.stats.fm/api/v1/users/falkorq/streams/recent';
   const GITHUB_USER_URL = 'https://api.github.com/users/Falkorq';
@@ -15,6 +15,35 @@
   const SECONDARY_SECTIONS = new Set(['yuna', 'setup', 'networks', 'support']);
   const PRIMARY_SECTIONS = new Set(['home', 'about', 'work', 'signals']);
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const LANGUAGE_COLORS = {
+    TypeScript: '#3178c6',
+    JavaScript: '#f1e05a',
+    CSS: '#563d7c',
+    HTML: '#e34c26',
+    Python: '#3572a5',
+    Shell: '#89e051',
+    PowerShell: '#012456',
+    Dockerfile: '#384d54',
+    Rust: '#dea584',
+    'C++': '#f34b7d',
+    C: '#555555',
+    Java: '#b07219',
+    'C#': '#178600',
+    Vue: '#41b883',
+    Svelte: '#ff3e00',
+    Go: '#00add8',
+    Ruby: '#701516',
+    PHP: '#4f5d95',
+    Lua: '#000080',
+    Kotlin: '#a97bff',
+    Swift: '#f05138',
+    SCSS: '#c6538c',
+    Less: '#1d365d',
+    Astro: '#ff5a03',
+    MDX: '#fcb32c',
+    Nix: '#7e7eff'
+  };
 
   const QUOTES = [
     {
@@ -825,34 +854,66 @@
   /* GitHub ----------------------------------------------------------------- */
   let githubTimer = 0;
 
-  function languageData(repos) {
-    const counts = new Map();
-    repos
-      .filter((repo) => !repo.fork && repo.language)
-      .forEach((repo) => counts.set(repo.language, (counts.get(repo.language) || 0) + 1));
-    const total = [...counts.values()].reduce((sum, value) => sum + value, 0) || 1;
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(([name, count]) => ({ name, percent: Math.round((count / total) * 100) }));
+  function addLanguageBytes(map, name, color, bytes) {
+    if (!name || !Number.isFinite(bytes) || bytes <= 0) return;
+    const current = map.get(name) || { name, color: color || '#8b949e', bytes: 0 };
+    current.bytes += bytes;
+    map.set(name, current);
+  }
+
+  function summarizeLanguages(map) {
+    const all = [...map.values()].sort((a, b) => b.bytes - a.bytes);
+    const total = all.reduce((sum, language) => sum + language.bytes, 0);
+    if (!total) return [];
+    const entries = all.slice(0, 6).map((language) => ({
+      name: language.name,
+      color: language.color,
+      bytes: language.bytes,
+      percent: Math.round((language.bytes / total) * 1000) / 10
+    }));
+    const restBytes = all.slice(6).reduce((sum, language) => sum + language.bytes, 0);
+    if (restBytes > 0) {
+      entries.push({
+        name: 'Другие',
+        color: '#8b949e',
+        bytes: restBytes,
+        percent: Math.round((restBytes / total) * 1000) / 10
+      });
+    }
+    const rounded = entries.reduce((sum, language) => sum + language.percent, 0);
+    const delta = Math.round((100 - rounded) * 10) / 10;
+    if (delta !== 0) entries[entries.length - 1].percent = Math.round((entries[entries.length - 1].percent + delta) * 10) / 10;
+    return entries;
+  }
+
+  function scopeLabel(data) {
+    const scope = data?.scope === 'all' ? 'все мои репозитории' : 'публичные репозитории';
+    const timestamp = data?.generatedAt || data?.fetchedAt;
+    if (!timestamp) return scope;
+    const date = new Date(timestamp);
+    if (Number.isNaN(date.getTime())) return scope;
+    return `${scope} · ${new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(date)}`;
   }
 
   function renderGithub(data, cached = false) {
     const repos = $('#gh-repos');
     const followers = $('#gh-followers');
     const stars = $('#gh-stars');
-    if (!repos || !followers || !stars) return;
+    const bar = $('#language-bar');
+    const legend = $('#lang-legend');
+    const scope = $('#gh-scope');
+    if (!repos || !followers || !stars || !bar || !legend) return;
 
     if (!data) {
       repos.textContent = '—';
       followers.textContent = '—';
       stars.textContent = '—';
-      ['one', 'two', 'three'].forEach((key) => {
-        const seg = $(`#lang-${key}`);
-        if (seg) seg.style.width = '0%';
-      });
-      const legend = $('#lang-legend');
-      if (legend) legend.innerHTML = '<li>GitHub временно недоступен</li>';
+      bar.textContent = '';
+      legend.textContent = '';
+      const unavailable = document.createElement('li');
+      unavailable.textContent = 'GitHub временно недоступен';
+      legend.append(unavailable);
+      if (scope) scope.textContent = 'нет данных';
       return;
     }
 
@@ -860,43 +921,102 @@
     followers.textContent = formatNumber(data.followers);
     stars.textContent = formatNumber(data.stars);
 
-    const languages = data.languages?.length ? data.languages : [{ name: 'Нет данных', percent: 100 }];
-    const legend = $('#lang-legend');
-    if (legend) {
-      legend.innerHTML = '';
-      languages.forEach((language, index) => {
-        const seg = $(`#lang-${['one', 'two', 'three'][index]}`);
-        if (seg) seg.style.width = `${language.percent}%`;
-        const li = document.createElement('li');
-        const dot = document.createElement('span');
-        dot.className = `language-dot language-dot--${['one', 'two', 'three'][index]}`;
-        const label = document.createElement('span');
-        label.textContent = `${language.name} ${language.percent}%`;
-        li.append(dot, label);
-        legend.append(li);
+    const languages = data.languages?.length
+      ? data.languages
+      : [{ name: 'Нет данных', color: '#8b949e', percent: 100 }];
+
+    bar.textContent = '';
+    legend.textContent = '';
+    for (const language of languages) {
+      const segment = document.createElement('span');
+      segment.className = 'language-bar__seg';
+      segment.style.width = `${Number(language.percent) || 0}%`;
+      segment.style.backgroundColor = language.color || '#8b949e';
+      bar.append(segment);
+
+      const item = document.createElement('li');
+      const dot = document.createElement('span');
+      dot.className = 'language-dot';
+      dot.style.backgroundColor = language.color || '#8b949e';
+      const label = document.createElement('span');
+      label.textContent = `${language.name} ${language.percent}%`;
+      item.append(dot, label);
+      legend.append(item);
+    }
+
+    if (scope) scope.textContent = `${scopeLabel(data)}${cached ? ' · из кэша' : ''}`;
+    const card = $('.github-card');
+    if (card) card.dataset.source = cached ? 'cache' : (data.scope === 'all' ? 'all' : 'public');
+  }
+
+  async function loadGithubAggregate() {
+    try {
+      const response = await fetch('data/github.json', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(6000)
+      });
+      if (!response.ok) return null;
+      const data = await response.json();
+      if (!data || !Array.isArray(data.languages) || !data.languages.length) return null;
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  async function fetchGithubPublic() {
+    const [userResponse, reposResponse] = await Promise.all([
+      fetch(GITHUB_USER_URL, { cache: 'no-store', signal: AbortSignal.timeout(8000) }),
+      fetch(GITHUB_REPOS_URL, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    ]);
+    if (!userResponse.ok || !reposResponse.ok) throw new Error('github unavailable');
+    const [user, repos] = await Promise.all([userResponse.json(), reposResponse.json()]);
+    if (!Array.isArray(repos)) throw new Error('github repos');
+
+    const map = new Map();
+    const owned = repos.filter((repo) => !repo.fork && repo.languages_url).slice(0, 30);
+    for (let index = 0; index < owned.length; index += 6) {
+      const batch = owned.slice(index, index + 6);
+      const results = await Promise.allSettled(batch.map(async (repo) => {
+        const response = await fetch(repo.languages_url, {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000)
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      }));
+      results.forEach((result, offset) => {
+        const repo = batch[offset];
+        if (result.status === 'fulfilled') {
+          for (const [name, bytes] of Object.entries(result.value)) {
+            addLanguageBytes(map, name, LANGUAGE_COLORS[name] || '#8b949e', Number(bytes));
+          }
+        } else if (repo.language) {
+          addLanguageBytes(map, repo.language, LANGUAGE_COLORS[repo.language] || '#8b949e', 1);
+        }
       });
     }
 
-    const card = $('.github-card');
-    if (card) card.dataset.source = cached ? 'cache' : 'network';
+    return {
+      scope: 'public',
+      repos: Number(user.public_repos) || 0,
+      followers: Number(user.followers) || 0,
+      stars: repos.reduce((sum, repo) => sum + (Number(repo.stargazers_count) || 0), 0),
+      languages: summarizeLanguages(map),
+      generatedAt: new Date().toISOString()
+    };
   }
 
   async function fetchGithub() {
     try {
-      const [userResponse, reposResponse] = await Promise.all([
-        fetch(GITHUB_USER_URL, { cache: 'no-store', signal: AbortSignal.timeout(8000) }),
-        fetch(GITHUB_REPOS_URL, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
-      ]);
-      if (!userResponse.ok || !reposResponse.ok) throw new Error('github unavailable');
-      const [user, repos] = await Promise.all([userResponse.json(), reposResponse.json()]);
-      if (!Array.isArray(repos)) throw new Error('github repos');
-      const data = {
-        repos: Number(user.public_repos) || 0,
-        followers: Number(user.followers) || 0,
-        stars: repos.reduce((sum, repo) => sum + (Number(repo.stargazers_count) || 0), 0),
-        languages: languageData(repos),
-        fetchedAt: new Date().toISOString()
-      };
+      const aggregate = await loadGithubAggregate();
+      if (aggregate) {
+        renderGithub(aggregate, false);
+        store(GITHUB_CACHE_KEY, aggregate);
+        return;
+      }
+
+      const data = await fetchGithubPublic();
       renderGithub(data, false);
       store(GITHUB_CACHE_KEY, data);
     } catch {
@@ -978,6 +1098,49 @@
       );
       observer.observe(card);
     }
+  }
+
+  /* Compact wallet picker --------------------------------------------------- */
+  function initWallets() {
+    const picker = $('.wallet-picker');
+    const address = $('#wallet-address');
+    const category = $('#wallet-category');
+    const tag = $('#wallet-tag');
+    const copy = $('#wallet-copy');
+    const status = $('#wallet-status');
+    if (!picker || !address || !category || !tag || !copy) return;
+
+    const buttons = $$('.wallet-picker__item', picker);
+
+    const select = (button) => {
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+
+      const { address: value, category: nextCategory, tag: nextTag, name } = button.dataset;
+      if (!value || !name) return;
+
+      address.textContent = value;
+      category.textContent = nextCategory || 'USDT';
+      tag.textContent = nextTag || '';
+      copy.dataset.copy = value;
+      copy.setAttribute('aria-label', `Скопировать адрес ${name}`);
+
+      const copyIcon = copy.querySelector('[data-copy-icon]');
+      if (copyIcon) {
+        window.clearTimeout(copyIcon._restoreTimer);
+        copyIcon.textContent = 'content_copy';
+        copyIcon.style.color = '';
+      }
+
+      if (status) status.textContent = `Выбран кошелёк ${name}`;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => select(button));
+    });
   }
 
   /* Snackbar and copy ------------------------------------------------------- */
@@ -1143,6 +1306,7 @@
     initTabs();
     initQuotes();
     initSnackbar();
+    initWallets();
     initCopyables();
     initRipple();
     initVisibility();

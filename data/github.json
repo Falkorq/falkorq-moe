@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-11-27T22:29:49.206Z",
+  "login": "Falkorq",
+  "scope": "public",
+  "repos": 3,
+  "followers": 1,
+  "stars": 0,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "bytes": 78959,
+      "percent": 48.6
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "bytes": 54252,
+      "percent": 33.4
+    },
+    {
+      "name": "CSS",
+      "color": "#563d7c",
+      "bytes": 25410,
+      "percent": 15.7
+    },
+    {
+      "name": "Python",
+      "color": "#3572a5",
+      "bytes": 3697,
+      "percent": 2.3
+    }
+  ],
+  "languageFailures": 0
+}

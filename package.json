@@ -11,6 +11,7 @@
     "build:css": "node scripts/build-css.mjs",
     "screenshot": "node scripts/screenshot.mjs",
     "screenshot:og": "node scripts/screenshot-og.mjs",
+    "data:github": "node scripts/fetch-github-languages.mjs",
     "test": "playwright test",
     "test:mobile": "playwright test --project=mobile",
     "test:desktop": "playwright test --project=desktop",
