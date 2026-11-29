@@ -4,7 +4,7 @@
   const MOSCOW_TIME_ZONE = 'Europe/Moscow';
   const THEME_KEY = 'falkorq-theme';
   const RECENT_TRACK_CACHE_KEY = 'falkorq-recent-track-v2';
-  const GITHUB_CACHE_KEY = 'falkorq-github-v3';
+  const GITHUB_CACHE_KEY = 'falkorq-github-v4';
   const STATS_FM_PROFILE = 'https://stats.fm/user/falkorq';
   const STATS_FM_RECENT_URL = 'https://api.stats.fm/api/v1/users/falkorq/streams/recent';
   const GITHUB_USER_URL = 'https://api.github.com/users/Falkorq';
