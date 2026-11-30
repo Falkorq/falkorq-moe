@@ -76,7 +76,9 @@ test('desktop More menu opens and closes with the keyboard', async ({ page }) =>
 test('scrollspy marks secondary sections and the More button', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.locator('#setup').scrollIntoViewIfNeeded();
+  await page.locator('#setup').evaluate((element) => {
+    element.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
   await expect(page.locator('#more-button')).toHaveClass(/is-active/, { timeout: 4000 });
   await page.locator('#more-button').click();
   await expect(page.locator('.more-sheet__item[href="#setup"]')).toHaveAttribute('aria-current', 'location');

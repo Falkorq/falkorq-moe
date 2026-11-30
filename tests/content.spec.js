@@ -30,8 +30,10 @@ test('Yuna keeps the photo, day counter and note', async ({ page }) => {
   await page.goto('/');
   await page.locator('#yuna').scrollIntoViewIfNeeded();
   await expect(page.locator('.yuna-counter__value')).toHaveText(/^\d[\d\s]*$/);
-  const days = Number((await page.locator('.yuna-counter__value').textContent()).replace(/\s/g, ''));
-  expect(days).toBeGreaterThan(500);
+  await expect.poll(async () => {
+    const text = await page.locator('.yuna-counter__value').textContent();
+    return Number(text.replace(/\s/g, ''));
+  }).toBeGreaterThan(500);
   await expect(page.locator('#yuna-label')).toHaveText(/д(ень|ня|ней) вместе/);
   await expect(page.locator('.yuna-note')).toHaveText('Поддерживаем друг друга и придумываем новое.');
   await expect(page.locator('.yuna-sign')).toHaveText('Yui & Yuna');

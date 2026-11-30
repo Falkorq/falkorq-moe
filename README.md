@@ -43,6 +43,17 @@ runtime-зависимостей.
 - **Тема.** Светлая по умолчанию, тёмная сохраняется в `localStorage`.
   Переключение через View Transition circular reveal с fallback.
 
+## Мобильная динамика
+
+На телефоне нижняя панель уезжает при скролле вниз и возвращается при
+скролле вверх; работы листаются свайпом с прогрессом; вкладки сетапа и
+цитата листаются свайпом; адрес кошелька копируется долгим нажатием;
+hero дышит и реагирует на тап по «meow.»; Yuna и цифры считаются при
+входе в кадр; короткие haptics отмечают навигацию, вкладки, выбор сети и
+копирование. Всё движение — `transform`/`opacity`, без библиотек, с
+отключением при `prefers-reduced-motion`. Подробности:
+[docs/MOBILE-DYNAMICS-2026-11-30.md](docs/MOBILE-DYNAMICS-2026-11-30.md).
+
 ## Файлы
 
 | Путь | Назначение |
@@ -54,7 +65,8 @@ runtime-зависимостей.
 | `css/components.css` | App bar, nav bar, rail, меню, sheet, кнопки, чипы, tabs, snackbar, футер |
 | `css/sections.css` | Hero, About, Yuna, Work, Signals, Setup, Networks, Support |
 | `css/site.css` | Единый stylesheet для продакшена, собранный из пяти файлов выше |
-| `js/main.js` | Тема, навигация, меню, sheet, scrollspy, reveal, tabs, часы, Yuna, stats.fm, GitHub, цитаты, копирование, ripple |
+| `js/main.js` | Тема, навигация, меню, sheet, scrollspy, reveal, свайп-карусели работ, свайпы вкладок/цитаты, long-press копирование, счётчики, haptics, авто-скрытие нижней панели, boop аватара, tabs, часы, Yuna, stats.fm, GitHub, цитаты, копирование, ripple |
+| `site.webmanifest` | Имя, иконки, standalone-режим и цвета для «на домашний экран» |
 | `assets/` | WebP/JPG-иллюстрации, аватары, OG-обложка и шрифты |
 | `data/github.json` | Агрегат языков GitHub: только суммы байтов, проценты и цвета |
 | `scripts/` | Генератор токенов, сборка CSS, GitHub-агрегат, OG-карточка, серверы, скриншоты |
@@ -159,7 +171,8 @@ npm run data:github
 - preload LCP-текста/шрифтов и портрета;
 - eager-portrait только в первом экране, остальные изображения lazy;
 - `content-visibility: auto` для длинных секций ниже первого экрана;
-- на телефоне нет бесконечных анимаций; амбиент-движение только на desktop;
+- амбиент-движение на телефоне только transform/opacity, медленнее и
+  отключается при `prefers-reduced-motion`;
 - hero и about появляются сразу, scroll-reveal остаётся ниже;
 - никаких внешних шрифтов, CSS-фреймворков и runtime-библиотек.
 
@@ -174,14 +187,16 @@ npm run data:github
 
 ## Деплой
 
-Обнови `?v=20261127-1` у `css/site.css` и `js/main.js` в `index.html` при
+Обнови `?v=20261130-2` у `css/site.css` и `js/main.js` в `index.html` при
 выкатке, чтобы сбросить кэш. CSS собирается командой `npm run build:css`.
 
 ## Документация
 
 - [Дизайн Material 3 Expressive](docs/EXPRESSIVE-2026-11-27.md)
+- [Мобильная динамика](docs/MOBILE-DYNAMICS-2026-11-30.md)
 - [Разработка](docs/DEVELOPMENT.md)
-- [Проверка](docs/VERIFICATION.md)
+- [Проверка: мобильная динамика](docs/VERIFICATION-2026-11-30.md)
+- [Предыдущая проверка](docs/VERIFICATION.md)
 
 ---
 

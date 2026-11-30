@@ -1,0 +1,25 @@
+{
+  "name": "Yui Titov / Falkorq",
+  "short_name": "falkorq",
+  "description": "Telegram-сообщества, перевод манги, код и личные проекты.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9f9ff",
+  "theme_color": "#f9f9ff",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

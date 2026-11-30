@@ -90,15 +90,21 @@ npm test
 Правила проекта:
 
 - интерактивные состояния — transition, не keyframes;
-- бесконечные анимации (аватар, декор) только на `min-width: 840px` и
-  только при `prefers-reduced-motion: no-preference`;
-- на телефоне нет постоянного repaint-а;
+- бесконечные анимации (аватар, декор, сердце Yuna) — только
+  `transform`/`opacity`, только при `prefers-reduced-motion: no-preference`;
+  на телефоне медленнее, чем на desktop;
+- на телефоне нет постоянного paint/layout-а: анимируются только
+  composited-свойства;
 - hero и about не скрываются на входе: LCP-текст и портрет появляются
   сразу;
-- `data-reveal` ниже первого экрана — единственная scroll-анимация;
+- `data-reveal` ниже первого экрана, scroll-driven `view()` для фигур
+  заголовков и `scroll()` для декора hero — допустимые scroll-анимации;
 - reduced motion: spatial → 0 ms, effects — короткий cross-fade,
-  бесконечные анимации выключены, ripple скрыт, sheet закрывается сразу;
-- FLIP/scroll-jacking/parallax не используются.
+  бесконечные и scroll-driven анимации выключены, ripple скрыт, sheet
+  закрывается сразу;
+- haptics — только `pointer: coarse`, короткий `navigator.vibrate`, не
+  единственный отклик и выключен при reduced motion;
+- FLIP/scroll-jacking/классический parallax не используются.
 
 ## JavaScript
 
@@ -113,10 +119,15 @@ npm test
 | `initMoreSheet` | native dialog, scrim, Escape, drag-to-dismiss, scroll lock |
 | `initNavigation` | hash, smooth scroll, focus heading, skip link |
 | scrollspy | IntersectionObserver; secondary → `is-active` на «Ещё» |
+| `initMobileNavAutoHide` | скролл вниз → панель уезжает; вверх/фокус/низ/якорь → возвращается; `inert` |
 | `initReveal` | above-fold → `is-visible is-instant`; ниже — observer |
-| `initTabs` | ARIA tabs, Arrow/Home/End, spring indicator, ResizeObserver |
-| `initQuotes` | cross-fade раз в 9 s, пауза на focus/hover/hidden/reduced |
-| `initWallets` | компактный выбор сети TON/USDT; адрес, тег и `data-copy` меняются без перезагрузки |
+| `initStatCounters` | count-up 5 / 30K+ / 3 при входе полосы в кадр |
+| `initWorkCarousels` | прогресс свайп-лент работ на телефоне |
+| `initTabs` | ARIA tabs, Arrow/Home/End, spring indicator, свайп панелей |
+| `initAvatarBoop` | тап по аватару/«meow.»: squish, сердечки, фразы, haptic, live-region |
+| `initHaptics` | короткий отклик на нижнюю панель, вкладки и выбор сети |
+| `initQuotes` | cross-fade раз в 9 s, свайп влево/вправо, пауза на focus/hover/hidden/reduced |
+| `initWallets` | компактный выбор сети TON/USDT; long-press адреса копирует; адрес, тег и `data-copy` меняются без перезагрузки |
 | `initStatsFm` | recent track, cache, 5 min poll, fallback |
 | `initGithub` | сначала `data/github.json`, затем публичный API с байтами языков; cache, 1 h poll, fallback |
 | `fetch-github-languages.mjs` | GraphQL с `GH_LANGUAGES_TOKEN` (все репо) или публичный REST-агрегат |
@@ -124,7 +135,7 @@ npm test
 | `initRipple` | pointerdown, currentColor, удаление по animationend |
 | `initVisibility` | пауза CSS-анимаций, часов, опросов |
 | clock | `Intl.DateTimeFormat` Europe/Moscow, 1 s, stop when hidden |
-| Yuna | дни с 1 июня 2025, плюрализация, обновление при visibility |
+| Yuna | дни с 1 июня 2025, count-up при входе в кадр, плюрализация, обновление при visibility |
 
 Статы и GitHub запускаются после `load` + 800 ms, чтобы не конкурировать
 с LCP. Оба имеют timeout, кэш в `localStorage` и текстовый fallback.
@@ -133,7 +144,7 @@ npm test
 
 | Диапазон | Поведение |
 | --- | --- |
-| `< 600 px` | Одна колонка, floating bottom nav, hero 2×2 quick links, about: bio → портрет |
+| `< 600 px` | Одна колонка, floating bottom nav, hero 2×2 quick links, работы — свайп-ленты, about: bio → портрет |
 | `600–839 px` | Две колонки, bottom nav, hero 200 px avatar |
 | `≥ 840 px` | Floating rail, hero 280–320 px avatar, about 4/8, work 7/5 + sticky art, signals 12-col bento |
 | `≥ 1200 px` | Контейнер 1200 px, hero 320 px avatar |
@@ -222,7 +233,7 @@ npm test
 - preload: avatar-320, portrait imagesrcset, Roboto Flex cyrillic+latin,
   Material Symbols;
 - hero/about видны сразу, ниже — reveal;
-- бесконечные анимации только desktop;
+- амбиент-движение — только transform/opacity, на телефоне медленнее;
 - изображения: WebP с JPG fallback, `width`/`height`, lazy ниже первого
   экрана, eager только LCP-портрет;
 - API после `load`, не блокируют LCP;
@@ -307,8 +318,8 @@ lazy, CSS/JS cachebuster, SEO, OG, favicon, WebKit/Firefox.
   добавляй его к hero и about.
 - Скрытие LCP-текста opacity/animation увеличивает LCP на секунды —
   первый экран появляется сразу.
-- Бесконечные transform/clip-path анимации на телефоне поднимают TBT;
-  они desktop-only.
+- Бесконечные clip-path/filter-анимации на телефоне поднимают TBT;
+  transform/opacity — нет, но всё новое проверяй в Performance panel.
 - `100dvh` для hero не используется: высота и так зависит от контента.
 - Меню/sheet возвращают фокус на кнопку, а не на body.
 - При добавлении иконки без пересборки subset браузер покажет имя

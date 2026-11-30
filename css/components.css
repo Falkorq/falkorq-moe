@@ -363,6 +363,17 @@
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-level3);
   border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 72%, transparent);
+  transition:
+    transform var(--md-sys-motion-spring-fast-spatial-duration)
+      var(--md-sys-motion-spring-fast-spatial-easing),
+    opacity var(--md-sys-motion-spring-fast-effects-duration)
+      var(--md-sys-motion-spring-fast-effects-easing);
+}
+
+.nav-bar.is-hidden {
+  transform: translateY(calc(100% + 24px + var(--safe-area-bottom)));
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav-bar__item {
@@ -820,7 +831,7 @@
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateX(var(--panel-shift, 0px)) translateY(8px);
   }
 }
 
@@ -1051,6 +1062,12 @@ html.theme-switching *::after {
   .tab-indicator {
     transition: none;
     animation: none;
+  }
+
+  .nav-bar.is-hidden {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .ripple {

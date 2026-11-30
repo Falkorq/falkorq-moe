@@ -53,6 +53,11 @@
     </script>
     <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=20261127-1">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261127-1">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="falkorq">
     <link
       rel="preload"
       as="image"
@@ -90,7 +95,7 @@
       crossorigin
     >
 
-    <link rel="stylesheet" href="css/site.css?v=20261127-1">
+    <link rel="stylesheet" href="css/site.css?v=20261130-2">
 
     <script>
       try {
@@ -307,7 +312,16 @@
                     </div>
                   </div>
                 </div>
-                <span class="sticker" aria-hidden="true">meow.</span>
+                <button
+                  class="sticker"
+                  type="button"
+                  data-avatar-tap
+                  aria-label="meow. Погладить Vanilla"
+                  title="Погладить Vanilla"
+                >
+                  meow.
+                </button>
+                <span class="visually-hidden" id="avatar-status" role="status" aria-live="polite"></span>
               </div>
 
               <div class="hero-copy">
@@ -501,15 +515,15 @@
 
           <ul class="stat-strip" aria-label="Цифры" data-reveal>
             <li class="stat">
-              <span class="stat__value">5</span>
+              <span class="stat__value" data-count="5">5</span>
               <span class="stat__label">лет в сообществах</span>
             </li>
             <li class="stat">
-              <span class="stat__value">30K+</span>
+              <span class="stat__value" data-count="30" data-suffix="K+">30K+</span>
               <span class="stat__label">суммарный охват</span>
             </li>
             <li class="stat">
-              <span class="stat__value">3</span>
+              <span class="stat__value" data-count="3">3</span>
               <span class="stat__label">команды перевода</span>
             </li>
             <li class="stat">
@@ -572,7 +586,7 @@
           <div class="work-groups">
             <section class="work-group" aria-labelledby="work-management">
               <p class="work-group__label" id="work-management">Управление</p>
-              <div class="work-grid">
+              <div class="work-grid" role="group" aria-labelledby="work-management" tabindex="0">
                 <article class="work-card work-card--primary" data-reveal>
                   <span class="work-card__icon">
                     <span class="m3-icon" aria-hidden="true">campaign</span>
@@ -595,11 +609,12 @@
                   <span class="chip work-card__role">Сеть</span>
                 </article>
               </div>
+              <div class="work-group__progress" aria-hidden="true"><span></span></div>
             </section>
 
             <section class="work-group" aria-labelledby="work-translation">
               <p class="work-group__label" id="work-translation">Перевод и типографика</p>
-              <div class="work-grid work-grid--three">
+              <div class="work-grid work-grid--three" role="group" aria-labelledby="work-translation" tabindex="0">
                 <article class="work-card work-card--tertiary" data-reveal>
                   <span class="work-card__icon">
                     <span class="m3-icon" aria-hidden="true">auto_stories</span>
@@ -633,6 +648,7 @@
                   <span class="chip work-card__role">Участник</span>
                 </article>
               </div>
+              <div class="work-group__progress" aria-hidden="true"><span></span></div>
             </section>
 
             <figure class="work-art" data-reveal>
@@ -1216,7 +1232,7 @@
                   <span class="wallet-panel__category" id="wallet-category">TON</span>
                   <span class="wallet-panel__tag" id="wallet-tag">Предпочтительно</span>
                 </div>
-                <p class="wallet-panel__address" id="wallet-address">yui-falkorq.ton</p>
+                <p class="wallet-panel__address" id="wallet-address" title="Долгое нажатие — скопировать">yui-falkorq.ton</p>
                 <button
                   class="wallet-panel__copy m3-interactive"
                   id="wallet-copy"
@@ -1359,6 +1375,6 @@
       <button class="snackbar__action" id="snackbar-action" type="button">Закрыть</button>
     </div>
 
-    <script src="js/main.js?v=20261127-1" defer></script>
+    <script src="js/main.js?v=20261130-2" defer></script>
   </body>
 </html>

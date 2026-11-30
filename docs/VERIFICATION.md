@@ -1,5 +1,8 @@
 # Проверка falkorq.moe: 28 ноября 2026
 
+> Актуальная проверка после мобильной динамики:
+> [VERIFICATION-2026-11-30.md](VERIFICATION-2026-11-30.md).
+
 Ветка `expressive-2026-11`, worktree
 `F:\projects\sites\falkorq.moe-expressive`. Оригинальный репозиторий не
 менялся до мержа.

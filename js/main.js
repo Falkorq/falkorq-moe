@@ -15,6 +15,7 @@
   const SECONDARY_SECTIONS = new Set(['yuna', 'setup', 'networks', 'support']);
   const PRIMARY_SECTIONS = new Set(['home', 'about', 'work', 'signals']);
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
 
   const LANGUAGE_COLORS = {
     TypeScript: '#3178c6',
@@ -64,6 +65,16 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reducedMotion = () => reduceMotionQuery.matches;
 
+  function haptic(duration = 8) {
+    if (reducedMotion() || !coarsePointerQuery.matches) return;
+    if (typeof navigator.vibrate !== 'function') return;
+    try {
+      navigator.vibrate(duration);
+    } catch {
+      /* vibration can be blocked by the browser */
+    }
+  }
+
   function store(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -83,6 +94,39 @@
 
   function formatNumber(value) {
     return new Intl.NumberFormat('ru-RU').format(value);
+  }
+
+  function animateNumber(node, target, duration = 900, format = formatNumber) {
+    if (!node) return;
+    if (reducedMotion()) {
+      node.textContent = format(target);
+      return;
+    }
+    const started = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      node.textContent = format(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function isInViewport(node, ratio = 0.92) {
+    if (!node) return false;
+    const rect = node.getBoundingClientRect();
+    return rect.top < window.innerHeight * ratio && rect.bottom > 0;
+  }
+
+  function relativeTime(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    const minutes = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+    if (minutes < 1) return 'только что';
+    if (minutes < 60) return `${minutes} мин назад`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} ч назад`;
+    return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(date);
   }
 
   function pluralDays(value) {
@@ -180,6 +224,66 @@
       { threshold: 0 }
     );
     observer.observe(sentinel);
+  }
+
+  /* Mobile bottom navigation ------------------------------------------------ */
+  function initMobileNavAutoHide() {
+    const nav = $('#nav-bar');
+    if (!nav) return;
+
+    const mobile = window.matchMedia('(max-width: 839px)');
+    let lastY = window.scrollY;
+    let userScrollUntil = 0;
+    let frame = 0;
+
+    const setHidden = (hidden) => {
+      if (nav.classList.contains('is-hidden') === hidden) return;
+      nav.classList.toggle('is-hidden', hidden);
+      if ('inert' in nav) nav.inert = hidden;
+    };
+
+    const show = () => setHidden(false);
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      const locked = performance.now() < navLockUntil;
+      const focused = nav.contains(document.activeElement);
+      const nearBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 160;
+      const userScrolling = performance.now() <= userScrollUntil;
+
+      if (!mobile.matches || reducedMotion() || locked || focused || y < 96 || nearBottom) {
+        show();
+      } else if (userScrolling && delta > 8) {
+        setHidden(true);
+      } else if (delta < -8) {
+        show();
+      }
+      lastY = y;
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const markTouch = () => {
+      userScrollUntil = performance.now() + 1200;
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('wheel', markTouch, { passive: true });
+    window.addEventListener('touchstart', markTouch, { passive: true });
+    window.addEventListener('touchmove', markTouch, { passive: true });
+    window.addEventListener('keydown', show, true);
+    nav.addEventListener('focusin', show);
+    mobile.addEventListener('change', () => {
+      show();
+      lastY = window.scrollY;
+    });
+    reduceMotionQuery.addEventListener?.('change', show);
+    window.addEventListener('pageshow', show);
+    show();
   }
 
   /* Menus ------------------------------------------------------------------ */
@@ -632,6 +736,78 @@
     });
   }
 
+  /* Stat counters ---------------------------------------------------------- */
+  function initStatCounters() {
+    const strip = $('.stat-strip');
+    if (!strip) return;
+    const values = $$('[data-count]', strip);
+    if (!values.length) return;
+    if (reducedMotion() || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        values.forEach((value, index) => {
+          const target = Number(value.dataset.count);
+          if (!Number.isFinite(target)) return;
+          const suffix = value.dataset.suffix || '';
+          window.setTimeout(() => {
+            animateNumber(value, target, 850, (number) => `${formatNumber(number)}${suffix}`);
+          }, index * 70);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(strip);
+  }
+
+  /* Haptics ---------------------------------------------------------------- */
+  function initHaptics() {
+    $('#nav-bar')?.addEventListener('click', (event) => {
+      if (event.target.closest('.nav-bar__item')) haptic(6);
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('.tab, .wallet-picker__item')) haptic(6);
+    });
+  }
+
+  /* Work carousels --------------------------------------------------------- */
+  function initWorkCarousels() {
+    $$('.work-grid').forEach((grid) => {
+      const progress = grid.parentElement?.querySelector('.work-group__progress span');
+      if (!progress) return;
+
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const max = grid.scrollWidth - grid.clientWidth;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, grid.scrollLeft / max)) : 1;
+        progress.style.transform = `scaleX(${ratio})`;
+      };
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+
+      grid.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(grid);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            update();
+            observer.disconnect();
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(grid);
+      }
+      if (document.fonts?.ready) document.fonts.ready.then(schedule).catch(() => {});
+      update();
+    });
+  }
+
   /* Tabs ------------------------------------------------------------------- */
   function initTabs() {
     const list = $('.tabs');
@@ -648,7 +824,13 @@
     };
 
     const activate = (tab, moveFocus = false) => {
+      const from = tabs.findIndex((item) => item.getAttribute('aria-selected') === 'true');
+      const to = tabs.indexOf(tab);
       const panelId = tab.getAttribute('aria-controls');
+      const nextPanel = document.getElementById(panelId);
+      if (nextPanel && from >= 0 && from !== to) {
+        nextPanel.style.setProperty('--panel-shift', `${to > from ? 12 : -12}px`);
+      }
       tabs.forEach((item) => {
         const selected = item === tab;
         item.setAttribute('aria-selected', String(selected));
@@ -667,6 +849,36 @@
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => activate(tab));
     });
+
+    const swipeArea = panels[0]?.parentElement;
+    if (swipeArea) {
+      let start = null;
+      const finishSwipe = (event) => {
+        if (!start) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        start = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        const active = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+        if (active < 0) return;
+        const next = active + (dx < 0 ? 1 : -1);
+        if (next < 0 || next >= tabs.length) return;
+        activate(tabs[next]);
+        haptic(6);
+      };
+
+      swipeArea.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse') return;
+        start = { x: event.clientX, y: event.clientY };
+      });
+      swipeArea.addEventListener('pointerup', finishSwipe);
+      swipeArea.addEventListener('pointercancel', () => {
+        start = null;
+      });
+      swipeArea.addEventListener('pointerleave', () => {
+        start = null;
+      });
+    }
 
     list.addEventListener('keydown', (event) => {
       const index = tabs.indexOf(document.activeElement);
@@ -691,6 +903,65 @@
     else window.addEventListener('resize', sync);
     if (document.fonts?.ready) document.fonts.ready.then(sync).catch(() => {});
     sync();
+  }
+
+  /* Avatar boop ------------------------------------------------------------ */
+  function initAvatarBoop() {
+    const wrap = $('.hero-avatar-wrap');
+    const sticker = $('[data-avatar-tap]');
+    const avatar = $('.hero-avatar');
+    const status = $('#avatar-status');
+    if (!wrap || !sticker || !avatar) return;
+
+    const phrases = ['meow.', 'nya~', 'mrrp.', 'purr.'];
+    let phraseIndex = 0;
+    let busy = false;
+    let statusTimer = 0;
+
+    const spawnHearts = () => {
+      if (reducedMotion()) return;
+      for (let index = 0; index < 5; index += 1) {
+        const heart = document.createElement('span');
+        heart.className = 'm3-icon boop-heart';
+        heart.setAttribute('aria-hidden', 'true');
+        heart.textContent = 'favorite';
+        heart.style.setProperty('--dx', `${(Math.random() * 46 - 23).toFixed(1)}px`);
+        heart.style.setProperty('--rot', `${(Math.random() * 30 - 15).toFixed(1)}deg`);
+        heart.style.animationDelay = `${index * 34}ms`;
+        wrap.append(heart);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      }
+    };
+
+    const boop = () => {
+      if (busy) return;
+      busy = true;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      sticker.textContent = phrases[phraseIndex];
+      sticker.setAttribute('aria-label', `${phrases[phraseIndex]} Погладить Vanilla`);
+      avatar.classList.add('is-booped');
+      sticker.classList.add('is-booped');
+      spawnHearts();
+
+      if (status) {
+        status.textContent = `Vanilla мурчит: ${phrases[phraseIndex]}`;
+        window.clearTimeout(statusTimer);
+        statusTimer = window.setTimeout(() => {
+          status.textContent = '';
+        }, 2200);
+      }
+
+      haptic(8);
+
+      window.setTimeout(() => {
+        avatar.classList.remove('is-booped');
+        sticker.classList.remove('is-booped');
+        busy = false;
+      }, reducedMotion() ? 0 : 480);
+    };
+
+    sticker.addEventListener('click', boop);
+    avatar.addEventListener('click', boop);
   }
 
   /* Clock and Yuna --------------------------------------------------------- */
@@ -733,14 +1004,46 @@
     window.clearInterval(clockTimer);
   }
 
+  let yunaDays = 0;
+  let yunaAnimated = false;
+  let yunaObserver = null;
+
   function renderYuna() {
     const value = $('#yuna-days');
     const label = $('#yuna-label');
     if (!value || !label) return;
     const start = Date.parse('2025-06-01T00:00:00+03:00');
     const days = Math.max(0, Math.floor((Date.now() - start) / 86400000));
-    value.textContent = formatNumber(days);
+    yunaDays = days;
     label.textContent = pluralDays(days);
+
+    if (yunaAnimated || reducedMotion() || !('IntersectionObserver' in window)) {
+      value.textContent = formatNumber(days);
+      yunaAnimated = true;
+      return;
+    }
+
+    value.textContent = formatNumber(0);
+    if (yunaObserver) return;
+
+    const card = $('.yuna-card');
+    if (!card) {
+      value.textContent = formatNumber(days);
+      yunaAnimated = true;
+      return;
+    }
+
+    yunaObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        yunaObserver?.disconnect();
+        yunaObserver = null;
+        yunaAnimated = true;
+        animateNumber(value, yunaDays, 1100);
+      },
+      { threshold: 0.2 }
+    );
+    yunaObserver.observe(card);
   }
 
   /* Stats.fm --------------------------------------------------------------- */
@@ -773,16 +1076,9 @@
 
     trackNode.textContent = track.title;
     artistNode.textContent = track.artist;
-    const stamp = track.fetchedAt ? new Date(track.fetchedAt) : null;
-    const time = stamp
-      ? new Intl.DateTimeFormat('ru-RU', {
-          timeZone: MOSCOW_TIME_ZONE,
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).format(stamp)
-      : '';
-    sourceNode.textContent = cached ? 'stats.fm · из кэша' : `stats.fm${time ? ` · ${time}` : ''}`;
+    sourceNode.textContent = cached
+      ? 'stats.fm · из кэша'
+      : `stats.fm${track.fetchedAt ? ` · ${relativeTime(track.fetchedAt)}` : ''}`;
     if (status) status.textContent = `${track.artist} · ${track.title}`;
     card?.classList.add('has-track');
 
@@ -917,9 +1213,14 @@
       return;
     }
 
-    repos.textContent = formatNumber(data.repos);
-    followers.textContent = formatNumber(data.followers);
-    stars.textContent = formatNumber(data.stars);
+    const animateStats = !reducedMotion() && isInViewport(repos);
+    const setStat = (node, value) => {
+      if (animateStats) animateNumber(node, value, 800);
+      else node.textContent = formatNumber(value);
+    };
+    setStat(repos, data.repos);
+    setStat(followers, data.followers);
+    setStat(stars, data.stars);
 
     const languages = data.languages?.length
       ? data.languages
@@ -927,12 +1228,14 @@
 
     bar.textContent = '';
     legend.textContent = '';
+    const segments = [];
     for (const language of languages) {
       const segment = document.createElement('span');
       segment.className = 'language-bar__seg';
       segment.style.width = `${Number(language.percent) || 0}%`;
       segment.style.backgroundColor = language.color || '#8b949e';
       bar.append(segment);
+      segments.push(segment);
 
       const item = document.createElement('li');
       const dot = document.createElement('span');
@@ -942,6 +1245,29 @@
       label.textContent = `${language.name} ${language.percent}%`;
       item.append(dot, label);
       legend.append(item);
+    }
+
+    const growBar = () => {
+      requestAnimationFrame(() => {
+        segments.forEach((segment, index) => {
+          segment.style.transitionDelay = `${index * 35}ms`;
+          segment.classList.add('is-grown');
+        });
+      });
+    };
+
+    if (isInViewport(bar) || !('IntersectionObserver' in window)) {
+      growBar();
+    } else {
+      const barObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          barObserver.disconnect();
+          growBar();
+        },
+        { threshold: 0.2 }
+      );
+      barObserver.observe(bar);
     }
 
     if (scope) scope.textContent = `${scopeLabel(data)}${cached ? ' · из кэша' : ''}`;
@@ -1089,6 +1415,29 @@
       if (event.pointerType === 'mouse') quotePaused = false;
     });
 
+    let swipeStart = null;
+    card.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      swipeStart = { x: event.clientX, y: event.clientY };
+    });
+    card.addEventListener('pointerup', (event) => {
+      if (!swipeStart) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      quoteIndex = (quoteIndex + (dx < 0 ? 1 : -1) + QUOTES.length) % QUOTES.length;
+      renderQuote(quoteIndex, true);
+      startQuoteTimer();
+      haptic(6);
+    });
+    card.addEventListener('pointercancel', () => {
+      swipeStart = null;
+    });
+    card.addEventListener('pointerleave', () => {
+      swipeStart = null;
+    });
+
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
         ([entry]) => {
@@ -1140,6 +1489,49 @@
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => select(button));
+    });
+
+    let pressTimer = 0;
+    let pressX = 0;
+    let pressY = 0;
+    let pressFired = false;
+
+    const clearPress = () => {
+      window.clearTimeout(pressTimer);
+      pressTimer = 0;
+    };
+
+    const copyAddress = async () => {
+      const value = address.textContent?.trim();
+      if (!value) return;
+      pressFired = true;
+      copyReturnFocus = null;
+      const ok = await copyText(value);
+      flashCopyIcon(copy, ok);
+      showSnackbar(ok ? 'Скопировано' : 'Не удалось скопировать');
+      if (ok) haptic(12);
+    };
+
+    address.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' || event.button !== 0) return;
+      clearPress();
+      pressFired = false;
+      pressX = event.clientX;
+      pressY = event.clientY;
+      pressTimer = window.setTimeout(copyAddress, 520);
+    });
+
+    address.addEventListener('pointermove', (event) => {
+      if (!pressTimer) return;
+      if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > 10) clearPress();
+    });
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => {
+      address.addEventListener(type, clearPress);
+    });
+
+    address.addEventListener('contextmenu', (event) => {
+      if (pressFired) event.preventDefault();
     });
   }
 
@@ -1240,6 +1632,7 @@
         if (!value) return;
         const ok = await copyText(value);
         flashCopyIcon(button, ok);
+        if (ok) haptic(12);
         showSnackbar(ok ? 'Скопировано' : 'Не удалось скопировать');
       });
     });
@@ -1302,12 +1695,17 @@
     initMoreMenu();
     initMoreSheet();
     initNavigation();
+    initMobileNavAutoHide();
     initReveal();
+    initStatCounters();
+    initWorkCarousels();
     initTabs();
+    initAvatarBoop();
     initQuotes();
     initSnackbar();
     initWallets();
     initCopyables();
+    initHaptics();
     initRipple();
     initVisibility();
     startClock();

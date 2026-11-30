@@ -170,6 +170,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1;
+  cursor: pointer;
   transform-origin: 50% 55%;
 }
 
@@ -210,18 +211,6 @@
 
 .hero-avatar-wrap:hover .hero-avatar__inner img {
   transform: scale(1.08) rotate(-1.5deg);
-}
-
-@keyframes avatar-float {
-  0% {
-    transform: rotate(-1.5deg) scale(1);
-  }
-  45% {
-    transform: rotate(1.5deg) scale(1.018);
-  }
-  100% {
-    transform: rotate(-0.5deg) scale(0.995);
-  }
 }
 
 .hero-copy {
@@ -327,9 +316,19 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transform: rotate(-7deg);
   transition: transform var(--md-sys-motion-spring-fast-spatial-duration)
     var(--md-sys-motion-spring-fast-spatial-easing);
+}
+
+/* The visual sticker is small; this keeps its touch target at 48 px. */
+.sticker::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
 
 .hero-avatar-wrap:hover .sticker {
@@ -421,11 +420,42 @@
   font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
-/* Slow ambience is desktop-only: low-end phones keep the same composition
-   with zero continuous repaint work. */
+/* Slow ambience is transform-only, so phones can keep it. Durations on
+   phones are longer and the amplitude stays small; desktop gets the faster
+   original loop and compositor hints. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-avatar {
+    animation: avatar-float 24s ease-in-out infinite alternate;
+  }
+
+  .hero-decor__shape--flower {
+    animation: shape-turn 92s linear infinite;
+  }
+
+  .hero-decor__shape--sunny {
+    animation: shape-turn-reverse 76s linear infinite;
+  }
+
+  .hero-decor__shape--clover {
+    animation: shape-turn 64s linear infinite;
+  }
+
+  .hero-avatar.is-booped {
+    animation: avatar-boop 460ms var(--md-sys-motion-spring-fast-spatial-easing);
+  }
+
+  .sticker.is-booped {
+    animation: sticker-pop 460ms var(--md-sys-motion-spring-fast-spatial-easing);
+  }
+
+  .yuna-heart {
+    animation: yuna-heartbeat 4.8s ease-in-out infinite;
+  }
+}
+
 @media (min-width: 840px) and (prefers-reduced-motion: no-preference) {
   .hero-avatar {
-    animation: avatar-float 18s ease-in-out infinite alternate;
+    animation-duration: 18s;
     will-change: transform;
   }
 
@@ -434,15 +464,140 @@
   }
 
   .hero-decor__shape--flower {
-    animation: shape-turn 64s linear infinite;
+    animation-duration: 64s;
   }
 
   .hero-decor__shape--sunny {
-    animation: shape-turn-reverse 48s linear infinite;
+    animation-duration: 48s;
   }
 
   .hero-decor__shape--clover {
-    animation: shape-turn 36s linear infinite;
+    animation-duration: 36s;
+  }
+}
+
+/* The decorative layer drifts a little as the hero leaves the screen.
+   It is scroll-linked, not a scroll listener, and only touches transform. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-decor {
+      animation: hero-decor-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 680px;
+    }
+  }
+}
+
+@keyframes hero-decor-drift {
+  to {
+    transform: translateY(-36px) rotate(3deg);
+  }
+}
+
+@keyframes avatar-float {
+  0% {
+    transform: rotate(-1.5deg) scale(1);
+  }
+  45% {
+    transform: rotate(1.5deg) scale(1.018);
+  }
+  100% {
+    transform: rotate(-0.5deg) scale(0.995);
+  }
+}
+
+@keyframes avatar-boop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  32% {
+    transform: scale(0.94) rotate(-3deg);
+  }
+  68% {
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sticker-pop {
+  0% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  35% {
+    scale: 1.16;
+    rotate: 3deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes yuna-heartbeat {
+  0%,
+  82%,
+  100% {
+    transform: scale(1);
+  }
+  86% {
+    transform: scale(1.09);
+  }
+  90% {
+    transform: scale(0.98);
+  }
+  94% {
+    transform: scale(1.04);
+  }
+}
+
+.boop-heart {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 3;
+  color: var(--md-sys-color-love);
+  font-size: 17px;
+  pointer-events: none;
+  opacity: 0;
+  animation: boop-heart 900ms ease-out forwards;
+}
+
+@keyframes boop-heart {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -58px) scale(1.1) rotate(var(--rot, 0deg));
+  }
+}
+
+/* Section marks settle into place as they enter the viewport. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-heading__mark {
+      animation: mark-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+
+@keyframes mark-settle {
+  from {
+    rotate: -16deg;
+    scale: 0.82;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
   }
 }
 
@@ -703,6 +858,8 @@
 }
 
 .yuna-counter__value {
+  display: inline-block;
+  min-width: 3ch;
   font-family: var(--md-ref-typeface-brand);
   font-size: clamp(3.5rem, 13vw, 6.5rem);
   font-weight: 700;
@@ -732,7 +889,12 @@
 /* Work -------------------------------------------------------------------- */
 .work-groups {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
+}
+
+.work-group {
+  min-width: 0;
 }
 
 .work-group__label {
@@ -745,6 +907,15 @@
 .work-grid {
   display: grid;
   gap: 10px;
+}
+
+.work-grid:focus-visible {
+  border-radius: 28px;
+  outline-offset: 4px;
+}
+
+.work-group__progress {
+  display: none;
 }
 
 .work-card {
@@ -846,6 +1017,53 @@
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface-variant);
   font: 500 0.6875rem/1rem var(--md-ref-typeface-plain);
+}
+
+/* Phones turn each work group into a swipeable, edge-to-edge snap row.
+   The next card peeks in, so the gesture is visible without a hint. */
+@media (max-width: 599px) {
+  .work-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(260px, 82%, 340px);
+    margin-inline: calc(var(--md-sys-layout-margin-compact) * -1);
+    padding-inline: var(--md-sys-layout-margin-compact);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: var(--md-sys-layout-margin-compact);
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .work-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-card {
+    min-height: 196px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .work-group__progress {
+    display: block;
+    height: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--md-sys-color-surface-container);
+  }
+
+  .work-group__progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--md-sys-color-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 120ms linear;
+  }
 }
 
 /* Signals ----------------------------------------------------------------- */
@@ -1168,9 +1386,15 @@
 
 .language-bar__seg {
   display: block;
-  height: 100%;
   width: 0;
-  transition: width 600ms var(--md-sys-motion-spring-slow-spatial-easing);
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--md-sys-motion-spring-slow-spatial-easing);
+}
+
+.language-bar__seg.is-grown {
+  transform: scaleX(1);
 }
 
 .language-bar__seg--one {
@@ -1234,6 +1458,7 @@
   overflow: hidden;
   border-radius: 28px;
   background: var(--md-sys-color-surface-container-high);
+  touch-action: pan-y;
 }
 
 .quote-card__art {
@@ -1303,6 +1528,7 @@
 
 .tab-panels {
   padding: 18px 8px 8px;
+  touch-action: pan-y;
 }
 
 .spec-hero {
@@ -1645,6 +1871,9 @@
   font-size: 0.9375rem;
   line-height: 1.4;
   letter-spacing: -0.02em;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .wallet-panel__copy {
