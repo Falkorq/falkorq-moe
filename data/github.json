@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:02:26.615Z",
+  "generatedAt": "2026-12-16T14:20:39.466Z",
   "login": "Falkorq",
   "scope": "all",
   "repos": 3,
@@ -7,45 +7,45 @@
   "stars": 0,
   "languages": [
     {
-      "name": "Python",
-      "color": "#3572A5",
-      "bytes": 2754184,
-      "percent": 43.6
-    },
-    {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 2443362,
-      "percent": 38.6
+      "bytes": 2968019,
+      "percent": 42.7
+    },
+    {
+      "name": "Python",
+      "color": "#3572A5",
+      "bytes": 2754177,
+      "percent": 39.6
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 426392,
-      "percent": 6.7
+      "bytes": 475810,
+      "percent": 6.8
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 390201,
-      "percent": 6.2
+      "bytes": 408791,
+      "percent": 5.9
     },
     {
       "name": "HTML",
       "color": "#e34c26",
       "bytes": 200011,
-      "percent": 3.2
+      "percent": 2.9
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 100204,
-      "percent": 1.6
+      "bytes": 136292,
+      "percent": 2
     },
     {
       "name": "Другие",
       "color": "#8b949e",
-      "bytes": 9570,
+      "bytes": 9866,
       "percent": 0.1
     }
   ]
