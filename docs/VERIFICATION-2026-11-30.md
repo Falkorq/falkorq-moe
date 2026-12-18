@@ -5,7 +5,7 @@
 | Что | Значение |
 | --- | --- |
 | ОС | Windows, PowerShell |
-| Node | 24.22.3 portable (`C:\Users\yui\.dsh\...\node.exe`) |
+| Node | 24.22.3 portable |
 | Playwright | 1.55, Chromium, WebKit, Firefox |
 | Сервер | `python -m http.server 8765` |
 | Дата | 30.11.2026 |
