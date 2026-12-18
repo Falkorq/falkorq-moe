@@ -1,161 +1,99 @@
-# falkorq.moe
+<div align="center">
 
-![falkorq.moe: профиль на Material 3 Expressive](docs/screenshots/desktop-light.jpg)
+<p>
+  <b>English</b> · <a href="README.ru.md">Русский</a>
+</p>
 
-Личный сайт Yui Titov (Falkorq) на Material 3 Expressive: сообщества,
-перевод манги, код, сигналы и поддержка. Одна русскоязычная страница,
-статический HTML, CSS и vanilla JavaScript. Без фреймворка, гидратации и
-runtime-зависимостей.
+<h1>falkorq.moe</h1>
 
-## Что на странице
+**Material 3 Expressive personal site — zero frameworks, zero runtime dependencies.**
 
-| Секция | Содержимое |
-| --- | --- |
-| Hero | Профиль в духе баннера: squiggle-аватар, «meow.», имя `yui / falkorq.`, факты, две кнопки и четыре быстрые ссылки |
-| Обо мне | Био, портрет в арке, три карточки и цифры |
-| Yuna | Дни вместе, фото и заметка |
-| Работы | Пять проектов в двух группах + арт |
-| Сигналы | stats.fm, часы Москвы, статусы, GitHub-языки и цитата |
-| Сетап | Три вкладки: станция, телефоны, код |
-| Связь | Telegram, соцсети, почта, аниме-профили |
-| Поддержка | Компактный выбор сети: шесть адресов в одной карточке + два инвойса |
+Single-page profile and portfolio for Yui Titov (Falkorq): communities, manga
+translation, code, live signals, and support. Static HTML, generated M3 tokens,
+and vanilla JavaScript — no framework, no hydration, no external CDN fonts.
+
+[![Live](https://img.shields.io/badge/live-falkorq.moe-315E97?style=flat-square)](https://falkorq.moe/)
+[![Design](https://img.shields.io/badge/Material_3-Expressive-5B7EC2?style=flat-square)](#material-3-expressive)
+[![Stack](https://img.shields.io/badge/stack-HTML%20·%20CSS%20·%20JS-2CA5E0?style=flat-square)](#project-layout)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ea44f?style=flat-square)](#performance)
+[![Playwright](https://img.shields.io/badge/Playwright-158_passed-2ea44f?style=flat-square)](#tests)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.jpg" />
+  <img src="docs/screenshots/desktop-light.jpg" alt="falkorq.moe — Material 3 Expressive personal site" width="820" />
+</picture>
+
+<sub>Real desktop capture · adapts to light and dark GitHub themes · <a href="https://falkorq.moe/">falkorq.moe</a></sub>
+
+</div>
+
+> [!NOTE]
+> `falkorq.moe` ships with zero runtime dependencies and no frontend bundler:
+> `index.html` loads one concatenated stylesheet (`css/site.css`) and one
+> deferred vanilla script (`js/main.js`). Local assets and fonts are self-hosted.
+
+## Contents
+
+- [What's on the page](#whats-on-the-page)
+- [Material 3 Expressive](#material-3-expressive)
+- [Mobile dynamics](#mobile-dynamics)
+- [Performance](#performance)
+- [Quick start](#quick-start)
+- [Tests](#tests)
+- [GitHub language stats](#github-language-stats)
+- [Project layout](#project-layout)
+- [Docs](#docs)
+
+## What's on the page
+
+| Section | What it shows |
+|---|---|
+| **Hero** | Banner-inspired profile: 9-sided squiggle avatar, `"meow."`, `yui / falkorq.`, quick facts, primary CTAs, and 4 quick links |
+| **About** | Bio, arched portrait, 3 highlight cards, and live counters |
+| **Yuna** | Shared days counter, photo, and note (accented with custom `love` role) |
+| **Work** | Five curated projects across two groups plus artwork showcase |
+| **Signals** | Live `stats.fm` listening, Moscow clock, statuses, real GitHub language bytes, and rotating quote |
+| **Setup** | Three interactive tabs: workstation, phones, and dev stack |
+| **Contact** | Telegram, socials, email, and anime profiles |
+| **Support** | Compact network picker: six crypto addresses in one card + two direct invoices |
 
 ## Material 3 Expressive
 
-- **Цвет.** Роли M3 из Material Color Utilities: схема `expressive`,
-  ColorSpec 2025, seed `#315E97`, контраст standard. Светлая тема идёт от
-  голубого и мятного, тёмная — от глубокого синего. Кастомная роль `love`
-  (seed `#C25E83`) используется только в блоке Yuna и сердцах.
-- **Типографика.** 15 ролей M3 и emphasized-варианты. Roboto Flex
-  (официальный шрифт M3 с кириллицей) для всех ролей; JetBrains Mono для
-  адресов кошельков.
-- **Форма.** Шкала 4/8/12/16/20/28/32/48/full, squiggle-аватар из Material
-  Shape Library (Cookie 9-sided), арка портрета (Arch), Flower/Sunny/Clover
-  в декоре. Нажатия меняют радиус по spring.
-- **Движение.** Схема expressive: spatial springs для позиции, размера,
-  поворота и формы; effects springs для цвета и прозрачности. CSS
-  `linear()` с cubic-bezier fallback.
-- **Компоненты.** Top app bar, floating navigation bar, rail, bottom sheet,
-  menus, buttons, icon buttons, chips, cards, lists, tabs, snackbar, dialog,
-  ripple, state layers.
-- **Доступность.** Focus ring 3 px, touch-target ≥ 48 px, safe-area,
-  клавиатурная навигация, `aria-current`, `prefers-reduced-motion`.
-- **Тема.** Светлая по умолчанию, тёмная сохраняется в `localStorage`.
-  Переключение через View Transition circular reveal с fallback.
+- **Color:** Generated M3 roles via Material Color Utilities (`expressive`
+  scheme, ColorSpec 2025, seed `#315E97`, standard contrast). Light theme builds
+  on ice-blue and mint; dark theme shifts to deep navy. A custom `love` role
+  (seed `#C25E83`) is reserved exclusively for the Yuna block and heart accents.
+- **Typography:** All 15 M3 type roles with emphasized variants — self-hosted
+  `Roboto Flex` (full Cyrillic support) for UI/editorial copy and `JetBrains Mono`
+  for wallet addresses.
+- **Shape:** Full `4/8/12/16/20/28/32/48/full` corner scale, 9-sided Cookie
+  squiggle avatar from Material Shape Library, Arch portrait frame, and
+  Flower/Sunny/Clover motifs with spring-morphing press states.
+- **Motion:** Expressive spatial & effects springs implemented with CSS
+  `linear()` and `cubic-bezier` fallbacks — strictly `transform` and `opacity`.
+- **Components & a11y:** Top app bar, floating nav bar, rail, bottom sheet,
+  menus, chips, cards, tabs, snackbar, dialog, ripple, state layers; `3px` focus
+  rings, `≥48px` touch targets, `safe-area`, keyboard navigation, `aria-current`,
+  and `prefers-reduced-motion`.
+- **Theme:** Light by default, persisted in `localStorage`, switched with a View
+  Transition circular reveal (graceful fallback where unsupported).
 
-## Мобильная динамика
+## Mobile dynamics
 
-На телефоне нижняя панель уезжает при скролле вниз и возвращается при
-скролле вверх; работы листаются свайпом с прогрессом; вкладки сетапа и
-цитата листаются свайпом; адрес кошелька копируется долгим нажатием;
-hero дышит и реагирует на тап по «meow.»; Yuna и цифры считаются при
-входе в кадр; короткие haptics отмечают навигацию, вкладки, выбор сети и
-копирование. Всё движение — `transform`/`opacity`, без библиотек, с
-отключением при `prefers-reduced-motion`. Подробности:
+On mobile viewports, the bottom bar hides on downward scroll and returns on
+upward scroll; project decks, setup tabs, and quotes support touch swiping with
+live progress; wallet addresses copy on long-press; the hero breathes subtly and
+responds to avatar/meow taps; counters animate on intersection; subtle haptics
+confirm navigation, tab changes, network picks, and copies. Details in
 [docs/MOBILE-DYNAMICS-2026-11-30.md](docs/MOBILE-DYNAMICS-2026-11-30.md).
 
-## Файлы
+## Performance
 
-| Путь | Назначение |
-| --- | --- |
-| `index.html` | Разметка, метаданные, Open Graph, JSON-LD, preload, inline theme bootstrap |
-| `css/fonts.css` | `@font-face` для Roboto Flex, JetBrains Mono и Material Symbols |
-| `css/tokens.css` | Сгенерированные M3-токены: цвет, типы, форма, state, elevation, motion |
-| `css/base.css` | Reset, документ, контейнер, focus ring, skip link, print |
-| `css/components.css` | App bar, nav bar, rail, меню, sheet, кнопки, чипы, tabs, snackbar, футер |
-| `css/sections.css` | Hero, About, Yuna, Work, Signals, Setup, Networks, Support |
-| `css/site.css` | Единый stylesheet для продакшена, собранный из пяти файлов выше |
-| `js/main.js` | Тема, навигация, меню, sheet, scrollspy, reveal, свайп-карусели работ, свайпы вкладок/цитаты, long-press копирование, счётчики, haptics, авто-скрытие нижней панели, boop аватара, tabs, часы, Yuna, stats.fm, GitHub, цитаты, копирование, ripple |
-| `site.webmanifest` | Имя, иконки, standalone-режим и цвета для «на домашний экран» |
-| `assets/` | WebP/JPG-иллюстрации, аватары, OG-обложка и шрифты |
-| `data/github.json` | Агрегат языков GitHub: только суммы байтов, проценты и цвета |
-| `scripts/` | Генератор токенов, сборка CSS, GitHub-агрегат, OG-карточка, серверы, скриншоты |
-| `tests/` | Playwright + axe: smoke, темы, навигация, контент, сигналы, a11y, perf, SEO, compat |
-| `docs/` | Дизайн-документ, разработка и отчёт о проверке |
+Measured locally with Lighthouse 13.6 (mobile preset, Brotli via
+`npm run serve:gzip`):
 
-Сборки нет. `index.html` подключает `css/site.css` и один deferred-скрипт.
-
-## Локальный запуск
-
-```sh
-python -m http.server 8765
-```
-
-Открой [http://localhost:8765/](http://localhost:8765/).
-
-После правок в `css/fonts.css`, `css/tokens.css`, `css/base.css`,
-`css/components.css` или `css/sections.css` пересобери единый stylesheet:
-
-```sh
-npm run build:css
-```
-
-Для проверки производительности с Brotli/gzip:
-
-```sh
-npm run serve:gzip
-# http://127.0.0.1:8767/
-```
-
-## Тесты
-
-```sh
-npm install
-npx playwright install chromium webkit firefox
-npm test
-```
-
-Проверка HTML:
-
-```sh
-npm run validate:html
-```
-
-Playwright запускает `python -m http.server 8765` и прогоняет mobile, desktop,
-WebKit и Firefox. Тесты используют моки stats.fm, GitHub и `data/github.json`,
-поэтому сеть не нужна.
-
-## GitHub: языки без 50/50
-
-Карточка GitHub сначала читает `data/github.json` (агрегат по всем
-репозиториям), а при его отсутствии — публичный GitHub API с реальными
-байтами языков. Если файла нет, показывается честная подпись
-«публичные репозитории».
-
-Приватные репозитории нельзя читать из браузера без токена. Безопасный путь:
-
-1. Создай fine-grained token с `Metadata: Read-only` и
-   `Contents: Read-only` на все свои репозитории (или classic token с
-   `repo` read).
-2. Добавь его в GitHub → Settings → Secrets and variables → Actions как
-   `GH_LANGUAGES_TOKEN`.
-3. Запусти workflow **Refresh GitHub languages** вручную или дождись
-   расписания.
-
-Workflow `/.github/workflows/github-languages.yml` раз в сутки обновляет
-`data/github.json`. В файл попадают только названия языков, байты, проценты,
-цвета и публичные счётчики. Имена приватных репозиториев, код и файлы не
-выгружаются.
-
-Если GitHub Actions заблокированы биллингом, workflow не стартует. Тогда
-обнови файл локально и закоммить `data/github.json`:
-
-Локально:
-
-```sh
-$env:GH_LANGUAGES_TOKEN = '<токен>'
-npm run data:github
-```
-
-Без токена команда соберёт только публичный агрегат.
-
-## Производительность
-
-Замер 27 ноября 2026: Lighthouse 13.6, mobile, local `serve:gzip`, Brotli.
-Прогоны: 98, 99 и 100 по performance; остальные категории 100.
-
-| Метрика | Значение |
-| --- | --- |
+| Metric | Result |
+|---|---|
 | Performance | **98–100** |
 | Accessibility | **100** |
 | Best Practices | **100** |
@@ -163,42 +101,90 @@ npm run data:github
 | LCP | **0.8–1.0 s** |
 | TBT | **70–160 ms** |
 | CLS | **0** |
-| Transfer | ~257–327 KiB (с Brotli) |
+| Transfer size | **~257–327 KiB** (Brotli) |
 
-Что даёт результат:
+Achieved via a single CSS sheet + single deferred JS file, font/portrait
+preloads, lazy below-the-fold images, `content-visibility: auto`, subset
+Material Symbols Rounded icons, and zero third-party runtime dependencies.
 
-- один CSS-файл и один deferred JS;
-- preload LCP-текста/шрифтов и портрета;
-- eager-portrait только в первом экране, остальные изображения lazy;
-- `content-visibility: auto` для длинных секций ниже первого экрана;
-- амбиент-движение на телефоне только transform/opacity, медленнее и
-  отключается при `prefers-reduced-motion`;
-- hero и about появляются сразу, scroll-reveal остаётся ниже;
-- никаких внешних шрифтов, CSS-фреймворков и runtime-библиотек.
+## Quick start
 
-Числа получены локально и зависят от машины и сети. Продовый сервер должен
-отдавать HTML, CSS, JS и JSON с Brotli или gzip.
+```bash
+python -m http.server 8765
+# Open http://localhost:8765/
+```
 
-## Шрифты и иконки
+Rebuild the concatenated production stylesheet after editing files in `css/`:
 
-Шрифты лежат в `assets/fonts`. Иконки — subset Material Symbols Rounded,
-только используемые лигатуры. Пересборка описана в
-[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+```bash
+npm run build:css
+```
 
-## Деплой
+Serve locally with Brotli/gzip compression for performance checks:
 
-Обнови `?v=20261130-2` у `css/site.css` и `js/main.js` в `index.html` при
-выкатке, чтобы сбросить кэш. CSS собирается командой `npm run build:css`.
+```bash
+npm run serve:gzip
+# Open http://127.0.0.1:8767/
+```
 
-## Документация
+> [!TIP]
+> When deploying updated assets, bump the `?v=...` cache-busting query string on
+> `css/site.css` and `js/main.js` in `index.html`.
 
-- [Дизайн Material 3 Expressive](docs/EXPRESSIVE-2026-11-27.md)
-- [Мобильная динамика](docs/MOBILE-DYNAMICS-2026-11-30.md)
-- [Разработка](docs/DEVELOPMENT.md)
-- [Проверка: мобильная динамика](docs/VERIFICATION-2026-11-30.md)
-- [Предыдущая проверка](docs/VERIFICATION.md)
+## Tests
+
+```bash
+npm install
+npx playwright install chromium webkit firefox
+npm test
+npm run validate:html
+```
+
+Playwright runs **158 E2E & accessibility checks** (`@axe-core/playwright`)
+across `mobile` (Pixel 7), `desktop` (1280×800), `compat-webkit`, and
+`compat-firefox` with offline mocks for `stats.fm`, GitHub, and
+`data/github.json`.
+
+## GitHub language stats
+
+The Signals card reads `data/github.json` (real byte totals across repositories)
+and falls back to the public GitHub API when absent. To include private-repo
+byte totals without exposing repository names or code:
+
+1. Create a fine-grained token with `Metadata: Read-only` and
+   `Contents: Read-only`.
+2. Add it to repository Actions secrets as `GH_LANGUAGES_TOKEN`.
+3. Run the daily workflow [`.github/workflows/github-languages.yml`](.github/workflows/github-languages.yml)
+   (or refresh locally via `npm run data:github`).
+
+Only language names, byte counts, percentages, and colors are written to
+`data/github.json`.
+
+## Project layout
+
+```text
+index.html                     # Markup, Open Graph, JSON-LD, preloads, theme bootstrap
+css/
+  fonts.css · tokens.css       # @font-face + generated M3 Expressive tokens
+  base.css · components.css    # Reset, layout, M3 component primitives
+  sections.css · site.css      # Page sections + concatenated production sheet
+js/main.js                     # Theme, nav, gestures, scrollspy, signals, haptics
+assets/                        # WebP/JPG media, OG card, self-hosted fonts & icons
+data/github.json               # Aggregated GitHub language byte counts
+scripts/                       # Token generator, CSS bundler, GitHub fetcher, screenshots
+tests/                         # Playwright + axe suite (mobile, desktop, WebKit, Firefox)
+docs/                          # Design notes, verification reports & screenshots
+```
+
+## Docs
+
+- [Material 3 Expressive design notes](docs/EXPRESSIVE-2026-11-27.md)
+- [Mobile dynamics & gestures](docs/MOBILE-DYNAMICS-2026-11-30.md)
+- [Development & icon subsetting](docs/DEVELOPMENT.md)
+- [Verification report (mobile dynamics)](docs/VERIFICATION-2026-11-30.md)
+- [Baseline verification report](docs/VERIFICATION.md)
 
 ---
 
-[nyaaa.moe](https://nyaaa.moe/): ещё один проект с кошачьими тестами,
-переводчиком и кафе La Soleil.
+Also see [nyaaa.moe](https://nyaaa.moe/) — catgirl quizzes, translator, and the
+La Soleil night cafe.
