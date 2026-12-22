@@ -44,12 +44,14 @@ test('work lists five projects, roles and the art card', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.work-card')).toHaveCount(5);
   await expect(page.locator('.work-card__title')).toContainText([
-    'AstreaMedia',
+    'Astrea Hub',
     'Seimei',
     'Titans of Loneliness',
     'DiwineWaifus',
     'LilithTeam'
   ]);
+  const astrea = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Astrea Hub' }) });
+  await expect(astrea.getByText('Хаб', { exact: true })).toBeVisible();
   await expect(page.getByText('Сооснователь', { exact: true })).toHaveCount(2);
   await expect(page.getByText('Участник', { exact: true })).toHaveCount(1);
   await page.locator('.work-art').scrollIntoViewIfNeeded();

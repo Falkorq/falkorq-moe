@@ -12,11 +12,12 @@ test('Open Graph and Twitter metadata are complete', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Yui Titov / Falkorq');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://falkorq.moe/assets/share-2026.jpg');
+  const shareUrl = 'https://falkorq.moe/assets/share-2026.jpg?v=20261222-1';
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', shareUrl);
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
   await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /share-2026\.jpg$/);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', shareUrl);
 });
 
 test('JSON-LD Person is valid and lists the profiles', async ({ page }) => {

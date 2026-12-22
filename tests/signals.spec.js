@@ -8,6 +8,17 @@ test('Moscow clock renders local time and date', async ({ page }) => {
   await expect(page.locator('#moscow-date')).toContainText(/\d/);
 });
 
+test('clock hands match Moscow time and reduced motion hides the ticking hand', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-03-01T10:30:45Z'));
+  await page.goto('/');
+  await expect(page.locator('#moscow-clock')).toHaveText('13:30');
+  await expect(page.locator('#clock-hour')).toHaveAttribute('transform', 'rotate(45)');
+  await expect(page.locator('#clock-minute')).toHaveAttribute('transform', 'rotate(184.5)');
+  await expect(page.locator('#clock-second')).toHaveAttribute('transform', 'rotate(270)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('#clock-second')).toHaveCSS('display', 'none');
+});
+
 test('stats.fm renders the current track and Spotify destination', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#now-track')).toHaveText('Test Track', { timeout: 5000 });

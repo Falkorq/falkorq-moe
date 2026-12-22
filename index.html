@@ -18,7 +18,7 @@
     >
     <meta property="og:url" content="https://falkorq.moe/">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:image" content="https://falkorq.moe/assets/share-2026.jpg">
+    <meta property="og:image" content="https://falkorq.moe/assets/share-2026.jpg?v=20261222-1">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
       name="twitter:description"
       content="Telegram-сообщества, перевод манги, код и всякое своё."
     >
-    <meta name="twitter:image" content="https://falkorq.moe/assets/share-2026.jpg">
+    <meta name="twitter:image" content="https://falkorq.moe/assets/share-2026.jpg?v=20261222-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -95,7 +95,7 @@
       crossorigin
     >
 
-    <link rel="stylesheet" href="css/site.css?v=20261130-2">
+    <link rel="stylesheet" href="css/site.css?v=20261222-1">
 
     <script>
       try {
@@ -343,7 +343,7 @@
                   </li>
                   <li class="meta-chip">
                     <span class="m3-icon" aria-hidden="true">calendar_month</span>
-                    май
+                    март
                   </li>
                 </ul>
 
@@ -363,6 +363,40 @@
                   </a>
                 </div>
               </div>
+
+              <button class="hero-cat" type="button" aria-label="Погладить кота" hidden>
+                <svg viewBox="0 0 128 72" aria-hidden="true" focusable="false"
+                  fill="var(--fur)" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M22 72Q13 59 19 41L20 13Q20 4 28 8L48 21Q64 17 80 21L100 8Q108 4 108 13L109 41Q115 59 106 72"/>
+                  <g stroke="none">
+                    <path fill="var(--blush)" d="M27 33L27 17L41 25Q33 27 27 33M101 33L101 17L87 25Q95 27 101 33"/>
+                    <path fill="var(--stripe)" d="M48 23Q63 19 80 23C78 36 73 35 71 26C69 42 59 42 57 26C55 35 50 36 48 23"/>
+                  </g>
+                  <path d="M23 52L8 48M23 58L6 60M105 52L120 48M105 58L122 60" fill="none" stroke-width="2.7"/>
+                  <g class="hero-cat__face">
+                    <g fill="var(--blush)" stroke="none">
+                      <ellipse cx="35" cy="56" rx="7" ry="3.7"/>
+                      <ellipse cx="93" cy="56" rx="7" ry="3.7"/>
+                    </g>
+                    <g class="hero-cat__eyes" fill="currentColor" stroke="none">
+                      <ellipse cx="44" cy="47" rx="4.4" ry="5.6"/>
+                      <ellipse cx="84" cy="47" rx="4.4" ry="5.6"/>
+                      <circle cx="45" cy="45" r="1.45" fill="var(--fur)"/>
+                      <circle cx="85" cy="45" r="1.45" fill="var(--fur)"/>
+                    </g>
+                    <path class="hero-cat__smile" fill="none" d="M38 49Q44 40 50 49M78 49Q84 40 90 49"/>
+                    <path fill="currentColor" stroke="none" d="M60 49Q64 47 68 49Q68 52 64 54Q60 52 60 49"/>
+                    <path fill="none" stroke-width="2.6" d="M55 55C56 60 64 59 64 53C64 59 72 60 73 55"/>
+                  </g>
+                  <g class="hero-cat__paws">
+                    <path d="M23 71C23 56 48 56 48 71C48 82 23 82 23 71ZM80 71C80 56 105 56 105 71C105 82 80 82 80 71Z"/>
+                    <path stroke-width="2" d="M31 77V73M39 78V74M89 78V74M97 77V73"/>
+                  </g>
+                  <path class="hero-cat__heart" stroke="none" fill="var(--md-sys-color-love)"
+                    d="M64 9C45 -1 56 -11 64 -4C72 -11 83 -1 64 9Z"/>
+                </svg>
+              </button>
+              <span class="visually-hidden" id="cat-status" role="status"></span>
             </div>
 
             <ul class="quick-links" aria-label="Быстрые ссылки">
@@ -592,10 +626,10 @@
                     <span class="m3-icon" aria-hidden="true">campaign</span>
                   </span>
                   <div class="work-card__body">
-                    <h3 class="work-card__title">AstreaMedia</h3>
-                    <p class="work-card__text">Медиасеть: контент, ассеты, публикации.</p>
+                    <h3 class="work-card__title">Astrea Hub</h3>
+                    <p class="work-card__text">Каталог манги, читалка и Telegram-каналы.</p>
                   </div>
-                  <span class="chip work-card__role">Медиа</span>
+                  <span class="chip work-card__role">Хаб</span>
                 </article>
 
                 <article class="work-card work-card--secondary" data-reveal style="--delay: 1">
@@ -719,13 +753,26 @@
             <article class="clock-card" aria-labelledby="clock-title" data-reveal style="--delay: 1">
               <div class="clock-card__head">
                 <span class="clock-card__icon">
-                  <span class="m3-icon" aria-hidden="true">schedule</span>
+                  <span class="m3-icon" aria-hidden="true">place</span>
                 </span>
                 <h3 class="clock-card__title" id="clock-title">Москва</h3>
               </div>
               <p class="clock-card__time"><span id="moscow-clock">--:--</span><span class="clock-card__seconds" id="moscow-seconds">:--</span></p>
               <p class="clock-card__date" id="moscow-date">—</p>
               <p class="clock-card__note">UTC+3, без перевода часов.</p>
+              <div class="clock-card__dial" aria-hidden="true">
+                <svg viewBox="-50 -50 100 100" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <circle r="35" pathLength="12" stroke-dasharray="0 1" stroke-width="3" opacity=".65"/>
+                  <path d="M0 -36v4 M36 0h-4 M0 36v-4 M-36 0h4" stroke-width="3.5"/>
+                  <path id="clock-hour" d="M0 0V-17" stroke-width="7"/>
+                  <path id="clock-minute" d="M0 0V-26" stroke-width="4"/>
+                  <g id="clock-second">
+                    <path d="M0 7V-27" stroke-width="1.8"/>
+                    <circle cy="-27" r="3" fill="currentColor" stroke="none"/>
+                  </g>
+                  <circle r="2" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
             </article>
 
             <article class="status-card" aria-labelledby="status-title" data-reveal style="--delay: 2">
@@ -1375,6 +1422,6 @@
       <button class="snackbar__action" id="snackbar-action" type="button">Закрыть</button>
     </div>
 
-    <script src="js/main.js?v=20261130-2" defer></script>
+    <script src="js/main.js?v=20261222-1" defer></script>
   </body>
 </html>

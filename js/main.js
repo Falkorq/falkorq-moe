@@ -905,6 +905,51 @@
     sync();
   }
 
+  /* The cat only tracks a pointer within the hero. No idle animation loop. */
+  function initHeroCat() {
+    const hero = $('[data-hero]');
+    const cat = $('.hero-cat');
+    const face = $('.hero-cat__face');
+    const status = $('#cat-status');
+    if (!hero || !cat || !face || !status) return;
+    cat.hidden = false;
+
+    let frame = 0;
+    let resetTimer = 0;
+    const rest = () => {
+      cancelAnimationFrame(frame);
+      face.style.removeProperty('--look-x');
+      face.style.removeProperty('--look-y');
+    };
+
+    hero.addEventListener('pointermove', ({ clientX, clientY, pointerType }) => {
+      if (pointerType === 'touch' || reducedMotion()) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = cat.getBoundingClientRect();
+        const dx = clientX - bounds.left - bounds.width / 2;
+        const dy = clientY - bounds.top - bounds.height * 0.65;
+        const distance = Math.max(80, Math.hypot(dx, dy));
+        face.style.setProperty('--look-x', `${(dx / distance * 6).toFixed(2)}px`);
+        face.style.setProperty('--look-y', `${(dy / distance * 4).toFixed(2)}px`);
+      });
+    });
+    hero.addEventListener('pointerleave', rest);
+    hero.addEventListener('pointercancel', rest);
+    reduceMotionQuery.addEventListener('change', rest);
+
+    cat.addEventListener('click', () => {
+      window.clearTimeout(resetTimer);
+      cat.classList.add('is-purring');
+      status.textContent = 'Кот мурчит';
+      haptic(8);
+      resetTimer = window.setTimeout(() => {
+        cat.classList.remove('is-purring');
+        status.textContent = '';
+      }, 1500);
+    });
+  }
+
   /* Avatar boop ------------------------------------------------------------ */
   function initAvatarBoop() {
     const wrap = $('.hero-avatar-wrap');
@@ -989,9 +1034,16 @@
     const now = new Date();
     const parts = clockTimeFormatter.formatToParts(now);
     const part = (type) => parts.find((entry) => entry.type === type)?.value || '00';
-    time.textContent = `${part('hour')}:${part('minute')}`;
-    seconds.textContent = `:${part('second')}`;
+    const hour = part('hour');
+    const minute = part('minute');
+    const second = part('second');
+    time.textContent = `${hour}:${minute}`;
+    seconds.textContent = `:${second}`;
     date.textContent = clockDateFormatter.format(now);
+
+    $('#clock-hour')?.setAttribute('transform', `rotate(${(hour % 12) * 30 + minute / 2})`);
+    $('#clock-minute')?.setAttribute('transform', `rotate(${minute * 6 + second / 10})`);
+    $('#clock-second')?.setAttribute('transform', `rotate(${second * 6})`);
   }
 
   function startClock() {
@@ -1700,6 +1752,7 @@
     initStatCounters();
     initWorkCarousels();
     initTabs();
+    initHeroCat();
     initAvatarBoop();
     initQuotes();
     initSnackbar();

@@ -14,6 +14,11 @@ test('mobile shows the floating bottom navigation, desktop shows the rail', asyn
 test('primary navigation updates the hash, active state and focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.evaluate(() => {
+    window.workScrollDone = new Promise((resolve) => {
+      document.addEventListener('scrollend', () => resolve(true), { once: true });
+    });
+  });
   await page.getByRole('navigation', { name: 'Основная навигация' })
     .getByRole('link', { name: 'Работы' }).click();
   await expect(page).toHaveURL(/#work$/);
@@ -23,6 +28,8 @@ test('primary navigation updates the hash, active state and focus', async ({ pag
 
   await expect.poll(async () => page.locator('.nav-bar__item[href="#work"] .m3-icon')
     .evaluate((icon) => getComputedStyle(icon).fontVariationSettings)).toContain('"FILL" 1');
+  await page.evaluate(() => window.workScrollDone);
+  await expect(page.getByRole('heading', { name: 'Astrea Hub' })).toBeInViewport({ ratio: 1 });
 });
 
 test('the mobile More sheet opens, traps the dialog and returns focus', async ({ page }) => {

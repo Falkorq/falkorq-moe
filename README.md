@@ -12,7 +12,7 @@ No frontend frameworks, hydration, or runtime dependencies.
 [![Live](https://img.shields.io/badge/live-falkorq.moe-315E97?style=flat-square)](https://falkorq.moe/)
 [![Design](https://img.shields.io/badge/Material_3-Expressive-5B7EC2?style=flat-square)](#material-3-expressive)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ea44f?style=flat-square)](#performance)
-[![Playwright](https://img.shields.io/badge/Playwright-158_passed-2ea44f?style=flat-square)](#tests)
+[![Playwright](https://img.shields.io/badge/Playwright-164_passed-2ea44f?style=flat-square)](#tests)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.jpg" />
@@ -25,11 +25,11 @@ No frontend frameworks, hydration, or runtime dependencies.
 
 | Section | Content |
 |---|---|
-| **Hero** | 9-sided squiggle avatar, `"meow."`, `yui / falkorq.`, quick facts, two CTAs, four quick links |
+| **Hero** | Avatar, `meow.` sticker, interactive cat, `yui / falkorq.`, quick facts, two buttons and four quick links |
 | **About** | Bio, arched portrait, three cards, counters |
 | **Yuna** | Days together counter, photo, note (custom `love` role) |
 | **Work** | Five projects in two groups plus art |
-| **Signals** | `stats.fm`, Moscow clock, status pills, real GitHub language bytes, quote |
+| **Signals** | `stats.fm`, digital and analog Moscow clocks, status, GitHub language stats and a quote |
 | **Setup** | Three tabs: workstation, phones, dev stack |
 | **Contact** | Telegram, socials, email, anime profiles |
 | **Support** | Network picker with six crypto addresses in one card plus two invoices |
@@ -95,7 +95,7 @@ npm test
 npm run validate:html
 ```
 
-Playwright runs 158 tests (including `@axe-core/playwright`) across `mobile`, `desktop`, `compat-webkit`, and `compat-firefox` with offline mocks for `stats.fm`, GitHub, and `data/github.json`.
+Playwright runs 164 tests (including `@axe-core/playwright`) across `mobile`, `desktop`, `compat-webkit`, and `compat-firefox` with offline mocks for `stats.fm`, GitHub, and `data/github.json`.
 
 ## GitHub language stats
 

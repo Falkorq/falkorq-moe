@@ -16,11 +16,6 @@ function summarize(violations) {
 }
 
 async function ready(page) {
-  await page.evaluate(() => {
-    document.querySelectorAll('.section').forEach((section) => {
-      section.style.contentVisibility = 'visible';
-    });
-  });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.fonts.load('24px "Material Symbols Rounded"'));
   await page.evaluate(() => document.fonts.ready);

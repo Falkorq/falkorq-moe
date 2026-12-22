@@ -6,19 +6,6 @@
   padding-block: 40px 8px;
 }
 
-/* Render long off-screen sections on demand. This keeps the first layout
-   (and font swap) cheap while keeping the DOM fully present for SEO. */
-.section:not(.section--hero) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
-
-/* About is partly inside the first viewport: keep it in the initial render
-   so the portrait is not held back by content-visibility. */
-.section#about {
-  content-visibility: visible;
-}
-
 .section--hero {
   padding-top: 8px;
   padding-bottom: 0;
@@ -333,6 +320,134 @@
 
 .hero-avatar-wrap:hover .sticker {
   transform: rotate(3deg) scale(1.04);
+}
+
+/* The cat rests on the card edge on phones and on the links on wide screens. */
+.hero-cat {
+  --fur: #f8fbff;
+  --stripe: #b7d6ff;
+  --blush: #ffb8cb;
+  position: absolute;
+  right: 22px;
+  bottom: 0;
+  z-index: 1;
+  width: 82px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 45% 45% 10px 10px;
+  color: #295282;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme="dark"] .hero-cat {
+  --fur: #1d385a;
+  --stripe: #476d9c;
+  --blush: #e89eb9;
+  color: var(--md-sys-color-primary);
+}
+
+.hero-cat svg {
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+
+.hero-cat__heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-cat__smile,
+.hero-cat__heart,
+.hero-cat.is-purring .hero-cat__eyes {
+  opacity: 0;
+}
+
+.hero-cat.is-purring .hero-cat__smile,
+.hero-cat.is-purring .hero-cat__heart {
+  opacity: 1;
+}
+
+@media (max-width: 999px) {
+  .hero-credit {
+    padding-right: 92px;
+  }
+
+  .hero-cat:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .hero-cat__heart {
+    transform: translate(-56px, 30px) rotate(-12deg);
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero-top {
+    position: relative;
+  }
+
+  .hero-cat {
+    right: 5%;
+    bottom: -32px;
+    width: clamp(110px, 10vw, 138px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cat svg {
+    animation: cat-peek 700ms 180ms backwards var(--md-sys-motion-spring-slow-spatial-easing);
+    transition: transform var(--md-sys-motion-spring-fast-spatial-duration)
+      var(--md-sys-motion-spring-fast-spatial-easing);
+  }
+
+  .hero-cat__face {
+    transform: translate(var(--look-x, 0), var(--look-y, 0));
+    transition: transform 160ms ease-out;
+  }
+
+  .hero-cat__eyes {
+    transform-origin: 64px 47px;
+    animation: cat-blink 6.4s 1.5s infinite;
+  }
+
+  .hero-cat.is-purring svg {
+    transform: scale(1.06, 0.91);
+  }
+
+  .hero-cat__heart {
+    scale: 0;
+    transition: scale var(--md-sys-motion-spring-default-spatial-duration)
+      var(--md-sys-motion-spring-default-spatial-easing), opacity 150ms;
+  }
+
+  .hero-cat.is-purring .hero-cat__heart {
+    scale: 1.15;
+  }
+
+  .hero-actions .button--filled .m3-icon {
+    transition: transform var(--md-sys-motion-spring-fast-spatial-duration)
+      var(--md-sys-motion-spring-fast-spatial-easing);
+  }
+
+  .hero-actions .button--filled:is(:hover, :focus-visible) .m3-icon {
+    transform: translate(2px, -2px) rotate(-25deg);
+  }
+
+  .quick-link:is(:hover, :focus-visible) .quick-link__icon {
+    transform: translateY(-2px) rotate(-9deg) scale(1.08);
+  }
+}
+
+@keyframes cat-peek {
+  from { transform: scale(0.88, 0.3); }
+}
+
+@keyframes cat-blink {
+  0%, 3%, 5%, 8%, 100% { transform: scaleY(1); }
+  1.5%, 6.5% { transform: scaleY(0.09); }
 }
 
 .quick-links {
@@ -1183,6 +1298,8 @@
 }
 
 .clock-card {
+  position: relative;
+  container-type: inline-size;
   padding: 20px;
   border-radius: 28px;
   background: var(--md-sys-color-surface-container-high);
@@ -1238,6 +1355,35 @@
   margin-top: 12px;
   color: var(--md-sys-color-on-surface-variant);
   font: 400 0.6875rem/1rem var(--md-ref-typeface-plain);
+}
+
+.clock-card__dial {
+  display: none;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(8.5rem, 100cqi - 13rem);
+  clip-path: url(#shape-sunny);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Preserve the full digital time and date when columns get narrow. */
+@container (min-width: 17rem) {
+  .js .clock-card__dial {
+    display: block;
+  }
+}
+
+#clock-second {
+  color: var(--md-sys-color-tertiary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #clock-second {
+    display: none;
+  }
 }
 
 .status-card {
@@ -2464,7 +2610,53 @@
   }
 }
 
+@media (max-width: 999px) {
+  .hero-decor__shape--flower {
+    width: 124px;
+    height: 124px;
+    right: -52px;
+    top: -54px;
+  }
+
+  .hero-decor__shape--clover {
+    top: 100px;
+    right: 15px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-decor__dot--one {
+    top: 76px;
+    right: 16px;
+  }
+
+  .hero-decor__dot--two {
+    top: 126px;
+    right: 40px;
+  }
+
+  .hero-decor__shape--sunny {
+    bottom: -24px;
+    right: 2px;
+  }
+}
+
+@media (max-width: 350px), (min-width: 600px) and (max-width: 620px), (min-width: 840px) and (max-width: 870px) {
+  .meta-chip {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}
+
 @media (max-width: 599px) {
+  .hero-credit {
+    margin-top: 18px;
+  }
+
+  .hero-title__slash + span {
+    display: block;
+  }
+
   .spec-row {
     display: block;
   }
@@ -2560,10 +2752,6 @@
 }
 
 @media print {
-  .section {
-    content-visibility: visible;
-  }
-
   .js [data-reveal] {
     opacity: 1;
     transform: none;

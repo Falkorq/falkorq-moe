@@ -7,7 +7,7 @@ test('hero contains the banner identity, avatar and quick links', async ({ page 
   await expect(page.locator('#home-title')).toHaveAccessibleName('Yui Titov, также Falkorq');
   await expect(page.locator('.hero-tagline')).toHaveText('телеграм, манга и всякое своё.');
   await expect(page.locator('.hero-meta .meta-chip')).toHaveCount(3);
-  await expect(page.locator('.meta-chip')).toContainText(['Москва', '18 лет', 'май']);
+  await expect(page.locator('.meta-chip')).toContainText(['Москва', '18 лет', 'март']);
   await expect(page.locator('.hero-actions .button')).toHaveCount(2);
   await expect(page.locator('.quick-links .quick-link')).toHaveCount(4);
   await expect(page.locator('.sticker')).toHaveText('meow.');
@@ -64,4 +64,34 @@ test('the avatar is preloaded and marked high priority', async ({ page }) => {
   await expect(preload).toHaveAttribute('href', 'assets/avatar-320.webp');
   await expect(preload).toHaveAttribute('fetchpriority', 'high');
   await expect(page.locator('.hero-avatar img')).toHaveAttribute('fetchpriority', 'high');
+});
+
+test('the cat reacts to taps and the keyboard, including with reduced motion', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const cat = page.getByRole('button', { name: 'Погладить кота' });
+  const status = page.locator('#cat-status');
+  if (isMobile) await cat.tap();
+  else await cat.click();
+  await expect(status).toHaveText('Кот мурчит');
+  await expect(cat.locator('.hero-cat__smile')).toHaveCSS('opacity', '1');
+  await expect(status).toBeEmpty();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await cat.press('Enter');
+  await expect(status).toHaveText('Кот мурчит');
+  await expect(cat.locator('svg')).toHaveCSS('animation-name', 'none');
+  await expect(cat.locator('.hero-cat__eyes')).toHaveCSS('animation-name', 'none');
+});
+
+test('the cat looks toward the pointer and stops tracking with reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const face = page.locator('.hero-cat__face');
+  await page.mouse.move(400, 200);
+  await expect.poll(() => face.evaluate((node) =>
+    new DOMMatrix(getComputedStyle(node).transform).m41
+  )).toBeLessThan(-1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(700, 300);
+  await expect(face).toHaveCSS('transform', 'none');
 });

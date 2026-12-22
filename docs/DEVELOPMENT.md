@@ -124,6 +124,7 @@ npm test
 | `initStatCounters` | count-up 5 / 30K+ / 3 при входе полосы в кадр |
 | `initWorkCarousels` | прогресс свайп-лент работ на телефоне |
 | `initTabs` | ARIA tabs, Arrow/Home/End, spring indicator, свайп панелей |
+| `initHeroCat` | Кот следит за курсором внутри первого экрана. По нажатию прищуривается и показывает сердце. При reduced motion меняет выражение без движения |
 | `initAvatarBoop` | тап по аватару/«meow.»: squish, сердечки, фразы, haptic, live-region |
 | `initHaptics` | короткий отклик на нижнюю панель, вкладки и выбор сети |
 | `initQuotes` | cross-fade раз в 9 s, свайп влево/вправо, пауза на focus/hover/hidden/reduced |
@@ -155,9 +156,9 @@ npm test
 - safe-area через `env(safe-area-inset-*)`;
 - long wallet addresses: `overflow-wrap: anywhere`;
 - hero CTA проверяется на 360×640, 375×667, 390×844;
-- `content-visibility: auto` на секциях ниже первого экрана; `#about`
-  принудительно visible, потому что его текст — LCP;
-- `contain-intrinsic-size: auto 900px` не даёт скачка высоты;
+- браузер сразу рассчитывает высоту секций для переходов по якорям.
+  Фиксированный резерв в 900 px сбивал первый переход в «Работы» и «Сетап»
+  на телефонах. Изображения ниже первого экрана загружаются лениво;
 - в print секции и reveal принудительно видимы.
 
 ## GitHub-языки

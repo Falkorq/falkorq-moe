@@ -12,7 +12,7 @@
 [![Live](https://img.shields.io/badge/live-falkorq.moe-315E97?style=flat-square)](https://falkorq.moe/)
 [![Design](https://img.shields.io/badge/Material_3-Expressive-5B7EC2?style=flat-square)](#material-3-expressive)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ea44f?style=flat-square)](#производительность)
-[![Playwright](https://img.shields.io/badge/Playwright-158_passed-2ea44f?style=flat-square)](#тесты)
+[![Playwright](https://img.shields.io/badge/Playwright-164_passed-2ea44f?style=flat-square)](#тесты)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.jpg" />
@@ -25,11 +25,11 @@
 
 | Секция | Содержимое |
 | --- | --- |
-| **Hero** | Squiggle-аватар, «meow.», имя `yui / falkorq.`, факты, две кнопки и четыре быстрые ссылки |
+| **Hero** | Аватар, стикер «meow.», кот, которого можно погладить, имя `yui / falkorq.`, факты, две кнопки и четыре быстрые ссылки |
 | **Обо мне** | Био, портрет в арке, три карточки и счётчики |
 | **Yuna** | Дни вместе, фото и заметка (кастомная роль `love`) |
 | **Работы** | Пять проектов в двух группах + арт |
-| **Сигналы** | `stats.fm`, часы Москвы, статусы, байты языков GitHub и цитата |
+| **Сигналы** | `stats.fm`, цифровые и стрелочные часы с московским временем, статусы, статистика языков GitHub и цитата |
 | **Сетап** | Три вкладки: станция, телефоны, код |
 | **Связь** | Telegram, соцсети, почта, аниме-профили |
 | **Поддержка** | Выбор сети: шесть адресов в одной карточке + два инвойса |
@@ -95,7 +95,7 @@ npm test
 npm run validate:html
 ```
 
-Playwright прогоняет 158 тестов (включая `@axe-core/playwright`) в проектах `mobile`, `desktop`, `compat-webkit` и `compat-firefox` с офлайн-моками `stats.fm`, GitHub и `data/github.json`.
+Playwright прогоняет 164 теста (включая `@axe-core/playwright`) в проектах `mobile`, `desktop`, `compat-webkit` и `compat-firefox` с офлайн-моками `stats.fm`, GitHub и `data/github.json`.
 
 ## Языки GitHub
 
