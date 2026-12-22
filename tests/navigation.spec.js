@@ -48,7 +48,33 @@ test('the mobile More sheet opens, traps the dialog and returns focus', async ({
   await expect(more).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('the More sheet closes on the scrim and navigates from a link', async ({ page }) => {
+test('the More sheet slides up without scrolling its dialog or overshooting the bottom edge', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 814 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const positions = await page.locator('#more-button').evaluate((button) => {
+    const sheet = document.getElementById('more-sheet');
+    const surface = sheet.querySelector('.more-sheet__surface');
+    button.click();
+    const slide = surface.getAnimations().find((item) => item.transitionProperty === 'transform');
+    slide.pause();
+    const duration = slide.effect.getTiming().duration;
+    return Array.from({ length: 21 }, (_, index) => {
+      slide.currentTime = duration * index / 20;
+      const rect = surface.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, scroll: sheet.scrollTop };
+    });
+  });
+  expect(positions[0].top).toBeCloseTo(814, 0);
+  expect(positions.at(-1).bottom).toBeCloseTo(814, 0);
+  for (const [index, frame] of positions.entries()) {
+    expect(frame.scroll).toBe(0);
+    expect(frame.bottom).toBeGreaterThanOrEqual(813.9);
+    if (index) expect(frame.top).toBeLessThanOrEqual(positions[index - 1].top + 0.1);
+  }
+});
+
+test('the More sheet closes on the scrim and navigates from a link', async ({ page, isMobile }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.locator('#more-button').click();
@@ -57,7 +83,9 @@ test('the More sheet closes on the scrim and navigates from a link', async ({ pa
   await expect(page.getByRole('dialog', { name: 'Ещё' })).toBeHidden();
 
   await page.locator('#more-button').click();
-  await page.locator('.more-sheet__item[href="#yuna"]').click();
+  const yuna = page.locator('.more-sheet__item[href="#yuna"]');
+  if (isMobile) await yuna.tap();
+  else await yuna.click();
   await expect(page).toHaveURL(/#yuna$/);
   await expect(page.locator('#more-sheet')).toBeHidden();
   await expect(page.locator('#yuna-title')).toBeFocused();

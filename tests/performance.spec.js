@@ -88,9 +88,9 @@ test('avatar payloads stay small', () => {
 test('CSS and JS are cache-busted with a deploy version', async ({ page }) => {
   await page.goto('/');
   const links = await page.locator('link[rel="stylesheet"]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
-  expect(links).toEqual(['css/site.css?v=20261222-1']);
+  expect(links).toEqual(['css/site.css?v=20261222-2']);
   const script = await page.locator('script[src]').getAttribute('src');
-  expect(script).toContain('?v=20261222-1');
+  expect(script).toContain('?v=20261222-2');
 });
 
 test('all runtime requests are same-origin except the two data APIs', async ({ page }) => {

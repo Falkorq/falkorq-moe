@@ -305,7 +305,6 @@
   line-height: 1;
   white-space: nowrap;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
   transform: rotate(-7deg);
   transition: transform var(--md-sys-motion-spring-fast-spatial-duration)
     var(--md-sys-motion-spring-fast-spatial-easing);
@@ -337,7 +336,6 @@
   border-radius: 45% 45% 10px 10px;
   color: #295282;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
 [data-theme="dark"] .hero-cat {
@@ -1962,7 +1960,7 @@
   transition:
     background-color var(--md-sys-motion-duration-short3) linear,
     color var(--md-sys-motion-duration-short3) linear,
-    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-spring-fast-effects-easing);
 }
 
 @media (hover: hover) {

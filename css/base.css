@@ -6,6 +6,8 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  /* Use the site's pressed states, including taps directly on icons. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {

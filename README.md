@@ -12,7 +12,7 @@ No frontend frameworks, hydration, or runtime dependencies.
 [![Live](https://img.shields.io/badge/live-falkorq.moe-315E97?style=flat-square)](https://falkorq.moe/)
 [![Design](https://img.shields.io/badge/Material_3-Expressive-5B7EC2?style=flat-square)](#material-3-expressive)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ea44f?style=flat-square)](#performance)
-[![Playwright](https://img.shields.io/badge/Playwright-164_passed-2ea44f?style=flat-square)](#tests)
+[![Playwright](https://img.shields.io/badge/Playwright-166_passed-2ea44f?style=flat-square)](#tests)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.jpg" />
@@ -95,7 +95,7 @@ npm test
 npm run validate:html
 ```
 
-Playwright runs 164 tests (including `@axe-core/playwright`) across `mobile`, `desktop`, `compat-webkit`, and `compat-firefox` with offline mocks for `stats.fm`, GitHub, and `data/github.json`.
+Playwright runs 166 tests (including `@axe-core/playwright`) across `mobile`, `desktop`, `compat-webkit`, and `compat-firefox` with offline mocks for `stats.fm`, GitHub, and `data/github.json`.
 
 ## GitHub language stats
 

@@ -70,7 +70,7 @@ test('skip link moves focus to main', async ({ page }) => {
   await expect(page.locator('#main')).toBeFocused();
 });
 
-test('interactive elements have accessible names', async ({ page }) => {
+test('interactive elements have accessible names and suppress the native tap overlay', async ({ page }) => {
   await page.goto('/');
   const unnamed = await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('button, a')];
@@ -80,6 +80,11 @@ test('interactive elements have accessible names', async ({ page }) => {
     }).length;
   });
   expect(unnamed).toBe(0);
+  const highlighted = await page.locator('button, a[href], button *, a[href] *, .hero-avatar, [tabindex="0"]')
+    .evaluateAll((nodes) => nodes
+      .filter((node) => getComputedStyle(node).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)')
+      .map((node) => node.id || node.outerHTML.slice(0, 100)));
+  expect(highlighted).toEqual([]);
 });
 
 test('More sheet relies on native dialog semantics', async ({ page }) => {

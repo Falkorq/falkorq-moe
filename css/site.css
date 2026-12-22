@@ -514,6 +514,8 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  /* Use the site's pressed states, including taps directly on icons. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -742,7 +744,6 @@ a:hover {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .m3-interactive::after {
@@ -886,7 +887,7 @@ a:hover {
     border-radius var(--md-sys-motion-spring-fast-spatial-duration)
       var(--md-sys-motion-spring-fast-spatial-easing),
     transform var(--md-sys-motion-duration-short3)
-      var(--md-sys-motion-easing-standard);
+      var(--md-sys-motion-spring-fast-effects-easing);
 }
 
 .icon-button .m3-icon {
@@ -923,14 +924,27 @@ a:hover {
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-level2);
   border: 1px solid var(--md-sys-color-outline-variant);
-  transform-origin: top right;
-  animation: menu-in 180ms var(--md-sys-motion-spring-fast-spatial-easing);
+  --menu-offset: translateY(-6px);
 }
 
-@keyframes menu-in {
-  from {
+.app-menu,
+.more-menu {
+  transition: opacity 140ms ease-out, transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    display 160ms allow-discrete;
+}
+
+.app-menu[hidden],
+.more-menu[hidden] {
+  pointer-events: none;
+  opacity: 0;
+  transform: var(--menu-offset);
+}
+
+@starting-style {
+  .app-menu,
+  .more-menu {
     opacity: 0;
-    transform: scale(0.94) translateY(-4px);
+    transform: var(--menu-offset);
   }
 }
 
@@ -1028,7 +1042,6 @@ a:hover {
   text-decoration: none;
   font: 500 0.6875rem/1rem var(--md-ref-typeface-plain);
   letter-spacing: 0.02em;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .nav-rail__indicator {
@@ -1126,7 +1139,6 @@ a:hover {
   font: 500 0.6875rem/1rem var(--md-ref-typeface-plain);
   letter-spacing: 0.01em;
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .nav-bar__indicator {
@@ -1189,7 +1201,6 @@ a:hover {
   letter-spacing: 0.00625rem;
   text-decoration: none;
   white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
   transition:
     border-radius var(--md-sys-motion-spring-fast-spatial-duration)
       var(--md-sys-motion-spring-fast-spatial-easing),
@@ -1293,6 +1304,7 @@ a:hover {
   inset: 0;
   z-index: 50;
   pointer-events: none;
+  transition: display 160ms allow-discrete;
 }
 
 .more-menu {
@@ -1304,8 +1316,7 @@ a:hover {
   box-shadow: var(--md-sys-elevation-level2);
   border: 1px solid var(--md-sys-color-outline-variant);
   pointer-events: auto;
-  transform-origin: bottom left;
-  animation: menu-in 180ms var(--md-sys-motion-spring-fast-spatial-easing);
+  --menu-offset: translateX(-6px);
 }
 
 .more-menu__item {
@@ -1348,7 +1359,10 @@ a:hover {
   border: 0;
   background: transparent;
   color: var(--md-sys-color-on-surface);
-  overflow: hidden;
+  /* showModal focuses the close button while the surface is below the screen.
+     The dialog must not scroll to follow it. Only the surface may scroll. */
+  overflow: clip;
+  overscroll-behavior: none;
 }
 
 .more-sheet::backdrop {
@@ -1360,7 +1374,8 @@ a:hover {
   inset: 0;
   background: var(--md-sys-color-scrim);
   opacity: 0;
-  transition: opacity 220ms linear;
+  transition: opacity 200ms ease-out;
+  touch-action: none;
 }
 
 .more-sheet__surface {
@@ -1375,8 +1390,7 @@ a:hover {
   border-radius: 28px 28px 0 0;
   background: var(--md-sys-color-surface-container-low);
   transform: translateY(100%);
-  transition: transform var(--md-sys-motion-spring-slow-spatial-duration)
-    var(--md-sys-motion-spring-slow-spatial-easing);
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .more-sheet.is-open .more-sheet__scrim {
@@ -1388,15 +1402,27 @@ a:hover {
 }
 
 .more-sheet.is-closing .more-sheet__surface {
-  transform: translateY(100%);
-  transition-duration: 200ms;
-  transition-timing-function: var(--md-sys-motion-easing-standard-accelerate);
+  transition: transform 200ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+.more-sheet__handle,
+.more-sheet__header {
+  touch-action: pan-x pinch-zoom;
+  user-select: none;
 }
 
 .more-sheet__handle {
+  height: 24px;
+  margin: -8px -16px 0;
+  padding-top: 8px;
+}
+
+.more-sheet__handle::before {
+  content: "";
+  display: block;
   width: 32px;
   height: 4px;
-  margin: 0 auto 12px;
+  margin: 0 auto;
   border-radius: 2px;
   background: var(--md-sys-color-outline-variant);
 }
@@ -1525,7 +1551,8 @@ a:hover {
   font: 500 0.75rem/1rem var(--md-ref-typeface-plain);
   letter-spacing: 0.02em;
   white-space: nowrap;
-  transition: color var(--md-sys-motion-duration-short3) linear;
+  transition: color var(--md-sys-motion-duration-short3) linear,
+    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-spring-fast-effects-easing);
 }
 
 .tab .m3-icon {
@@ -1792,6 +1819,7 @@ html.theme-switching *::after {
   .more-sheet__surface,
   .more-sheet__scrim,
   .app-menu,
+  .more-menu-region,
   .more-menu,
   .tab-indicator {
     transition: none;
@@ -2121,7 +2149,6 @@ html.theme-switching *::after {
   line-height: 1;
   white-space: nowrap;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
   transform: rotate(-7deg);
   transition: transform var(--md-sys-motion-spring-fast-spatial-duration)
     var(--md-sys-motion-spring-fast-spatial-easing);
@@ -2153,7 +2180,6 @@ html.theme-switching *::after {
   border-radius: 45% 45% 10px 10px;
   color: #295282;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
 [data-theme="dark"] .hero-cat {
@@ -3778,7 +3804,7 @@ html.theme-switching *::after {
   transition:
     background-color var(--md-sys-motion-duration-short3) linear,
     color var(--md-sys-motion-duration-short3) linear,
-    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-spring-fast-effects-easing);
 }
 
 @media (hover: hover) {

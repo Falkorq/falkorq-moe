@@ -12,7 +12,7 @@
 [![Live](https://img.shields.io/badge/live-falkorq.moe-315E97?style=flat-square)](https://falkorq.moe/)
 [![Design](https://img.shields.io/badge/Material_3-Expressive-5B7EC2?style=flat-square)](#material-3-expressive)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ea44f?style=flat-square)](#производительность)
-[![Playwright](https://img.shields.io/badge/Playwright-164_passed-2ea44f?style=flat-square)](#тесты)
+[![Playwright](https://img.shields.io/badge/Playwright-166_passed-2ea44f?style=flat-square)](#тесты)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.jpg" />
@@ -95,7 +95,7 @@ npm test
 npm run validate:html
 ```
 
-Playwright прогоняет 164 теста (включая `@axe-core/playwright`) в проектах `mobile`, `desktop`, `compat-webkit` и `compat-firefox` с офлайн-моками `stats.fm`, GitHub и `data/github.json`.
+Playwright прогоняет 166 тестов (включая `@axe-core/playwright`) в проектах `mobile`, `desktop`, `compat-webkit` и `compat-firefox` с офлайн-моками `stats.fm`, GitHub и `data/github.json`.
 
 ## Языки GitHub
 

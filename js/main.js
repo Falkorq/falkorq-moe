@@ -287,131 +287,58 @@
   }
 
   /* Menus ------------------------------------------------------------------ */
-  function initAppMenu() {
-    const button = $('#app-menu-button');
-    const menu = $('#app-menu');
+  let closeActiveMenu = null;
+
+  function initMenu(button, menu) {
     if (!button || !menu) return;
-
-    const items = $$('.app-menu__item', menu);
-    let open = false;
-
+    const region = menu.closest('.more-menu-region');
+    const items = $$('[role="menuitem"]', menu);
     const focusItem = (index) => {
       if (!items.length) return;
-      const safe = (index + items.length) % items.length;
-      items[safe].focus();
-    };
-
-    const close = (returnFocus = false) => {
-      if (!open) return;
-      open = false;
-      menu.hidden = true;
-      button.setAttribute('aria-expanded', 'false');
-      if (returnFocus) button.focus();
-    };
-
-    const openMenu = () => {
-      closeMenusExcept(menu);
-      open = true;
-      menu.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => focusItem(0));
-    };
-
-    button.addEventListener('click', () => (open ? close(true) : openMenu()));
-
-    button.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        openMenu();
-      }
-    });
-
-    menu.addEventListener('keydown', (event) => {
-      const index = items.indexOf(document.activeElement);
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        close(true);
-      } else if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        focusItem(index + 1);
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        focusItem(index - 1);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        focusItem(0);
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        focusItem(items.length - 1);
-      } else if (event.key === 'Tab') {
-        close(false);
-      }
-    });
-
-    menu.addEventListener('click', () => close(false));
-
-    document.addEventListener('pointerdown', (event) => {
-      if (!open) return;
-      if (menu.contains(event.target) || button.contains(event.target)) return;
-      close(false);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && open) close(true);
-    });
-  }
-
-  function initMoreMenu() {
-    const button = $('#rail-more-button');
-    const region = $('.more-menu-region');
-    const menu = $('#more-menu');
-    if (!button || !region || !menu) return;
-
-    const items = $$('.more-menu__item', menu);
-    let open = false;
-
-    const focusItem = (index) => {
-      if (!items.length) return;
-      const safe = (index + items.length) % items.length;
-      items[safe].focus();
-    };
-
-    const close = (returnFocus = false) => {
-      if (!open) return;
-      open = false;
-      menu.hidden = true;
-      region.hidden = true;
-      button.setAttribute('aria-expanded', 'false');
-      if (returnFocus) button.focus();
+      items[(index + items.length) % items.length].focus({ preventScroll: true });
     };
 
     const position = () => {
+      if (!region || menu.hidden) return;
       const rect = button.getBoundingClientRect();
       const width = menu.offsetWidth;
       const height = menu.offsetHeight;
       let left = rect.right + 12;
-      let top = rect.bottom - height;
       if (left + width > window.innerWidth - 12) left = Math.max(12, rect.left - width - 12);
-      top = Math.max(12, Math.min(top, window.innerHeight - height - 12));
+      const top = Math.max(12, Math.min(rect.bottom - height, window.innerHeight - height - 12));
       menu.style.left = `${left}px`;
       menu.style.top = `${top}px`;
     };
 
-    const openMenu = () => {
-      closeMenusExcept(menu);
-      open = true;
-      region.hidden = false;
-      menu.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      position();
-      requestAnimationFrame(() => {
-        position();
-        focusItem(0);
-      });
+    const close = (returnFocus = false) => {
+      if (menu.hidden) return;
+      closeActiveMenu = null;
+      button.setAttribute('aria-expanded', 'false');
+      if (returnFocus) button.focus({ preventScroll: true });
+      // The exit fade may keep the menu painted for another frame.
+      menu.inert = true;
+      menu.hidden = true;
+      if (region) region.hidden = true;
     };
 
-    button.addEventListener('click', () => (open ? close(true) : openMenu()));
+    const open = (index = 0) => {
+      closeActiveMenu?.();
+      closeActiveMenu = close;
+      if (region) region.hidden = false;
+      menu.hidden = false;
+      menu.inert = false;
+      button.setAttribute('aria-expanded', 'true');
+      position();
+      focusItem(index);
+    };
 
+    button.addEventListener('click', () => (menu.hidden ? open() : close(true)));
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        open(event.key === 'ArrowUp' ? -1 : 0);
+      }
+    });
     menu.addEventListener('keydown', (event) => {
       const index = items.indexOf(document.activeElement);
       if (event.key === 'Escape') {
@@ -430,145 +357,111 @@
         event.preventDefault();
         focusItem(items.length - 1);
       } else if (event.key === 'Tab') {
-        close(false);
+        close(true);
       }
     });
-
-    menu.addEventListener('click', () => close(false));
-
+    menu.addEventListener('click', () => close());
     document.addEventListener('pointerdown', (event) => {
-      if (!open) return;
-      if (menu.contains(event.target) || button.contains(event.target)) return;
-      close(false);
+      if (menu.hidden || menu.contains(event.target) || button.contains(event.target)) return;
+      close();
     });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && open) close(true);
-    });
-
-    window.addEventListener('resize', () => {
-      if (open) position();
-    });
-  }
-
-  function closeMenusExcept(keep) {
-    const appMenu = $('#app-menu');
-    const appButton = $('#app-menu-button');
-    if (appMenu && !appMenu.hidden && appMenu !== keep) {
-      appMenu.hidden = true;
-      appButton?.setAttribute('aria-expanded', 'false');
-    }
-    const moreMenu = $('#more-menu');
-    const moreRegion = $('.more-menu-region');
-    const railMore = $('#rail-more-button');
-    if (moreMenu && !moreMenu.hidden && moreMenu !== keep) {
-      moreMenu.hidden = true;
-      if (moreRegion) moreRegion.hidden = true;
-      railMore?.setAttribute('aria-expanded', 'false');
-    }
+    if (region) window.addEventListener('resize', position);
   }
 
   /* Bottom sheet ----------------------------------------------------------- */
-  let closeSheetImmediate = () => {};
-
   function initMoreSheet() {
     const sheet = $('#more-sheet');
-    const sheetSurface = $('.more-sheet__surface', sheet || document);
+    const surface = $('.more-sheet__surface', sheet || document);
     const moreButton = $('#more-button');
     const closeButton = $('#more-sheet-close');
-    if (!sheet || !sheetSurface || !moreButton) return;
+    if (!sheet || !surface || !moreButton) return;
 
     let previousOverflow = '';
-    let closeTimer = 0;
-    let dragStart = null;
+    let drag = null;
 
-    const openSheet = () => {
-      closeMenusExcept(null);
+    const open = () => {
+      if (sheet.open) return;
+      closeActiveMenu?.();
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      if (!sheet.open) sheet.showModal();
-      requestAnimationFrame(() => sheet.classList.add('is-open'));
+      sheet.showModal();
+      // Start at the bottom edge even if native dialog focus scrolled a parent.
+      sheet.scrollTop = 0;
+      surface.scrollTop = 0;
+      closeButton?.focus({ preventScroll: true });
+      sheet.classList.add('is-open');
       moreButton.setAttribute('aria-expanded', 'true');
-      window.setTimeout(() => closeButton?.focus(), 80);
     };
 
-    const close = ({ immediate = false, returnFocus = true } = {}) => {
-      if (!sheet.open) return;
-      window.clearTimeout(closeTimer);
+    const close = async (hash) => {
+      if (!sheet.open || sheet.classList.contains('is-closing')) return;
+      drag = null;
       sheet.classList.remove('is-open');
       sheet.classList.add('is-closing');
+      surface.style.transition = '';
+      surface.style.transform = '';
       moreButton.setAttribute('aria-expanded', 'false');
 
-      const finish = () => {
-        sheet.classList.remove('is-closing');
-        sheet.style.pointerEvents = '';
-        sheetSurface.style.transform = '';
-        sheetSurface.style.transition = '';
-        if (sheet.open) sheet.close();
-        document.body.style.overflow = previousOverflow;
-        if (returnFocus) moreButton.focus();
-      };
-
-      if (immediate || reducedMotion()) {
-        finish();
-      } else {
-        closeTimer = window.setTimeout(finish, 230);
+      // Reversing an opening transition shortens it. Wait for the actual
+      // movement, including cancellation when motion preferences change.
+      if (!reducedMotion()) {
+        const slide = surface.getAnimations().find((item) => item.transitionProperty === 'transform');
+        if (slide) await slide.finished.catch(() => {});
       }
+      sheet.close();
+      sheet.classList.remove('is-closing');
+      document.body.style.overflow = previousOverflow;
+      if (hash) navigateTo(hash);
+      else moreButton.focus({ preventScroll: true });
     };
 
-    closeSheetImmediate = () => close({ immediate: true, returnFocus: false });
-
-    moreButton.addEventListener('click', openSheet);
+    moreButton.addEventListener('click', open);
     closeButton?.addEventListener('click', () => close());
-    $('.more-sheet__scrim', sheet)?.addEventListener('pointerdown', () => close());
-
+    $('.more-sheet__scrim', sheet)?.addEventListener('click', () => close());
     sheet.addEventListener('cancel', (event) => {
       event.preventDefault();
       close();
     });
-
-    sheet.addEventListener('close', () => {
-      sheet.classList.remove('is-open', 'is-closing');
-      document.body.style.overflow = previousOverflow;
-      moreButton.setAttribute('aria-expanded', 'false');
-    });
-
     $$('.more-sheet__item', sheet).forEach((link) => {
       link.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
-        const hash = link.getAttribute('href');
-        close({ immediate: true, returnFocus: false });
-        if (hash) navigateTo(hash);
+        close(link.getAttribute('href'));
       });
     });
 
-    sheetSurface.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'mouse' || sheetSurface.scrollTop > 0) return;
-      dragStart = { y: event.clientY, time: performance.now() };
-      sheetSurface.setPointerCapture?.(event.pointerId);
+    // Keep taps on links and the close button native. Only the handle and
+    // header drag the sheet, leaving the list scrollable on short screens.
+    surface.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0 || !sheet.classList.contains('is-open')) return;
+      if (event.target.closest('button, a') || !event.target.closest('.more-sheet__handle, .more-sheet__header')) return;
+      drag = { id: event.pointerId, y: event.clientY, time: performance.now() };
+      surface.setPointerCapture(event.pointerId);
     });
 
-    sheetSurface.addEventListener('pointermove', (event) => {
-      if (!dragStart) return;
-      const delta = Math.max(0, event.clientY - dragStart.y);
-      if (delta <= 0) return;
-      sheetSurface.style.transition = 'none';
-      sheetSurface.style.transform = `translateY(${delta}px)`;
+    surface.addEventListener('pointermove', (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const delta = Math.max(0, event.clientY - drag.y);
+      if (delta < 5 && !surface.style.transform) return;
+      surface.style.transition = 'none';
+      surface.style.transform = `translateY(${delta}px)`;
     });
 
     const endDrag = (event) => {
-      if (!dragStart) return;
-      const delta = Math.max(0, event.clientY - dragStart.y);
-      const quick = performance.now() - dragStart.time < 280;
-      dragStart = null;
-      sheetSurface.style.transition = '';
-      sheetSurface.style.transform = '';
-      if (delta > 96 || (quick && delta > 40)) close();
+      if (drag?.id !== event.pointerId) return;
+      const delta = event.clientY - drag.y;
+      const quick = performance.now() - drag.time < 280;
+      drag = null;
+      if (event.type === 'pointerup' && (delta > 96 || (quick && delta > 40))) {
+        close();
+      } else {
+        surface.style.transition = '';
+        surface.style.transform = '';
+      }
     };
-
-    sheetSurface.addEventListener('pointerup', endDrag);
-    sheetSurface.addEventListener('pointercancel', endDrag);
+    surface.addEventListener('pointerup', endDrag);
+    surface.addEventListener('pointercancel', endDrag);
+    surface.addEventListener('lostpointercapture', endDrag);
   }
 
   /* Navigation and scrollspy ------------------------------------------------ */
@@ -606,8 +499,7 @@
     const target = document.getElementById(hash.slice(1));
     if (!target) return;
 
-    closeMenusExcept(null);
-    if (hash !== '#home') closeSheetImmediate();
+    closeActiveMenu?.();
 
     if (window.location.hash !== hash) {
       history.pushState(null, '', hash);
@@ -647,8 +539,6 @@
       if (!hash || hash === '#') return;
       if (!document.getElementById(hash.slice(1))) return;
       event.preventDefault();
-      const inSheet = link.closest('.more-sheet');
-      if (inSheet) closeSheetImmediate();
       navigateTo(hash);
     });
 
@@ -1743,8 +1633,8 @@
   function init() {
     initTheme();
     initTopBar();
-    initAppMenu();
-    initMoreMenu();
+    initMenu($('#app-menu-button'), $('#app-menu'));
+    initMenu($('#rail-more-button'), $('#more-menu'));
     initMoreSheet();
     initNavigation();
     initMobileNavAutoHide();

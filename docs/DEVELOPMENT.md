@@ -114,9 +114,8 @@ npm test
 | --- | --- |
 | `initTheme` | `localStorage`, `data-theme`, `theme-color`, icon, View Transition |
 | `initTopBar` | sentinel + IntersectionObserver → `is-scrolled` |
-| `initAppMenu` | menu, focus, arrows, Home/End, Escape, outside click |
-| `initMoreMenu` | desktop rail menu с позиционированием у кнопки |
-| `initMoreSheet` | native dialog, scrim, Escape, drag-to-dismiss, scroll lock |
+| `initMenu` | Верхнее меню и меню боковой панели. Стрелки, Home/End, Escape, закрытие по клику снаружи |
+| `initMoreSheet` | Мобильное «Ещё». Диалог закрывается по крестику, фону, Escape или свайпу вниз за ручку и заголовок. Список прокручивается отдельно |
 | `initNavigation` | hash, smooth scroll, focus heading, skip link |
 | scrollspy | IntersectionObserver; secondary → `is-active` на «Ещё» |
 | `initMobileNavAutoHide` | скролл вниз → панель уезжает; вверх/фокус/низ/якорь → возвращается; `inert` |
